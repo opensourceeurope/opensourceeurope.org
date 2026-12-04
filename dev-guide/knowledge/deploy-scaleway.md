@@ -114,6 +114,8 @@ the MCP server. Point an MCP client at `<endpoint>/http`.
   request after an idle period waits for a cold start: the container must be scheduled and the image pulled.
 - Large image (~3.7 GB): because the image is large, a cold pull onto a fresh instance takes time.
   If consistent low latency matters more than idle cost, set `min-scale=1` to keep one instance warm.
+  The hosted chat starts the container when a visitor first uses the chat, and shows a countdown
+  while it starts (see `functions/chat/README.md`, "Timeouts, retries and errors").
 - MCP path: clients connect at `<endpoint>/mcp` (Streamable HTTP). Health checks hit
   `<endpoint>/health`.
 
