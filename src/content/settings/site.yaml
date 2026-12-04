@@ -49,6 +49,10 @@ chat:
   status_searching: 'Searching the docs: {query}…'
   status_writing: Writing the answer…
   status_ready: Answer ready
+  # While the documentation search starts after a quiet period. {seconds} is the countdown.
+  status_starting: The documentation search is starting. The chat asks again in {seconds} seconds.
+  # Shown under the countdown, followed by the local_link.
+  starting_note: This public chat is a demo, so its search stops when nobody uses it. The first question after a quiet period can take up to a minute. For fast answers, OSE recommends the OSE MCP server or plugin on your own machine, with your own AI agent.
   stop_label: Stop the answer
   stopped_note: Stopped. The answer is incomplete.
   followups_label: Ask next
@@ -56,6 +60,7 @@ chat:
   error_busy: The assistant is busy. Try again in a minute.
   error_unavailable: The assistant is not available right now. Try again later.
   error_timeout: The answer took too long. Try again in a moment.
+  error_starting: The documentation search did not start in time. Try again in a minute.
   no_js: The chat needs JavaScript. Turn it on in your browser to ask a question.
   open_label: Ask AI
   close_label: Close the chat

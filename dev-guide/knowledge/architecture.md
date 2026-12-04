@@ -57,6 +57,11 @@ with the same object as `done`, and the browser reads that too (see
 holds the inference key, enforces the origin allowlist, and builds each citation from the
 `search_docs` result. A citation links to the exact section (`source_url#section_anchor`) when
 OpenCrane supplies one, and to the page otherwise.
+Both containers scale to zero when nobody uses them, and the search server takes about a minute to
+start. The first focus or pointer in the chat sends `{"warm": true}`, which starts the search
+server while the visitor types. When the first search still fails, the function answers
+`error: starting` instead of an answer without the docs. The chat then shows a 20 s countdown with
+a note that recommends the MCP server or plugin with your own agent, and asks again, at most twice.
 Nothing is persisted. The chat logs to Scaleway Cockpit only when the visitor accepted analytics in the site's consent banner. It then logs the answer details. When the visitor closes the panel or leaves the page, it also logs a summary of what was asked and answered without personal data.
 
 ## Flow 2 — Your own agent (local or any MCP client)

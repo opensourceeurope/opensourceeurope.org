@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { CONSENT_EVENT } from '../../../src/scripts/consent';
-import { mountChat } from '../../../src/scripts/chat/controller';
+import { mountChat, STARTING_RETRIES, STARTING_WAIT_S } from '../../../src/scripts/chat/controller';
 import type { ChatTexts } from '../../../src/scripts/chat/types';
 import { controlledStream, frame } from './sse-helpers';
 
@@ -12,6 +12,7 @@ const texts: ChatTexts = {
   memory_note: 'm', sources_label: 'Sources', you_label: 'You', assistant_label: 'OSE', loading: 'Loading',
   loading_long: 'Still', error: 'Something failed',
   status_searching_start: 'Searching the docs…', status_searching: 'Searching: {query}…', status_writing: 'Writing…', status_ready: 'Answer ready',
+  status_starting: 'Starting, again in {seconds} s', starting_note: 'Slow demo.', error_starting: 'Did not start',
   stop_label: 'Stop', stopped_note: 'Stopped.', followups_label: 'Ask next',
   error_busy: 'Busy now', error_unavailable: 'Down now', error_timeout: 'Too slow', shortcut_mac: '⌘K', shortcut_other: 'Ctrl K', no_js: 'nj', open_label: 'op', close_label: 'cl', resize_label: 'rs',
   how_it_works: { label: 'h', href: '/h/' },
@@ -66,6 +67,89 @@ describe('mountChat', () => {
     await flush();
     await flush();
     expect(root.querySelector('[data-chat-transcript]')?.textContent).toContain(text);
+    handle.destroy();
+  });
+
+  describe('while the documentation search starts', () => {
+    const starting = async () => new Response(JSON.stringify({ error: 'starting' }), { status: 503 });
+    const answer = async () => new Response(JSON.stringify({ answer: 'Hosting fee answer', citations: [] }));
+    const chatCalls = () =>
+      (fetch as unknown as ReturnType<typeof vi.fn>).mock.calls.filter(
+        (c) => !String((c[1] as RequestInit).body).includes('"warm"'),
+      );
+    beforeEach(() => vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval'] }));
+    afterEach(() => vi.useRealTimers());
+
+    it('counts down, explains the wait and asks again', async () => {
+      const replies = [starting, answer];
+      const { root, submit, handle } = setup(() => replies.shift()!());
+      submit();
+      await flush();
+      await flush();
+      const line = root.querySelector<HTMLElement>('.msg__countdown')!;
+      expect(line.textContent).toBe(`Starting, again in ${STARTING_WAIT_S} s`);
+      expect(line.getAttribute('aria-hidden')).toBe('true');
+      expect(root.querySelector('[data-chat-status]')?.textContent).toBe(`Starting, again in ${STARTING_WAIT_S} s`);
+      const note = root.querySelector('.msg--starting .msg__note')!;
+      expect(note.textContent).toContain('Slow demo.');
+      expect(note.querySelector('a')?.getAttribute('href')).toBe('/l/');
+      vi.advanceTimersByTime(1000);
+      expect(line.textContent).toBe(`Starting, again in ${STARTING_WAIT_S - 1} s`);
+      expect(chatCalls()).toHaveLength(1);
+      vi.advanceTimersByTime((STARTING_WAIT_S - 1) * 1000);
+      await flush();
+      await flush();
+      expect(chatCalls()).toHaveLength(2);
+      const transcript = root.querySelector('[data-chat-transcript]')!;
+      expect(transcript.textContent).toContain('Hosting fee answer');
+      expect(transcript.querySelector('.msg__countdown')).toBeNull();
+      expect(transcript.textContent).toContain('Slow demo.');
+      expect(transcript.querySelectorAll('.msg--user')).toHaveLength(1);
+      handle.destroy();
+    });
+
+    it('shows the starting error after the last retry', async () => {
+      const { root, submit, handle } = setup(starting);
+      submit();
+      for (let i = 0; i < STARTING_RETRIES; i++) {
+        await flush();
+        await flush();
+        vi.advanceTimersByTime(STARTING_WAIT_S * 1000);
+      }
+      await flush();
+      await flush();
+      expect(chatCalls()).toHaveLength(STARTING_RETRIES + 1);
+      expect(root.querySelector('.msg__bubble--error')?.textContent).toBe('Did not start');
+      expect(root.querySelector('.msg__countdown')).toBeNull();
+      handle.destroy();
+    });
+
+    it('stops the countdown when the visitor stops the answer', async () => {
+      const { root, submit, handle } = setup(starting);
+      submit();
+      await flush();
+      await flush();
+      (root.querySelector('[data-chat-send]') as HTMLButtonElement).click();
+      await flush();
+      vi.advanceTimersByTime(STARTING_WAIT_S * 1000);
+      await flush();
+      expect(chatCalls()).toHaveLength(1);
+      expect(root.querySelector('[data-chat-transcript]')?.textContent).toContain('Stopped.');
+      handle.destroy();
+    });
+  });
+
+  it('asks once to start the search when the visitor first uses the chat', async () => {
+    const { root, input, handle } = setup(async () => new Response(null, { status: 204 }));
+    expect(fetch).not.toHaveBeenCalled();
+    input.dispatchEvent(new FocusEvent('focusin', { bubbles: true }));
+    root.dispatchEvent(new Event('pointerenter'));
+    const calls = (fetch as unknown as ReturnType<typeof vi.fn>).mock.calls;
+    expect(calls).toHaveLength(1);
+    const [url, init] = calls[0] as [string, RequestInit];
+    expect(url).toBe('https://f.example/chat');
+    expect(JSON.parse(init.body as string)).toEqual({ warm: true });
+    expect((init.headers as Record<string, string>)['content-type']).toMatch(/^text\/plain/);
     handle.destroy();
   });
 

@@ -265,6 +265,14 @@ html:not(.js) .chat__app {
   font-size: var(--text-sm);
   line-height: var(--leading-sm);
 }
+/* While the documentation search starts: the countdown, then why it happens. */
+.chat .msg__countdown {
+  margin: 0 0 var(--space-2);
+  font-variant-numeric: tabular-nums;
+}
+.chat .msg__countdown[hidden] {
+  display: none;
+}
 .chat .msg__bubble--error {
   padding-left: var(--space-3);
   border-left: 2px solid var(--color-brand-orange);

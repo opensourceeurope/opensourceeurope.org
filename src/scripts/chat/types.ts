@@ -43,6 +43,9 @@ export interface ChatTexts {
   status_searching: string;
   status_writing: string;
   status_ready: string;
+  /** {seconds} is replaced with the seconds left before the chat asks again. */
+  status_starting: string;
+  starting_note: string;
   stop_label: string;
   stopped_note: string;
   followups_label: string;
@@ -50,6 +53,7 @@ export interface ChatTexts {
   error_busy: string;
   error_unavailable: string;
   error_timeout: string;
+  error_starting: string;
   no_js: string;
   open_label: string;
   close_label: string;

@@ -1,6 +1,6 @@
 import { Mistral } from "@mistralai/mistralai";
-import { AbortedError, runAgent, type AgentEvent, type AgentResult, type ChatMessage, type MistralChat, type MistralResponse } from "./agent.js";
-import { openMcpSession, SEARCH_TIMEOUT_MS, annotateAndNumber, newRegistry, type McpSession, type NumberedCitation } from "./mcp.js";
+import { AbortedError, SearchOutageError, runAgent, type AgentEvent, type AgentResult, type ChatMessage, type MistralChat, type MistralResponse } from "./agent.js";
+import { connectMcp, openMcpSession, SEARCH_TIMEOUT_MS, annotateAndNumber, newRegistry, type McpSession, type NumberedCitation } from "./mcp.js";
 import { ChatFailure, classifyError, errorResponse, isTransient, withRetry } from "./errors.js";
 import { prepareHistory } from "./history.js";
 import { extractFollowups, extractUnanswered, keepCitedSources, unlinkForeignUrls } from "./sources.js";
@@ -409,12 +409,18 @@ async function runChat(body: ChatRequest, env: Env, deps: HandlerDeps, hooks: Ch
       stream: hooks.stream,
       onEvent: hooks.onEvent,
       signal,
+      stopOnSearchOutage: true,
     });
   } catch (e: any) {
     if (signal?.aborted || e instanceof AbortedError) {
       // The client left: nothing to send and nothing to log.
       console.warn("chat_aborted");
       return { status: 499, json: { error: "aborted" } };
+    }
+    if (e instanceof SearchOutageError) {
+      // No search results at all: the browser waits and asks again.
+      console.warn("search_starting");
+      return errorResponse("starting");
     }
     const code = classifyError(e);
     // Log only the code, the upstream status and the error name: never the
@@ -447,6 +453,33 @@ async function runChat(body: ChatRequest, env: Env, deps: HandlerDeps, hooks: Ch
     status: 200,
     json: { answer: out.answer, citations: out.citations, unanswered: out.unanswered, followups: out.followups },
   };
+}
+
+/** True for the request the browser sends to start the search server early. */
+export function isWarmRequest(body: unknown): boolean {
+  return (body as { warm?: unknown } | null | undefined)?.warm === true;
+}
+
+// How long a warm request waits for the search server to accept a connection.
+export const WARM_TIMEOUT_MS = 90_000;
+
+/**
+ * Connects to the search server and closes the connection again. A search
+ * server that scaled to zero starts on the connection, so the visitor's first
+ * question finds it running. Never throws.
+ */
+export async function warmSearch(
+  mcpUrl: string,
+  connect: (url: string, timeoutMs: number) => Promise<{ close(): Promise<void> }> = connectMcp,
+  timeoutMs = WARM_TIMEOUT_MS,
+): Promise<boolean> {
+  try {
+    const client = await connect(mcpUrl, timeoutMs);
+    await client.close().catch(() => undefined);
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 // The search query in a status event is cut to this many characters.

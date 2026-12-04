@@ -59,6 +59,19 @@ export const SEARCH_UNAVAILABLE = "The documentation search is unavailable right
 // is left: room for the search itself plus a final model call.
 export const DEFAULT_SEARCH_RESERVE_MS = 30_000;
 
+/**
+ * The error the agent throws when the first search fails and the agent has no
+ * search results at all, with the stopOnSearchOutage option. An answer without
+ * the docs would read as "the docs do not cover this". This happens mostly
+ * while the search server starts after a quiet period.
+ */
+export class SearchOutageError extends Error {
+  constructor() {
+    super("search_outage");
+    this.name = "SearchOutageError";
+  }
+}
+
 /** The error the agent throws when the caller aborts the request. */
 export class AbortedError extends Error {
   constructor() {
@@ -131,6 +144,8 @@ export async function runAgent(opts: {
   signal?: AbortSignal;
   /** Added to the last user message the model sees. The automatic search uses the question without it. */
   questionNote?: string;
+  /** Throw SearchOutageError when a search fails before any search returned results. */
+  stopOnSearchOutage?: boolean;
 }): Promise<AgentResult> {
   const { persona, userMessages, mistralChat, search } = opts;
   const maxRounds = opts.maxRounds ?? 4;
@@ -224,6 +239,7 @@ export async function runAgent(opts: {
         // from the earlier rounds' results.
         searchFailed = true;
         emit({ type: "search_failed", round, query });
+        if (opts.stopOnSearchOutage && citations.length === 0) throw new SearchOutageError();
         messages.push({ role: "tool", name: tc.function.name, tool_call_id: tc.id, content: SEARCH_UNAVAILABLE });
       }
     }

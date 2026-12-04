@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from "vitest";
-import { runAgent, FALLBACK_ANSWER, ANSWER_NOW_NOTE, SEARCH_UNAVAILABLE } from "../src/agent.js";
+import { runAgent, FALLBACK_ANSWER, ANSWER_NOW_NOTE, SEARCH_UNAVAILABLE, SearchOutageError } from "../src/agent.js";
 
 describe("runAgent", () => {
   it("performs a tool call then returns a cited answer", async () => {
@@ -205,6 +205,30 @@ describe("runAgent search failures", () => {
     expect(toolChoice).toBe("none");
     const tools = messages.filter((m: any) => m.role === "tool");
     expect(tools[2].content.startsWith(SEARCH_UNAVAILABLE)).toBe(true);
+  });
+
+  it("throws SearchOutageError with stopOnSearchOutage when the first search fails", async () => {
+    const search = vi.fn().mockRejectedValue(new Error("cold"));
+    const mistralChat = vi.fn().mockResolvedValueOnce(toolTurn(1)).mockResolvedValueOnce({ content: "No docs.", tool_calls: [] });
+    await expect(
+      runAgent({ persona: "P", userMessages: [{ role: "user", content: "q" }], mistralChat, search, stopOnSearchOutage: true }),
+    ).rejects.toBeInstanceOf(SearchOutageError);
+    expect(mistralChat).toHaveBeenCalledTimes(1);
+  });
+
+  it("answers from earlier results with stopOnSearchOutage when a later search fails", async () => {
+    const search = vi
+      .fn()
+      .mockResolvedValueOnce({ text: "R1", citations: [{ url: "https://d.example/1" }] })
+      .mockRejectedValueOnce(new Error("down"));
+    const mistralChat = vi
+      .fn()
+      .mockResolvedValueOnce(toolTurn(1))
+      .mockResolvedValueOnce(toolTurn(2))
+      .mockResolvedValueOnce({ content: "From round 1 [1].", tool_calls: [] });
+    const r = await runAgent({ persona: "P", userMessages: [{ role: "user", content: "q" }], mistralChat, search, stopOnSearchOutage: true });
+    expect(r.answer).toBe("From round 1 [1].");
+    expect(r.searchFailed).toBe(true);
   });
 
   it("answers a tool call left in the same turn after a failure without searching again", async () => {

@@ -1,5 +1,5 @@
 import { createServer } from "node:http";
-import { handleChat, handleChatStream, isHoneypotFilled, PROMPT_VERSION, type Env } from "./handler.js";
+import { handleChat, handleChatStream, isHoneypotFilled, isWarmRequest, PROMPT_VERSION, warmSearch, type Env } from "./handler.js";
 import { wantsEventStream } from "./stream.js";
 import { isOriginAllowed } from "./origin.js";
 import { handleSummary, isSummaryRequest } from "./summary.js";
@@ -69,6 +69,14 @@ const server = createServer((req, res) => {
     if (isHoneypotFilled(body)) {
       res.writeHead(400, { "content-type": "application/json" });
       res.end(JSON.stringify({ error: "bad_request" }));
+      return;
+    }
+    // The browser starts the search server when the visitor begins to use the
+    // chat (text/plain, so no preflight request). Its reply is never read.
+    if (isWarmRequest(body)) {
+      const ok = await warmSearch(env.OSE_MCP_URL);
+      if (!ok) console.warn("warm_failed");
+      res.writeHead(204).end();
       return;
     }
     // The summary the browser sends when the visitor leaves (fetch keepalive,

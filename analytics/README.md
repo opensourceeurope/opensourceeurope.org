@@ -64,9 +64,10 @@ file, and see "Combine + dedupe" below for across files.
 
 `unanswered` is `true` when the documentation did not answer the question (the
 model ended its answer with the `[[unanswered]]` marker, which the function
-strips). A question asked while the documentation search was down is logged
-with `unanswered: false`, because the docs were never consulted, so outages
-don't show up as doc gaps. `prompt` is a version label for the chat's instructions: the first 8
+strips). A question whose first search fails gets no answer and no `answer`
+line: the browser asks again once the search runs. A question answered after a
+later search failed is logged with `unanswered: false`, so outages don't show
+up as doc gaps. `prompt` is a version label for the chat's instructions: the first 8
 hex characters of the SHA-256 of the full system prompt (the persona plus the
 chat rules). It changes whenever the prompt changes, so answer quality can be
 compared before and after a prompt edit. Some fields, such as `unanswered` and

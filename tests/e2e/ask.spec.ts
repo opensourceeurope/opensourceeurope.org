@@ -1,5 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Page, type Request } from '@playwright/test';
 
 const ENDPOINT = 'http://localhost:8090/chat';
 const ERROR_TEXT =
@@ -10,7 +10,7 @@ async function mockChat(page: Page, status: number) {
   const cors = { 'access-control-allow-origin': '*', 'access-control-allow-headers': 'content-type' };
   let replies = 0;
   await page.route(ENDPOINT, async (route) => {
-    if (route.request().method() === 'OPTIONS') return route.fulfill({ status: 204, headers: cors });
+    if (route.request().method() === 'OPTIONS' || isWarm(route.request())) return route.fulfill({ status: 204, headers: cors });
     if (status !== 200) return route.fulfill({ status, headers: cors, body: 'error' });
     replies += 1;
     return route.fulfill({
@@ -25,13 +25,18 @@ async function mockChat(page: Page, status: number) {
   });
 }
 
+/** True for the request that starts the documentation search when the visitor first uses the chat. */
+const isWarm = (r: Request): boolean => (r.postData() ?? '').includes('"warm":true');
+/** A POST with a question, not the request that starts the search. */
+const isQuestion = (r: Request): boolean => r.url() === ENDPOINT && r.method() === 'POST' && !isWarm(r);
+
 const sse = (event: string, data: unknown) => `event: ${event}\ndata: ${JSON.stringify(data)}\n\n`;
 
 /** Answers the POST with an event stream made of several events, as the function does with Accept: text/event-stream. */
 async function mockChatStream(page: Page, body: string) {
   const cors = { 'access-control-allow-origin': '*', 'access-control-allow-headers': 'content-type' };
   await page.route(ENDPOINT, async (route) => {
-    if (route.request().method() === 'OPTIONS') return route.fulfill({ status: 204, headers: cors });
+    if (route.request().method() === 'OPTIONS' || isWarm(route.request())) return route.fulfill({ status: 204, headers: cors });
     return route.fulfill({ status: 200, headers: { ...cors, 'content-type': 'text/event-stream; charset=utf-8' }, body });
   });
 }
@@ -92,7 +97,7 @@ const SHARING_OFF = 'Your questions are not shared.';
 
 /** Asks one question and returns the analyticsOptIn flag of the POST body. `reply` is the number of the mocked reply to wait for. */
 async function askAndReadOptIn(page: Page, question: string, reply: number): Promise<unknown> {
-  const posted = page.waitForRequest((r) => r.url() === ENDPOINT && r.method() === 'POST');
+  const posted = page.waitForRequest(isQuestion);
   await page.getByLabel('Your question').fill(question);
   await page.getByLabel('Your question').press('Enter');
   const body = (await posted).postDataJSON() as { analyticsOptIn: unknown };
@@ -115,13 +120,13 @@ test('sends the honeypot only when something filled it', async ({ page }, info) 
   test.skip(info.project.name === 'no-js', 'needs JavaScript');
   await mockChat(page, 200);
   await page.goto('/ask/');
-  let posted = page.waitForRequest((r) => r.url() === ENDPOINT && r.method() === 'POST');
+  let posted = page.waitForRequest(isQuestion);
   await page.getByLabel('Your question').fill('What is OSE?');
   await page.getByLabel('Your question').press('Enter');
   expect((await posted).postDataJSON()).not.toHaveProperty('website');
   await expect(page.getByText('(reply 1)')).toBeVisible();
   await page.locator('[data-chat] input[name="subject"]').fill('https://spam.example', { force: true });
-  posted = page.waitForRequest((r) => r.url() === ENDPOINT && r.method() === 'POST');
+  posted = page.waitForRequest(isQuestion);
   await page.getByLabel('Your question').fill('And the fees?');
   await page.getByLabel('Your question').press('Enter');
   expect((await posted).postDataJSON()).toMatchObject({ website: 'https://spam.example' });
@@ -221,7 +226,7 @@ test('streams an answer with a status line', async ({ page }, info) => {
   test.skip(info.project.name === 'no-js', 'needs JavaScript');
   const posted: Array<Record<string, string>> = [];
   page.on('request', (r) => {
-    if (r.url() === ENDPOINT && r.method() === 'POST') posted.push(r.headers());
+    if (isQuestion(r)) posted.push(r.headers());
   });
   await mockChatStream(
     page,
@@ -271,4 +276,41 @@ test('shows the error text for an error event', async ({ page }, info) => {
   await page.getByLabel('Your question').fill('What is OSE?');
   await page.getByLabel('Your question').press('Enter');
   await expect(page.getByText('The answer took too long. Try again in a moment.')).toBeVisible();
+});
+
+test('counts down and asks again while the documentation search starts', async ({ page }, info) => {
+  test.skip(info.project.name === 'no-js', 'needs JavaScript');
+  const cors = { 'access-control-allow-origin': '*', 'access-control-allow-headers': 'content-type' };
+  let questions = 0;
+  await page.route(ENDPOINT, async (route) => {
+    if (route.request().method() === 'OPTIONS' || isWarm(route.request())) return route.fulfill({ status: 204, headers: cors });
+    questions += 1;
+    if (questions === 1) {
+      return route.fulfill({ status: 503, headers: { ...cors, 'content-type': 'application/json' }, body: '{"error":"starting"}' });
+    }
+    return route.fulfill({
+      status: 200,
+      headers: { ...cors, 'content-type': 'application/json' },
+      body: JSON.stringify({ answer: 'The hosting fee is 8% for card donations.', citations: [] }),
+    });
+  });
+  await page.clock.install();
+  await page.goto('/ask/');
+  await page.getByLabel('Your question').fill('What is the host fee?');
+  await page.getByLabel('Your question').press('Enter');
+  const countdown = page.locator('[data-chat] .msg__countdown');
+  await expect(countdown).toHaveText('The documentation search is starting. The chat asks again in 20 seconds.');
+  const note = page.locator('[data-chat] .msg--starting .msg__note');
+  await expect(note).toContainText('OSE recommends the OSE MCP server or plugin');
+  await expect(note.getByRole('link', { name: 'Set it up' })).toHaveAttribute('href', '/ask/#tools');
+  const axe = await new AxeBuilder({ page }).include('[data-chat]').withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+  expect(axe.violations).toEqual([]);
+  await page.clock.runFor(5_000);
+  await expect(countdown).toHaveText('The documentation search is starting. The chat asks again in 15 seconds.');
+  expect(questions).toBe(1);
+  await page.clock.runFor(15_000);
+  await expect(page.getByText('The hosting fee is 8% for card donations.')).toBeVisible();
+  await expect(countdown).toHaveCount(0);
+  await expect(note).toBeVisible();
+  expect(questions).toBe(2);
 });
