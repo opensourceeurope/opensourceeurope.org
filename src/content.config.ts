@@ -134,6 +134,10 @@ const settings = defineCollection({
             status_searching: z.string().includes('{query}'),
             status_writing: z.string().min(1),
             status_ready: z.string().min(1),
+            // While the documentation search starts. {seconds} is replaced with the seconds left before the chat asks again.
+            status_starting: z.string().includes('{seconds}'),
+            // Under the countdown: why the wait happens, followed by the local_link.
+            starting_note: z.string().min(1),
             stop_label: z.string().min(1),
             stopped_note: z.string().min(1),
             followups_label: z.string().min(1),
@@ -141,6 +145,8 @@ const settings = defineCollection({
             error_busy: z.string().min(1),
             error_unavailable: z.string().min(1),
             error_timeout: z.string().min(1),
+            // The documentation search did not start after the automatic retries.
+            error_starting: z.string().min(1),
             no_js: z.string().min(1),
             open_label: z.string().min(1),
             close_label: z.string().min(1),
