@@ -132,7 +132,7 @@ All configuration is via environment variables (see `.env.example`):
   starts no new search and asks the model for the answer from what it found.
 - The first MCP connect may take up to 25 s (a cold container), minus that
   30 s reserve.
-- When the first search fails and no search returned results yet, the function
+- When a search fails before any search of the request worked, the function
   calls the model no more and answers `503 {"error":"starting"}`. This happens
   mostly while the search server starts after a quiet period. An answer without
   the docs read as "the docs do not cover this". The browser counts down 20 s,
