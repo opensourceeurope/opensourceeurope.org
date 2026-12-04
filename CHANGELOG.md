@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.17.7](https://github.com/opensourceeurope/opensourceeurope.org/compare/v0.17.6...v0.17.7) (2026-12-04)
+
+
+### Bug Fixes
+
+* **chat:** wait for the search to start instead of answering without the docs ([#560](https://github.com/opensourceeurope/opensourceeurope.org/issues/560)) ([8794c70](https://github.com/opensourceeurope/opensourceeurope.org/commit/8794c70cf10a0477d60f70373479fb60d4498ee2))
+
 ## [0.17.6](https://github.com/opensourceeurope/opensourceeurope.org/compare/v0.17.5...v0.17.6) (2026-11-26)
 
 
