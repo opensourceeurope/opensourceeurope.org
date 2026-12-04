@@ -50,7 +50,7 @@ chat:
   status_writing: Writing the answer…
   status_ready: Answer ready
   # While the documentation search starts after a quiet period. {seconds} is the countdown.
-  status_starting: The documentation search is starting. The chat asks again in {seconds} seconds.
+  status_starting: The documentation search is starting. The chat asks again in {seconds} s.
   # Shown under the countdown, followed by the local_link.
   starting_note: This public chat is a demo, so its search stops when nobody uses it. The first question after a quiet period can take up to a minute. For fast answers, OSE recommends the OSE MCP server or plugin on your own machine, with your own AI agent.
   stop_label: Stop the answer

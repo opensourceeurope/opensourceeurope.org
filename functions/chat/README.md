@@ -142,7 +142,7 @@ All configuration is via environment variables (see `.env.example`):
   rounds.
 - A body of `{"warm": true}` connects to the search server, closes the
   connection and answers `204`. The browser sends it once, on the first focus
-  or pointer in the chat, so the search server starts while the visitor types.
+  or press in the chat, so the search server starts while the visitor types.
 - Error logs hold the code, the upstream status and the error name, never the
   message or an upstream body.
 - A rate limit (429), an upstream 5xx or a network failure is retried once.

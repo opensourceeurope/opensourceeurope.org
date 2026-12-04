@@ -32,7 +32,7 @@
  * shared follows the consent banner (readConsent), read on every send.
  *
  * Search start: the chat function's search stops when nobody uses it. The
- * first focus or pointer in the chat asks the function to start it (warmChat).
+ * first focus or press in the chat asks the function to start it (warmChat).
  * When an answer still fails with "starting", a message counts down
  * STARTING_WAIT_S seconds, says why, and the question goes out again, at most
  * STARTING_RETRIES times. The countdown line is hidden from screen readers:
@@ -116,7 +116,8 @@ export function mountChat(
   showSharing();
   listen<Event>(document, CONSENT_EVENT, showSharing);
 
-  // Starts the search on the first sign of use, not on page load.
+  // Starts the search on the first sign of use, not on page load. Not on
+  // pointerenter: that also fires when the page scrolls under a resting pointer.
   let warmed = false;
   const warm = (): void => {
     if (warmed) return;
@@ -124,7 +125,7 @@ export function mountChat(
     warmChat(endpoint);
   };
   listen<Event>(root, 'focusin', warm);
-  listen<Event>(root, 'pointerenter', warm);
+  listen<Event>(root, 'pointerdown', warm);
 
   const summarize = (): void => {
     const turns = unsummarised;
@@ -449,6 +450,11 @@ export function mountChat(
     } catch (err) {
       loader?.done();
       starting?.line.remove();
+      // A question without any answer leaves the history, so the next
+      // request does not send it again.
+      const unanswered = (): void => {
+        if (conversation.at(-1)?.role === 'user') conversation.pop();
+      };
       if (err instanceof ChatError && err.code === 'aborted') {
         // Stopped by the visitor: keep what arrived, with a short note.
         let wrap = streaming?.wrap;
@@ -457,16 +463,22 @@ export function mountChat(
           streaming.bubble.setAttribute('aria-busy', 'false');
           conversation.push({ role: 'assistant', content: partial });
           if (sharedTurn) unsummarised.push({ role: 'user', content: question }, { role: 'assistant', content: partial });
+        } else if (starting) {
+          // Stopped during the wait: the note goes into the starting message.
+          wrap = starting.wrap;
+          unanswered();
         } else {
           wrap = el('div', 'msg msg--assistant');
           wrap.appendChild(el('span', 'msg__role', texts.assistant_label));
           transcript.appendChild(wrap);
+          unanswered();
         }
         const note = el('p', 'msg__note', texts.stopped_note);
         follow(() => wrap!.appendChild(note));
         announce(texts.stopped_note);
       } else {
         dropStreamed();
+        unanswered();
         announce('');
         if (!(err instanceof ChatError)) console.error(err);
         renderError(err);

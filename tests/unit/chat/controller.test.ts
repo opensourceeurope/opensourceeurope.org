@@ -135,6 +135,28 @@ describe('mountChat', () => {
       await flush();
       expect(chatCalls()).toHaveLength(1);
       expect(root.querySelector('[data-chat-transcript]')?.textContent).toContain('Stopped.');
+      // The note goes into the starting message: no second, empty message.
+      expect(root.querySelectorAll('.msg--assistant')).toHaveLength(1);
+      expect(root.querySelector('.msg--starting')?.textContent).toContain('Stopped.');
+      handle.destroy();
+    });
+
+    it('drops a question without an answer from the history', async () => {
+      const replies = [starting, starting, starting, answer];
+      const { submit, handle } = setup(() => replies.shift()!());
+      submit();
+      for (let i = 0; i < STARTING_RETRIES; i++) {
+        await flush();
+        await flush();
+        vi.advanceTimersByTime(STARTING_WAIT_S * 1000);
+      }
+      await flush();
+      await flush();
+      submit();
+      await flush();
+      await flush();
+      const last = chatCalls().at(-1) as [string, RequestInit];
+      expect(JSON.parse(last[1].body as string).messages).toEqual([{ role: 'user', content: 'question' }]);
       handle.destroy();
     });
   });
@@ -142,8 +164,11 @@ describe('mountChat', () => {
   it('asks once to start the search when the visitor first uses the chat', async () => {
     const { root, input, handle } = setup(async () => new Response(null, { status: 204 }));
     expect(fetch).not.toHaveBeenCalled();
-    input.dispatchEvent(new FocusEvent('focusin', { bubbles: true }));
+    // A pointer that only passes over the chat, for example while the page scrolls, sends nothing.
     root.dispatchEvent(new Event('pointerenter'));
+    expect(fetch).not.toHaveBeenCalled();
+    input.dispatchEvent(new FocusEvent('focusin', { bubbles: true }));
+    root.dispatchEvent(new Event('pointerdown', { bubbles: true }));
     const calls = (fetch as unknown as ReturnType<typeof vi.fn>).mock.calls;
     expect(calls).toHaveLength(1);
     const [url, init] = calls[0] as [string, RequestInit];

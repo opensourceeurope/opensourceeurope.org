@@ -299,18 +299,38 @@ test('counts down and asks again while the documentation search starts', async (
   await page.getByLabel('Your question').fill('What is the host fee?');
   await page.getByLabel('Your question').press('Enter');
   const countdown = page.locator('[data-chat] .msg__countdown');
-  await expect(countdown).toHaveText('The documentation search is starting. The chat asks again in 20 seconds.');
+  await expect(countdown).toHaveText('The documentation search is starting. The chat asks again in 20 s.');
   const note = page.locator('[data-chat] .msg--starting .msg__note');
   await expect(note).toContainText('OSE recommends the OSE MCP server or plugin');
   await expect(note.getByRole('link', { name: 'Set it up' })).toHaveAttribute('href', '/ask/#tools');
   const axe = await new AxeBuilder({ page }).include('[data-chat]').withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
   expect(axe.violations).toEqual([]);
   await page.clock.runFor(5_000);
-  await expect(countdown).toHaveText('The documentation search is starting. The chat asks again in 15 seconds.');
+  await expect(countdown).toHaveText('The documentation search is starting. The chat asks again in 15 s.');
   expect(questions).toBe(1);
   await page.clock.runFor(15_000);
   await expect(page.getByText('The hosting fee is 8% for card donations.')).toBeVisible();
   await expect(countdown).toHaveCount(0);
   await expect(note).toBeVisible();
   expect(questions).toBe(2);
+});
+
+test('sends nothing to the chat function until the visitor uses the chat', async ({ page }, info) => {
+  test.skip(info.project.name === 'no-js', 'needs JavaScript');
+  const posts: string[] = [];
+  page.on('request', (r) => {
+    if (r.url() === ENDPOINT) posts.push(isWarm(r) ? 'warm' : r.method());
+  });
+  await mockChat(page, 200);
+  await page.goto('/ask/', { waitUntil: 'load' });
+  // A pointer resting over the chat while the page scrolls is no use of the chat.
+  const box = await page.locator('[data-chat]').first().boundingBox();
+  if (box && info.project.name !== 'mobile') {
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+    await page.mouse.wheel(0, 200);
+  }
+  await page.waitForTimeout(300);
+  expect(posts).toEqual([]);
+  await page.getByLabel('Your question').click();
+  await expect.poll(() => posts).toEqual(['warm']);
 });

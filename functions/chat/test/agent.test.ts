@@ -216,6 +216,18 @@ describe("runAgent search failures", () => {
     expect(mistralChat).toHaveBeenCalledTimes(1);
   });
 
+  it("answers with stopOnSearchOutage when an earlier search worked but found nothing to cite", async () => {
+    const search = vi.fn().mockResolvedValueOnce({ text: "No results.", citations: [] }).mockRejectedValueOnce(new Error("slow"));
+    const mistralChat = vi
+      .fn()
+      .mockResolvedValueOnce(toolTurn(1))
+      .mockResolvedValueOnce(toolTurn(2))
+      .mockResolvedValueOnce({ content: "The docs say nothing about this.", tool_calls: [] });
+    const r = await runAgent({ persona: "P", userMessages: [{ role: "user", content: "q" }], mistralChat, search, stopOnSearchOutage: true });
+    expect(r.answer).toBe("The docs say nothing about this.");
+    expect(r.searchFailed).toBe(true);
+  });
+
   it("answers from earlier results with stopOnSearchOutage when a later search fails", async () => {
     const search = vi
       .fn()

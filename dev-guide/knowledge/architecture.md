@@ -58,7 +58,7 @@ holds the inference key, enforces the origin allowlist, and builds each citation
 `search_docs` result. A citation links to the exact section (`source_url#section_anchor`) when
 OpenCrane supplies one, and to the page otherwise.
 Both containers scale to zero when nobody uses them, and the search server takes about a minute to
-start. The first focus or pointer in the chat sends `{"warm": true}`, which starts the search
+start. The first focus or press in the chat sends `{"warm": true}`, which starts the search
 server while the visitor types. When the first search still fails, the function answers
 `error: starting` instead of an answer without the docs. The chat then shows a 20 s countdown with
 a note that recommends the MCP server or plugin with your own agent, and asks again, at most twice.
