@@ -1,6 +1,6 @@
 ---
 title: "Setting up GitHub Sponsors"
-description: "How to connect GitHub Sponsors for a personal account or an organization to your Collective."
+description: "How to connect GitHub Sponsors to your Collective."
 ---
 
 This guide shows how to connect GitHub Sponsors to your Collective. A personal GitHub account and a GitHub organization can both receive sponsorships with Open Source Europe (OSE) as fiscal host. A fiscal host holds your Collective’s funds in its bank account.
