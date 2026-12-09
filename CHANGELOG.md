@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.17.8](https://github.com/opensourceeurope/opensourceeurope.org/compare/v0.17.7...v0.17.8) (2026-12-09)
+
+
+### Bug Fixes
+
+* say that personal GitHub accounts can use GitHub Sponsors with OSE ([#562](https://github.com/opensourceeurope/opensourceeurope.org/issues/562)) ([0e1a7ab](https://github.com/opensourceeurope/opensourceeurope.org/commit/0e1a7ab7393bbb6ad3ec2ce093fbeaf4cf51ab45))
+
 ## [0.17.7](https://github.com/opensourceeurope/opensourceeurope.org/compare/v0.17.6...v0.17.7) (2026-12-04)
 
 
