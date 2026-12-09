@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.17.11](https://github.com/opensourceeurope/opensourceeurope.org/compare/v0.17.10...v0.17.11) (2026-12-09)
+
+
+### Bug Fixes
+
+* **knowledge:** weekly OSE knowledge refresh ([#568](https://github.com/opensourceeurope/opensourceeurope.org/issues/568)) ([41a20dd](https://github.com/opensourceeurope/opensourceeurope.org/commit/41a20dd3c3679f2f47c90e5f584057e9a26cc575))
+
 ## [0.17.10](https://github.com/opensourceeurope/opensourceeurope.org/compare/v0.17.9...v0.17.10) (2026-12-09)
 
 
