@@ -10666,28 +10666,28 @@
     "token_count": 48
   },
   {
-    "chunk_id": "f8c7171002b209392a4c6661a8d9f73e5ad2523b229c48a6ace2fc111cfb673e",
+    "chunk_id": "b6c1bb71c97fccf233f8cc1ff22c2b576726a50a1afb0346d5058816ef9bd7b3",
     "chunk_type": "list_item",
-    "content": "# Setting up GitHub Sponsors > Choose your starting point\nPick the case that matches your project:\nFor a new organization profile, follow First activation. Have the URL of your Collective hosted by Open Source Europe (OSE) ready. Use an organization owner account with two-factor authentication.",
+    "content": "# Setting up GitHub Sponsors > Choose your starting point\nPick the case that matches your project:\nFor a new organization profile, follow First activation for a GitHub organization. Have the URL of your Collective hosted by OSE ready. Use an organization owner account with two-factor authentication.",
     "line_start": null,
     "metadata": {
       "breadcrumb_path": "Setting up GitHub Sponsors > Choose your starting point",
       "depth": 0,
       "doc_order": 3,
       "list_caption": "Pick the case that matches your project:",
-      "list_id": "bb4626952038510d",
+      "list_id": "bec920070f004b21",
       "list_style": "unordered",
       "parent_chunk_id": "9c9b1cb0f4771bc6bfa76ba7f7b78378a80a419680c2fe2e94fb0fc1147c6324",
       "parent_item_id": null,
       "position": 1,
       "section_anchor": "choose-your-starting-point",
       "sibling_ids": [
-        "cf430284ccc7150e3a9e9782f3ca344fa5db8118418c03955a12124f65219ab4",
-        "edde3457fb0989bc96314e29252e82fb03de9f51d02414740dc5ab4d6e0f78a1"
+        "a223702cd3664a021756778d9268460b44584d334abd208addfe6cb18cd5ed52",
+        "cf430284ccc7150e3a9e9782f3ca344fa5db8118418c03955a12124f65219ab4"
       ],
       "sibling_previews": [
-        "If you are already sponsored …",
-        "For a personal GitHub account…"
+        "To receive sponsorships on yo…",
+        "If you are already sponsored …"
       ],
       "source_url": "https://www.opensourceeurope.org/docs/how-it-works/financial-contributions-how-to-donate/setting-up-github-sponsors/",
       "total_siblings": 3
@@ -10697,54 +10697,23 @@
     "token_count": 56
   },
   {
-    "chunk_id": "cf430284ccc7150e3a9e9782f3ca344fa5db8118418c03955a12124f65219ab4",
+    "chunk_id": "a223702cd3664a021756778d9268460b44584d334abd208addfe6cb18cd5ed52",
     "chunk_type": "list_item",
-    "content": "# Setting up GitHub Sponsors > Choose your starting point\nPick the case that matches your project:\nIf you are already sponsored through another host, start with Move GitHub Sponsors from another host. A move on Open Collective does not move your Sponsors setup automatically.",
+    "content": "# Setting up GitHub Sponsors > Choose your starting point\nPick the case that matches your project:\nTo receive sponsorships on your personal GitHub account, follow GitHub’s [guide for personal accounts](https://docs.github.com/en/sponsors/receiving-sponsorships-through-github-sponsors/setting-up-github-sponsors-for-your-personal-account).",
     "line_start": null,
     "metadata": {
       "breadcrumb_path": "Setting up GitHub Sponsors > Choose your starting point",
       "depth": 0,
       "doc_order": 4,
       "list_caption": "Pick the case that matches your project:",
-      "list_id": "bb4626952038510d",
+      "list_id": "bec920070f004b21",
       "list_style": "unordered",
       "parent_chunk_id": "9c9b1cb0f4771bc6bfa76ba7f7b78378a80a419680c2fe2e94fb0fc1147c6324",
       "parent_item_id": null,
       "position": 2,
       "section_anchor": "choose-your-starting-point",
       "sibling_ids": [
-        "f8c7171002b209392a4c6661a8d9f73e5ad2523b229c48a6ace2fc111cfb673e",
-        "edde3457fb0989bc96314e29252e82fb03de9f51d02414740dc5ab4d6e0f78a1"
-      ],
-      "sibling_previews": [
-        "For a new organization profil…",
-        "For a personal GitHub account…"
-      ],
-      "source_url": "https://www.opensourceeurope.org/docs/how-it-works/financial-contributions-how-to-donate/setting-up-github-sponsors/",
-      "total_siblings": 3
-    },
-    "source_file": ".opencrane/llmstxt/llms-full.txt",
-    "source_name": "open-source-europe",
-    "token_count": 53
-  },
-  {
-    "chunk_id": "edde3457fb0989bc96314e29252e82fb03de9f51d02414740dc5ab4d6e0f78a1",
-    "chunk_type": "list_item",
-    "content": "# Setting up GitHub Sponsors > Choose your starting point\nPick the case that matches your project:\nFor a personal GitHub account, discuss the arrangement with OSE. The activation steps on this page are for organizations.",
-    "line_start": null,
-    "metadata": {
-      "breadcrumb_path": "Setting up GitHub Sponsors > Choose your starting point",
-      "depth": 0,
-      "doc_order": 5,
-      "list_caption": "Pick the case that matches your project:",
-      "list_id": "bb4626952038510d",
-      "list_style": "unordered",
-      "parent_chunk_id": "9c9b1cb0f4771bc6bfa76ba7f7b78378a80a419680c2fe2e94fb0fc1147c6324",
-      "parent_item_id": null,
-      "position": 3,
-      "section_anchor": "choose-your-starting-point",
-      "sibling_ids": [
-        "f8c7171002b209392a4c6661a8d9f73e5ad2523b229c48a6ace2fc111cfb673e",
+        "b6c1bb71c97fccf233f8cc1ff22c2b576726a50a1afb0346d5058816ef9bd7b3",
         "cf430284ccc7150e3a9e9782f3ca344fa5db8118418c03955a12124f65219ab4"
       ],
       "sibling_previews": [
@@ -10756,7 +10725,38 @@
     },
     "source_file": ".opencrane/llmstxt/llms-full.txt",
     "source_name": "open-source-europe",
-    "token_count": 43
+    "token_count": 70
+  },
+  {
+    "chunk_id": "cf430284ccc7150e3a9e9782f3ca344fa5db8118418c03955a12124f65219ab4",
+    "chunk_type": "list_item",
+    "content": "# Setting up GitHub Sponsors > Choose your starting point\nPick the case that matches your project:\nIf you are already sponsored through another host, start with Move GitHub Sponsors from another host. A move on Open Collective does not move your Sponsors setup automatically.",
+    "line_start": null,
+    "metadata": {
+      "breadcrumb_path": "Setting up GitHub Sponsors > Choose your starting point",
+      "depth": 0,
+      "doc_order": 5,
+      "list_caption": "Pick the case that matches your project:",
+      "list_id": "bec920070f004b21",
+      "list_style": "unordered",
+      "parent_chunk_id": "9c9b1cb0f4771bc6bfa76ba7f7b78378a80a419680c2fe2e94fb0fc1147c6324",
+      "parent_item_id": null,
+      "position": 3,
+      "section_anchor": "choose-your-starting-point",
+      "sibling_ids": [
+        "b6c1bb71c97fccf233f8cc1ff22c2b576726a50a1afb0346d5058816ef9bd7b3",
+        "a223702cd3664a021756778d9268460b44584d334abd208addfe6cb18cd5ed52"
+      ],
+      "sibling_previews": [
+        "For a new organization profil…",
+        "To receive sponsorships on yo…"
+      ],
+      "source_url": "https://www.opensourceeurope.org/docs/how-it-works/financial-contributions-how-to-donate/setting-up-github-sponsors/",
+      "total_siblings": 3
+    },
+    "source_file": ".opencrane/llmstxt/llms-full.txt",
+    "source_name": "open-source-europe",
+    "token_count": 53
   },
   {
     "chunk_id": "06a598e2b722ac511b74fc1c888f9681a3c3e932b912db60394c226818c533d6",
@@ -10769,7 +10769,7 @@
       "doc_order": 7,
       "list_id": "bc8ebda33de71ea9",
       "list_style": "ordered",
-      "parent_chunk_id": "b6990102c27281959ae24ad1bca57a729e46f9695f78e8e1eadc3939bb7429cf",
+      "parent_chunk_id": "7793b083fc864b06eb84f072f2fb1d4107c16788f5c4742ae7484cc6168f94ad",
       "parent_item_id": null,
       "position": 1,
       "section_anchor": "first-activation-for-a-github-organization",
@@ -10803,7 +10803,7 @@
       "doc_order": 8,
       "list_id": "bc8ebda33de71ea9",
       "list_style": "ordered",
-      "parent_chunk_id": "b6990102c27281959ae24ad1bca57a729e46f9695f78e8e1eadc3939bb7429cf",
+      "parent_chunk_id": "7793b083fc864b06eb84f072f2fb1d4107c16788f5c4742ae7484cc6168f94ad",
       "parent_item_id": null,
       "position": 2,
       "section_anchor": "first-activation-for-a-github-organization",
@@ -10837,7 +10837,7 @@
       "doc_order": 9,
       "list_id": "bc8ebda33de71ea9",
       "list_style": "ordered",
-      "parent_chunk_id": "b6990102c27281959ae24ad1bca57a729e46f9695f78e8e1eadc3939bb7429cf",
+      "parent_chunk_id": "7793b083fc864b06eb84f072f2fb1d4107c16788f5c4742ae7484cc6168f94ad",
       "parent_item_id": null,
       "position": 3,
       "section_anchor": "first-activation-for-a-github-organization",
@@ -10871,7 +10871,7 @@
       "doc_order": 10,
       "list_id": "bc8ebda33de71ea9",
       "list_style": "ordered",
-      "parent_chunk_id": "b6990102c27281959ae24ad1bca57a729e46f9695f78e8e1eadc3939bb7429cf",
+      "parent_chunk_id": "7793b083fc864b06eb84f072f2fb1d4107c16788f5c4742ae7484cc6168f94ad",
       "parent_item_id": null,
       "position": 4,
       "section_anchor": "first-activation-for-a-github-organization",
@@ -10905,7 +10905,7 @@
       "doc_order": 11,
       "list_id": "bc8ebda33de71ea9",
       "list_style": "ordered",
-      "parent_chunk_id": "b6990102c27281959ae24ad1bca57a729e46f9695f78e8e1eadc3939bb7429cf",
+      "parent_chunk_id": "7793b083fc864b06eb84f072f2fb1d4107c16788f5c4742ae7484cc6168f94ad",
       "parent_item_id": null,
       "position": 5,
       "section_anchor": "first-activation-for-a-github-organization",
@@ -10938,20 +10938,22 @@
       "depth": 0,
       "doc_order": 16,
       "list_caption": "GitHub describes the setup in these guides:",
-      "list_id": "01d9a1dd2dfc75e1",
+      "list_id": "330d5818ae3c4374",
       "list_style": "unordered",
       "parent_chunk_id": "1172a1c4fee551eeb6dc5d208156bb068408e85ab369e73ba7b2ac4f258901bc",
       "parent_item_id": null,
       "position": 1,
       "section_anchor": "official-instructions",
       "sibling_ids": [
-        "903e66f1537afbf4030bb87ef879552528086919195e80aa0744b1369c5971fc"
+        "903e66f1537afbf4030bb87ef879552528086919195e80aa0744b1369c5971fc",
+        "d545dc1f67c02987ec4f2fcd5a0663e50fbc830f2cbd6f32cf90b9e21ac87dff"
       ],
       "sibling_previews": [
-        "[Setting up Sponsors for an o…"
+        "[Setting up Sponsors for an o…",
+        "[Setting up Sponsors for your…"
       ],
       "source_url": "https://www.opensourceeurope.org/docs/how-it-works/financial-contributions-how-to-donate/setting-up-github-sponsors/",
-      "total_siblings": 2
+      "total_siblings": 3
     },
     "source_file": ".opencrane/llmstxt/llms-full.txt",
     "source_name": "open-source-europe",
@@ -10967,24 +10969,57 @@
       "depth": 0,
       "doc_order": 17,
       "list_caption": "GitHub describes the setup in these guides:",
-      "list_id": "01d9a1dd2dfc75e1",
+      "list_id": "330d5818ae3c4374",
       "list_style": "unordered",
       "parent_chunk_id": "1172a1c4fee551eeb6dc5d208156bb068408e85ab369e73ba7b2ac4f258901bc",
       "parent_item_id": null,
       "position": 2,
       "section_anchor": "official-instructions",
       "sibling_ids": [
-        "b0fd42ccf8e18f76141318366ac83f58aeae82bf0214ed7f320ad39032003994"
+        "b0fd42ccf8e18f76141318366ac83f58aeae82bf0214ed7f320ad39032003994",
+        "d545dc1f67c02987ec4f2fcd5a0663e50fbc830f2cbd6f32cf90b9e21ac87dff"
       ],
       "sibling_previews": [
-        "[Using a fiscal host](https:/…"
+        "[Using a fiscal host](https:/…",
+        "[Setting up Sponsors for your…"
       ],
       "source_url": "https://www.opensourceeurope.org/docs/how-it-works/financial-contributions-how-to-donate/setting-up-github-sponsors/",
-      "total_siblings": 2
+      "total_siblings": 3
     },
     "source_file": ".opencrane/llmstxt/llms-full.txt",
     "source_name": "open-source-europe",
     "token_count": 57
+  },
+  {
+    "chunk_id": "d545dc1f67c02987ec4f2fcd5a0663e50fbc830f2cbd6f32cf90b9e21ac87dff",
+    "chunk_type": "list_item",
+    "content": "# Setting up GitHub Sponsors > Official instructions\nGitHub describes the setup in these guides:\n[Setting up Sponsors for your personal account](https://docs.github.com/en/sponsors/receiving-sponsorships-through-github-sponsors/setting-up-github-sponsors-for-your-personal-account)",
+    "line_start": null,
+    "metadata": {
+      "breadcrumb_path": "Setting up GitHub Sponsors > Official instructions",
+      "depth": 0,
+      "doc_order": 18,
+      "list_caption": "GitHub describes the setup in these guides:",
+      "list_id": "330d5818ae3c4374",
+      "list_style": "unordered",
+      "parent_chunk_id": "1172a1c4fee551eeb6dc5d208156bb068408e85ab369e73ba7b2ac4f258901bc",
+      "parent_item_id": null,
+      "position": 3,
+      "section_anchor": "official-instructions",
+      "sibling_ids": [
+        "b0fd42ccf8e18f76141318366ac83f58aeae82bf0214ed7f320ad39032003994",
+        "903e66f1537afbf4030bb87ef879552528086919195e80aa0744b1369c5971fc"
+      ],
+      "sibling_previews": [
+        "[Using a fiscal host](https:/…",
+        "[Setting up Sponsors for an o…"
+      ],
+      "source_url": "https://www.opensourceeurope.org/docs/how-it-works/financial-contributions-how-to-donate/setting-up-github-sponsors/",
+      "total_siblings": 3
+    },
+    "source_file": ".opencrane/llmstxt/llms-full.txt",
+    "source_name": "open-source-europe",
+    "token_count": 59
   },
   {
     "chunk_id": "cd4234bed7bf4d04d60545eae9a8249c5468f0dd5d67bf6bc3b0d16b897c9cbf",
@@ -19051,9 +19086,9 @@
     "token_count": 27
   },
   {
-    "chunk_id": "b6990102c27281959ae24ad1bca57a729e46f9695f78e8e1eadc3939bb7429cf",
+    "chunk_id": "7793b083fc864b06eb84f072f2fb1d4107c16788f5c4742ae7484cc6168f94ad",
     "chunk_type": "prose",
-    "content": "# Setting up GitHub Sponsors\n\nThis guide shows how to connect GitHub Sponsors for Organizations to your Collective.",
+    "content": "# Setting up GitHub Sponsors\n\nThis guide shows how to connect GitHub Sponsors to your Collective. A personal GitHub account and a GitHub organization can both receive sponsorships with Open Source Europe (OSE) as fiscal host.",
     "line_start": null,
     "metadata": {
       "breadcrumb_path": "Setting up GitHub Sponsors",
@@ -19067,7 +19102,7 @@
     },
     "source_file": ".opencrane/llmstxt/llms-full.txt",
     "source_name": "open-source-europe",
-    "token_count": 22
+    "token_count": 44
   },
   {
     "chunk_id": "9c9b1cb0f4771bc6bfa76ba7f7b78378a80a419680c2fe2e94fb0fc1147c6324",
@@ -19079,9 +19114,9 @@
       "doc_order": 2,
       "heading_path": "Setting up GitHub Sponsors > Choose your starting point",
       "next_chunk_id": "00009e0fd18789fe86bbb93862986086f36f2ee35390e5a574e11d008cdf9492",
-      "parent_chunk_id": "b6990102c27281959ae24ad1bca57a729e46f9695f78e8e1eadc3939bb7429cf",
+      "parent_chunk_id": "7793b083fc864b06eb84f072f2fb1d4107c16788f5c4742ae7484cc6168f94ad",
       "position": 2,
-      "prev_chunk_id": "b6990102c27281959ae24ad1bca57a729e46f9695f78e8e1eadc3939bb7429cf",
+      "prev_chunk_id": "7793b083fc864b06eb84f072f2fb1d4107c16788f5c4742ae7484cc6168f94ad",
       "section_anchor": "choose-your-starting-point",
       "source_url": "https://www.opensourceeurope.org/docs/how-it-works/financial-contributions-how-to-donate/setting-up-github-sponsors/"
     },
@@ -19098,8 +19133,8 @@
       "breadcrumb_path": "Setting up GitHub Sponsors",
       "doc_order": 6,
       "heading_path": "Setting up GitHub Sponsors > Choose your starting point",
-      "next_chunk_id": "da52a250a919eea01408de48212656f6509cc8fd1f00a51fd54ca1c0961db559",
-      "parent_chunk_id": "b6990102c27281959ae24ad1bca57a729e46f9695f78e8e1eadc3939bb7429cf",
+      "next_chunk_id": "94618d0b4eb9f0d9822299ac74136f01e94f58265b771326c9bf70c68c7246d0",
+      "parent_chunk_id": "7793b083fc864b06eb84f072f2fb1d4107c16788f5c4742ae7484cc6168f94ad",
       "position": 3,
       "prev_chunk_id": "9c9b1cb0f4771bc6bfa76ba7f7b78378a80a419680c2fe2e94fb0fc1147c6324",
       "source_url": "https://www.opensourceeurope.org/docs/how-it-works/financial-contributions-how-to-donate/setting-up-github-sponsors/"
@@ -19109,23 +19144,23 @@
     "token_count": 68
   },
   {
-    "chunk_id": "da52a250a919eea01408de48212656f6509cc8fd1f00a51fd54ca1c0961db559",
+    "chunk_id": "94618d0b4eb9f0d9822299ac74136f01e94f58265b771326c9bf70c68c7246d0",
     "chunk_type": "prose",
-    "content": "OSE’s GitHub organization is [opensourceeurope](https://github.com/opensourceeurope). You configure sponsorship for your own project through the fiscal-host route. Do not set up your own Stripe account for that route. If you see a payout setup step you did not expect, contact OSE.\n\nGitHub also supports personal sponsored accounts. This guide covers the setup for organizations. For a personal account, discuss your case with OSE.",
+    "content": "OSE’s GitHub organization is [opensourceeurope](https://github.com/opensourceeurope). You configure sponsorship for your own project through the fiscal-host route. Do not set up your own Stripe account for that route. If you see a payout setup step you did not expect, contact OSE.",
     "line_start": null,
     "metadata": {
       "breadcrumb_path": "Setting up GitHub Sponsors",
       "doc_order": 12,
       "heading_path": "Setting up GitHub Sponsors > First activation for a GitHub organization",
       "next_chunk_id": "c1f5b5451a9039ff0c2b499dde1bc2e3df05c567780125d364b865174c81d028",
-      "parent_chunk_id": "b6990102c27281959ae24ad1bca57a729e46f9695f78e8e1eadc3939bb7429cf",
+      "parent_chunk_id": "7793b083fc864b06eb84f072f2fb1d4107c16788f5c4742ae7484cc6168f94ad",
       "position": 4,
       "prev_chunk_id": "00009e0fd18789fe86bbb93862986086f36f2ee35390e5a574e11d008cdf9492",
       "source_url": "https://www.opensourceeurope.org/docs/how-it-works/financial-contributions-how-to-donate/setting-up-github-sponsors/"
     },
     "source_file": ".opencrane/llmstxt/llms-full.txt",
     "source_name": "open-source-europe",
-    "token_count": 87
+    "token_count": 60
   },
   {
     "chunk_id": "c1f5b5451a9039ff0c2b499dde1bc2e3df05c567780125d364b865174c81d028",
@@ -19137,9 +19172,9 @@
       "doc_order": 13,
       "heading_path": "Setting up GitHub Sponsors > Move GitHub Sponsors from another host",
       "next_chunk_id": "68decc171976f1f824cceacb15bf46f6a319e077548f9b182bb620d475c810c7",
-      "parent_chunk_id": "b6990102c27281959ae24ad1bca57a729e46f9695f78e8e1eadc3939bb7429cf",
+      "parent_chunk_id": "7793b083fc864b06eb84f072f2fb1d4107c16788f5c4742ae7484cc6168f94ad",
       "position": 5,
-      "prev_chunk_id": "da52a250a919eea01408de48212656f6509cc8fd1f00a51fd54ca1c0961db559",
+      "prev_chunk_id": "94618d0b4eb9f0d9822299ac74136f01e94f58265b771326c9bf70c68c7246d0",
       "section_anchor": "move-github-sponsors-from-another-host",
       "source_url": "https://www.opensourceeurope.org/docs/how-it-works/financial-contributions-how-to-donate/setting-up-github-sponsors/"
     },
@@ -19157,7 +19192,7 @@
       "doc_order": 14,
       "heading_path": "Setting up GitHub Sponsors > Fees and sponsorship benefits",
       "next_chunk_id": "1172a1c4fee551eeb6dc5d208156bb068408e85ab369e73ba7b2ac4f258901bc",
-      "parent_chunk_id": "b6990102c27281959ae24ad1bca57a729e46f9695f78e8e1eadc3939bb7429cf",
+      "parent_chunk_id": "7793b083fc864b06eb84f072f2fb1d4107c16788f5c4742ae7484cc6168f94ad",
       "position": 6,
       "prev_chunk_id": "c1f5b5451a9039ff0c2b499dde1bc2e3df05c567780125d364b865174c81d028",
       "section_anchor": "fees-and-sponsorship-benefits",
@@ -19177,7 +19212,7 @@
       "doc_order": 15,
       "heading_path": "Setting up GitHub Sponsors > Official instructions",
       "next_chunk_id": "0d152b0b3683966e145d66476a6886beead583aa58e31c5a688323d63e16428d",
-      "parent_chunk_id": "b6990102c27281959ae24ad1bca57a729e46f9695f78e8e1eadc3939bb7429cf",
+      "parent_chunk_id": "7793b083fc864b06eb84f072f2fb1d4107c16788f5c4742ae7484cc6168f94ad",
       "position": 7,
       "prev_chunk_id": "68decc171976f1f824cceacb15bf46f6a319e077548f9b182bb620d475c810c7",
       "section_anchor": "official-instructions",
@@ -19194,10 +19229,10 @@
     "line_start": null,
     "metadata": {
       "breadcrumb_path": "Setting up GitHub Sponsors",
-      "doc_order": 18,
+      "doc_order": 19,
       "heading_path": "Setting up GitHub Sponsors > Official instructions",
       "next_chunk_id": null,
-      "parent_chunk_id": "b6990102c27281959ae24ad1bca57a729e46f9695f78e8e1eadc3939bb7429cf",
+      "parent_chunk_id": "7793b083fc864b06eb84f072f2fb1d4107c16788f5c4742ae7484cc6168f94ad",
       "position": 8,
       "prev_chunk_id": "1172a1c4fee551eeb6dc5d208156bb068408e85ab369e73ba7b2ac4f258901bc",
       "source_url": "https://www.opensourceeurope.org/docs/how-it-works/financial-contributions-how-to-donate/setting-up-github-sponsors/"
