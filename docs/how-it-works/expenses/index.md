@@ -40,6 +40,34 @@ If someone cannot pay the cost first, OSE can pay the supplier directly on a com
 
 ***
 
+## Examples of expenses
+
+OSE reviews each expense, including the common costs in the following table. The table shows the usual type of expense for each cost:
+
+| Cost | Usual expense type |
+| --- | --- |
+| Servers, cloud hosting, storage, and content delivery networks (CDNs) | Reimbursement, or an invoice from the supplier to the Collective |
+| Domain names and Domain Name System (DNS) services | Reimbursement |
+| Developer program fees, such as the Apple Developer Program | Reimbursement |
+| Software subscriptions for the project, such as code hosting, code editors, design tools, and video calls | Reimbursement |
+| AI coding assistants | Reimbursement |
+| Continuous integration (CI) and build servers | Reimbursement, or an invoice from the supplier |
+| Development, maintenance, and system administration work | Invoice from the person who did the work, their company, a cooperative, or an umbrella company |
+| Design work | Invoice |
+| Hardware for development and testing, such as test devices | Reimbursement |
+| Travel and accommodation for conferences and hackathons | Reimbursement |
+| Stickers, banners, and other printed material | Reimbursement |
+
+For a recurring cost, such as a monthly server bill, submit the receipt for each bill. You can submit several bills in one expense.
+
+Ask OSE before you spend on the following:
+
+* Equipment that a person also uses privately, such as a laptop
+* Courses and training
+* Costs without a receipt or invoice, such as a lump sum for running costs
+
+***
+
 ## Types of expenses
 
 You can submit two main types of expenses:
@@ -87,7 +115,13 @@ There is no general fixed deadline to submit a reimbursement. You must still mee
 
 ## Paying service providers
 
-Collectives can pay service providers against a compliant invoice, including through a workers’ cooperative. Agree the work, price, and dates with the Collective. Then submit the invoice through Open Collective for review. OSE does not provide a standard employment or payroll service. If an arrangement requires OSE to sign a specific contract, OSE must discuss and accept it beforehand.
+Collectives can pay service providers against a compliant invoice. Service providers include the Collective’s own team members and admins. The invoice can come from you, as a self-employed person or a company. It can also come from a workers’ cooperative or an umbrella company, which employs you and invoices the Collective for your work.
+
+:::caution
+An invoice names the person who is paid and the person who represents the Collective that pays. One person cannot be both. If an admin invoices the Collective for their own work, the invoice must name another admin as the Collective’s representative. So a Collective needs at least two admins before an admin can invoice it for their work. OSE also recommends, but does not require, that the other admin approves the expense.
+:::
+
+Agree the work, price, and dates with the Collective. Then submit the invoice through Open Collective for review. OSE does not provide a standard employment or payroll service. If an arrangement requires OSE to sign a specific contract, OSE must discuss and accept the contract beforehand.
 
 ***
 
@@ -109,7 +143,9 @@ OSE aims to start the payment within seven business days. The expense must be co
 
 ## Approval workflow
 
-The Collective and OSE review expenses. If the only administrator asks for their own reimbursement, OSE can check the supporting documents and pay without a second approver from the Collective.
+The Collective and OSE review expenses. A reimbursement based on a receipt does not need a second admin. If the only admin asks for their own reimbursement, OSE can check the supporting documents and pay without a second approver from the Collective.
+
+An invoice from an admin for their own work must name another admin as the Collective’s representative, because the person who is paid cannot also represent the Collective that pays. For more information, see [Paying service providers](#paying-service-providers).
 
 OSE checks the documents before payment. OSE may reject incomplete or non-compliant expenses. A promised donation or grant is not an available balance. The Collective must receive the funds, and the funds must be available, before OSE pays.
 
@@ -134,7 +170,7 @@ Follow these practices when you submit an expense:
 
 * Keep sensitive information out of the expense title. The public can see an expense's title, amount, and public display name. The public cannot see supporting documents and payment details.
 * Double-check amounts, details, and receipts before you submit.
-* Use expense comments for routine questions and follow-up. Comments are not public. The expense submitter, the Collective's administrators, and the fiscal host's administrators can see them. For sensitive information that the Collective's administrators should not see, email <home@opensourceeurope.org> directly.
+* Use expense comments for routine questions and follow-up. Comments are not public. The expense submitter, the Collective's admins, and the fiscal host's admins can see them. For sensitive information that the Collective's admins should not see, email <home@opensourceeurope.org> directly.
 
 :::note
 For help, email OSE at <home@opensourceeurope.org>.

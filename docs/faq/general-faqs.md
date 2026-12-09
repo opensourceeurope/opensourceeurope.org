@@ -12,7 +12,7 @@ When your initiative joins Open Source Europe (OSE), it can:
 * Pay invoices and reimburse expenses
 * Offer full budget transparency to your community
 * Operate without creating your own legal entity
-* Pay service providers on compliant invoices, including through workers’ cooperatives
+* Pay service providers on compliant invoices, including invoices from a workers’ cooperative or an umbrella company that employs the person who did the work
 * Reimburse eligible volunteer expenses
 
 ***
@@ -126,9 +126,9 @@ OSE takes its fees as a percentage of incoming contributions, so you can start s
 
 Every Collective that OSE hosts keeps its balance in euros (EUR). Donors can still give in other currencies, such as US dollars. These contributions arrive in the balance as euros.
 
-## Paying collaborators
+## Paying service providers
 
-Collectives can pay service providers against a compliant invoice, including through a workers’ cooperative. Agree the work, price, and dates with the Collective and submit the invoice through Open Collective for review. OSE does not provide a standard employment or payroll service. If an arrangement needs OSE to sign a specific contract, discuss the arrangement with OSE and get its acceptance first.
+Collectives can pay service providers against a compliant invoice. Service providers include the Collective’s own team members and admins. An admin’s invoice for their own work must name another admin as the Collective’s representative, because the person who is paid cannot also represent the Collective that pays. OSE does not provide a standard employment or payroll service. For more information, see [Paying service providers](/docs/how-it-works/expenses/#paying-service-providers).
 
 ## Discounts and nonprofit benefits
 
