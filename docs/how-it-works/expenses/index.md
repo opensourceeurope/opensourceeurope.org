@@ -118,7 +118,7 @@ There is no general fixed deadline to submit a reimbursement. You must still mee
 Collectives can pay service providers against a compliant invoice. Service providers include the Collective’s own team members and admins. The invoice can come from you, as a self-employed person or a company. It can also come from a workers’ cooperative or an umbrella company, which employs you and invoices the Collective for your work.
 
 :::caution
-If an admin invoices the Collective for their own work, the invoice must name another admin as the Collective’s representative. The admin who is paid cannot also represent the Collective on the same invoice. So a Collective needs at least two admins before an admin can invoice it for their work. OSE recommends that the other admin also approves the expense on Open Collective.
+An invoice names the person who is paid and the person who represents the Collective that pays. One person cannot be both. If an admin invoices the Collective for their own work, the invoice must name another admin as the Collective’s representative. So a Collective needs at least two admins before an admin can invoice it for their work. OSE also recommends, but does not require, that the other admin approves the expense.
 :::
 
 Agree the work, price, and dates with the Collective. Then submit the invoice through Open Collective for review. OSE does not provide a standard employment or payroll service. If an arrangement requires OSE to sign a specific contract, OSE must discuss and accept the contract beforehand.
@@ -143,9 +143,9 @@ OSE aims to start the payment within seven business days. The expense must be co
 
 ## Approval workflow
 
-The Collective and OSE review expenses. If the only admin asks for their own reimbursement, OSE can check the supporting documents and pay without a second approver from the Collective. This exception covers reimbursements only.
+The Collective and OSE review expenses. A reimbursement based on a receipt does not need a second admin. If the only admin asks for their own reimbursement, OSE can check the supporting documents and pay without a second approver from the Collective.
 
-An invoice from an admin for their own work must name another admin as the Collective’s representative. For more information, see [Paying service providers](#paying-service-providers).
+An invoice from an admin for their own work must name another admin as the Collective’s representative, because the person who is paid cannot also represent the Collective that pays. For more information, see [Paying service providers](#paying-service-providers).
 
 OSE checks the documents before payment. OSE may reject incomplete or non-compliant expenses. A promised donation or grant is not an available balance. The Collective must receive the funds, and the funds must be available, before OSE pays.
 
