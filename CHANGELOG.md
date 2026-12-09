@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.17.10](https://github.com/opensourceeurope/opensourceeurope.org/compare/v0.17.9...v0.17.10) (2026-12-09)
+
+
+### Bug Fixes
+
+* **docs:** add expense examples and explain how admins invoice their own work ([#546](https://github.com/opensourceeurope/opensourceeurope.org/issues/546)) ([9fcde2f](https://github.com/opensourceeurope/opensourceeurope.org/commit/9fcde2f993d06d3a0f0b837dba5aa5db85768ea1))
+
 ## [0.17.9](https://github.com/opensourceeurope/opensourceeurope.org/compare/v0.17.8...v0.17.9) (2026-12-09)
 
 
