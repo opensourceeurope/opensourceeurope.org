@@ -128,7 +128,7 @@ Every Collective that OSE hosts keeps its balance in euros (EUR). Donors can sti
 
 ## Paying service providers
 
-Collectives can pay service providers against a compliant invoice. Service providers include the Collective’s own team members and admins. Another admin must approve an admin’s invoice for their own work. OSE does not provide a standard employment or payroll service. For more information, see [Paying service providers](/docs/how-it-works/expenses/#paying-service-providers).
+Collectives can pay service providers against a compliant invoice. Service providers include the Collective’s own team members and admins. An admin’s invoice for their own work must name another admin as the Collective’s representative. OSE does not provide a standard employment or payroll service. For more information, see [Paying service providers](/docs/how-it-works/expenses/#paying-service-providers).
 
 ## Discounts and nonprofit benefits
 
