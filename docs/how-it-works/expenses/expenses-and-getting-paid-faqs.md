@@ -7,7 +7,7 @@ For the steps from planning a purchase to payment, start with the [expense guide
 
 ## How does paying people work?
 
-Submit an expense through the Collective’s page. The Collective and Open Source Europe (OSE) review expenses. If the sole administrator requests their own reimbursement, OSE can check the supporting documents and pay without a second approver on the Collective side.
+Submit an expense through the Collective’s page. The Collective and Open Source Europe (OSE) review expenses. If the only admin requests their own reimbursement, OSE can check the supporting documents and pay without a second approver on the Collective side.
 
 OSE aims to start the payment within seven business days. These days count from when the expense is complete and approved, and the Collective has received the necessary funds and has them available. Bank processing time comes on top. The seven days are a target, not a guaranteed date of receipt.
 
@@ -38,7 +38,7 @@ For more information, see [Invoices or reimbursements?](/docs/how-it-works/expen
 
 ## Can we pay people for their time?
 
-Collectives can pay people for their work against a compliant invoice, including their own members and admins. An admin’s invoice for their own work needs approval from another admin. OSE does not provide a standard employment or payroll service. For who can issue the invoice and how approval works, see [Paying service providers](/docs/how-it-works/expenses/#paying-service-providers).
+Collectives can pay service providers against a compliant invoice. Service providers include the Collective’s own team members and admins. Another admin must approve an admin’s invoice for their own work. OSE does not provide a standard employment or payroll service. For more information, see [Paying service providers](/docs/how-it-works/expenses/#paying-service-providers).
 
 ## Which documents are needed?
 
@@ -70,4 +70,4 @@ The public budget shows an expense’s title, amount, and public display name. D
 
 ## Need help?
 
-Use the comments on the expense for routine questions and follow-up. Expense comments are not public. The expense submitter, the Collective’s administrators, and the fiscal host’s administrators can see them. For sensitive information that the Collective’s administrators should not see, email OSE directly at <home@opensourceeurope.org>. For more information, see [Open Collective’s expense-comment guidance](https://documentation.opencollective.com/expenses-and-getting-paid/editing-an-expense).
+Use the comments on the expense for routine questions and follow-up. Expense comments are not public. The expense submitter, the Collective’s admins, and the fiscal host’s admins can see them. For sensitive information that the Collective’s administrators should not see, email OSE directly at <home@opensourceeurope.org>. For more information, see [Open Collective’s expense-comment guidance](https://documentation.opencollective.com/expenses-and-getting-paid/editing-an-expense).

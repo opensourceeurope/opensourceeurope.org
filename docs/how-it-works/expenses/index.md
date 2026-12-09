@@ -38,30 +38,33 @@ OSE does not ask for advance approval of every ordinary expense. If you are not 
 
 If someone cannot pay the cost first, OSE can pay the supplier directly on a compliant invoice. OSE does not provide advances to individuals. OSE may pay a supplier deposit before delivery or completion. OSE must first review and agree to the documents and conditions, and the funds must be available.
 
+***
+
 ## Examples of expenses
 
-Collectives hosted by OSE regularly pay for the costs in the following table. The list shows common cases and is not complete. OSE still reviews each expense.
+OSE reviews each expense, including the common costs in the following table. The table shows the usual type of expense for each cost:
 
-| Cost                                                                                                          | Usual request type                                                                         |
-| ------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
-| Servers, cloud hosting, storage and CDN                                                                       | Reimbursement, or an invoice from the provider to the Collective                           |
-| Domains and DNS                                                                                               | Reimbursement                                                                              |
-| Developer program fees, such as the Apple Developer Program                                                   | Reimbursement                                                                              |
-| Software subscriptions used for the project, such as code hosting, IDEs, design tools, video calls and AI coding assistants | Reimbursement                                                                              |
-| CI and build servers                                                                                          | Reimbursement, or an invoice from the provider                                             |
-| Development, maintenance and system administration work                                                       | Invoice from the person or company that did the work, or from a cooperative or umbrella company |
-| Design work                                                                                                   | Invoice                                                                                    |
-| Hardware for development and testing, such as test devices                                                    | Reimbursement                                                                              |
-| Travel and accommodation for conferences and hackathons                                                       | Reimbursement                                                                              |
-| Stickers, banners and other printed material                                                                  | Reimbursement                                                                              |
+| Cost | Usual expense type |
+| --- | --- |
+| Servers, cloud hosting, storage, and content delivery networks (CDNs) | Reimbursement, or an invoice from the supplier to the Collective |
+| Domain names and Domain Name System (DNS) services | Reimbursement |
+| Developer program fees, such as the Apple Developer Program | Reimbursement |
+| Software subscriptions for the project, such as code hosting, code editors, design tools, and video calls | Reimbursement |
+| AI coding assistants | Reimbursement |
+| Continuous integration (CI) and build servers | Reimbursement, or an invoice from the supplier |
+| Development, maintenance, and system administration work | Invoice from the person who did the work, their company, a cooperative, or an umbrella company |
+| Design work | Invoice |
+| Hardware for development and testing, such as test devices | Reimbursement |
+| Travel and accommodation for conferences and hackathons | Reimbursement |
+| Stickers, banners, and other printed material | Reimbursement |
 
 For a recurring cost, such as a monthly server bill, submit the receipt for each bill. You can submit several bills in one expense.
 
 Ask OSE before you spend on the following:
 
-* Equipment that a person also uses privately, such as a laptop.
-* Courses and training.
-* Anything without a receipt or invoice, such as a lump sum for running costs.
+* Equipment that a person also uses privately, such as a laptop
+* Courses and training
+* Costs without a receipt or invoice, such as a lump sum for running costs
 
 ***
 
@@ -112,14 +115,13 @@ There is no general fixed deadline to submit a reimbursement. You must still mee
 
 ## Paying service providers
 
-Collectives can pay people for their work against a compliant invoice, including their own members and admins. The invoice can come from either of the following:
+Collectives can pay service providers against a compliant invoice. Service providers include the Collective’s own team members and admins. The invoice can come from you, as a self-employed person or a company. It can also come from a workers’ cooperative or an umbrella company, which employs you and invoices the Collective for your work.
 
-* You, in your own name, as a self-employed person or a company.
-* A workers’ cooperative or umbrella company that invoices the Collective for you.
+:::caution
+If an admin submits an invoice for their own work, another admin of the Collective must approve the invoice. A Collective with one admin must add a second admin before OSE pays that admin for their work.
+:::
 
-If an admin of the Collective submits an invoice for their own work, another admin of the Collective must approve it. The admin who submitted the invoice does not approve it. A Collective with only one admin adds a second admin before it pays that admin for their work.
-
-Agree the work, price, and dates with the Collective. Then submit the invoice through Open Collective for review. OSE does not provide a standard employment or payroll service. If an arrangement requires OSE to sign a specific contract, OSE must discuss and accept it beforehand.
+Agree the work, price, and dates with the Collective. Then submit the invoice through Open Collective for review. OSE does not provide a standard employment or payroll service. If an arrangement requires OSE to sign a specific contract, OSE must discuss and accept the contract beforehand.
 
 ***
 
@@ -141,9 +143,9 @@ OSE aims to start the payment within seven business days. The expense must be co
 
 ## Approval workflow
 
-The Collective and OSE review expenses. If the only administrator asks for their own reimbursement, OSE can check the supporting documents and pay without a second approver from the Collective.
+The Collective and OSE review expenses. If the only admin asks for their own reimbursement, OSE can check the supporting documents and pay without a second approver from the Collective. This exception covers reimbursements only.
 
-An invoice from an admin for their own work always needs approval from another admin of the Collective. See [Paying service providers](#paying-service-providers).
+Another admin of the Collective must approve an invoice from an admin for their own work. For more information, see [Paying service providers](#paying-service-providers).
 
 OSE checks the documents before payment. OSE may reject incomplete or non-compliant expenses. A promised donation or grant is not an available balance. The Collective must receive the funds, and the funds must be available, before OSE pays.
 
@@ -168,7 +170,7 @@ Follow these practices when you submit an expense:
 
 * Keep sensitive information out of the expense title. The public can see an expense's title, amount, and public display name. The public cannot see supporting documents and payment details.
 * Double-check amounts, details, and receipts before you submit.
-* Use expense comments for routine questions and follow-up. Comments are not public. The expense submitter, the Collective's administrators, and the fiscal host's administrators can see them. For sensitive information that the Collective's administrators should not see, email <home@opensourceeurope.org> directly.
+* Use expense comments for routine questions and follow-up. Comments are not public. The expense submitter, the Collective's admins, and the fiscal host's admins can see them. For sensitive information that the Collective's admins should not see, email <home@opensourceeurope.org> directly.
 
 :::note
 For help, email OSE at <home@opensourceeurope.org>.
