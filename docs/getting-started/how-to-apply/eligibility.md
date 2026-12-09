@@ -65,8 +65,8 @@ If your initiative meets the criteria on this page, follow the [How to apply](/d
 
 If you have questions, [contact OSE](mailto:home@opensourceeurope.org).
 
-## Affiliation with another organization
+## Other fiscal hosts and affiliations
 
-OSE may accept an initiative that has another fiscal host at the same time, after review. For example, F-Droid has a fiscal host in the European Union and one in the United States. OSE, under Belgian law, hosts [one F-Droid Collective](https://opencollective.com/f-droid-euro). Open Source Collective, under United States law, hosts [the other F-Droid Collective](https://opencollective.com/f-droid).
+OSE may host an initiative that also has another fiscal host, after review. For example, F-Droid has two fiscal hosts. OSE, in the European Union, hosts [one F-Droid Collective](https://opencollective.com/f-droid-euro). Open Source Collective, in the United States, hosts [the other F-Droid Collective](https://opencollective.com/f-droid).
 
 OSE may also accept a technical or community affiliation with another organization after review. Affiliation alone does not mean fiscal hosting.
