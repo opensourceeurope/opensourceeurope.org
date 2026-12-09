@@ -1,5 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test, type Locator, type Page } from '@playwright/test';
+import { expect, test, type Locator, type Page, type Request } from '@playwright/test';
 
 const CHAT_URL = 'http://localhost:8090/chat';
 const CONSENT = JSON.stringify({ v: 1, analytics: 'denied' });
@@ -7,11 +7,16 @@ const CONSENT = JSON.stringify({ v: 1, analytics: 'denied' });
 const CORS = { 'access-control-allow-origin': '*', 'access-control-allow-headers': 'content-type' };
 
 /** Answers the cross-origin preflight and the POST of the chat function. */
+/** True for the request that starts the documentation search when the visitor first uses the chat. */
+const isWarm = (r: Request): boolean => (r.postData() ?? '').includes('"warm":true');
+/** A POST with a question or a summary, not the request that starts the search. */
+const isChatPost = (r: Request): boolean => r.url() === CHAT_URL && r.method() === 'POST' && !isWarm(r);
+
 async function mockChat(page: Page, reply: { answer: string; citations: unknown[] }, seen: string[] = []) {
   await page.route(CHAT_URL, async (route) => {
     const request = route.request();
-    seen.push(request.method());
-    if (request.method() === 'OPTIONS') return route.fulfill({ status: 204, headers: CORS });
+    seen.push(isWarm(request) ? 'warm' : request.method());
+    if (request.method() === 'OPTIONS' || isWarm(request)) return route.fulfill({ status: 204, headers: CORS });
     return route.fulfill({ status: 200, headers: { ...CORS, 'content-type': 'application/json' }, body: JSON.stringify(reply) });
   });
 }
@@ -21,7 +26,7 @@ const sse = (event: string, data: unknown) => `event: ${event}\ndata: ${JSON.str
 /** Answers the POST with an event stream made of several events. */
 async function mockChatStream(page: Page, body: string) {
   await page.route(CHAT_URL, async (route) => {
-    if (route.request().method() === 'OPTIONS') return route.fulfill({ status: 204, headers: CORS });
+    if (route.request().method() === 'OPTIONS' || isWarm(route.request())) return route.fulfill({ status: 204, headers: CORS });
     return route.fulfill({ status: 200, headers: { ...CORS, 'content-type': 'text/event-stream' }, body });
   });
 }
@@ -49,7 +54,7 @@ test.describe('ask panel', () => {
     const chat: string[] = [];
     page.on('request', (r) => {
       if (r.resourceType() === 'script') scripts.push(r.url());
-      if (r.url().startsWith(CHAT_URL)) chat.push(r.method());
+      if (r.url().startsWith(CHAT_URL)) chat.push(isWarm(r) ? 'warm' : r.method());
     });
     await mockChat(page, { answer: 'Hello', citations: [] }, chat);
     await page.goto('/about/', { waitUntil: 'load' });
@@ -60,7 +65,9 @@ test.describe('ask panel', () => {
     await button(page).click();
     await expect(dialog(page)).toBeVisible();
     await expect.poll(() => scripts.length).toBeGreaterThan(before);
-    expect(chat).toEqual([]);
+    // Opening the panel focuses the question field, which only starts the search.
+    await expect.poll(() => chat.length).toBeGreaterThan(0);
+    expect(new Set(chat)).toEqual(new Set(['warm']));
   });
 
   test('opens, answers and closes', async ({ page }) => {
@@ -91,7 +98,7 @@ test.describe('ask panel', () => {
     await page.goto('/about/');
     await button(page).click();
     await expect(dialog(page)).toBeVisible();
-    const honeypot = dialog(page).locator('input[name="website"]');
+    const honeypot = dialog(page).locator('input[name="subject"]');
     await expect(honeypot).toHaveAttribute('tabindex', '-1');
     await expect(honeypot).toHaveAttribute('aria-hidden', 'true');
     await expect(honeypot).not.toBeInViewport();
@@ -134,7 +141,7 @@ test.describe('ask panel', () => {
     const bodies: Array<{ analyticsOptIn: unknown }> = [];
     await mockChat(page, { answer: 'Mocked answer text.', citations: [] });
     page.on('request', (r) => {
-      if (r.url() === CHAT_URL && r.method() === 'POST') bodies.push(r.postDataJSON());
+      if (isChatPost(r)) bodies.push(r.postDataJSON());
     });
     await page.goto('/about/');
     const status = page.locator('dialog [data-chat-sharing-text]');
@@ -167,7 +174,7 @@ test.describe('ask panel', () => {
     const posts: Array<{ body: Record<string, unknown>; type: string }> = [];
     await mockChat(page, { answer: 'Mocked answer text.', citations: [] });
     page.on('request', (r) => {
-      if (r.url() === CHAT_URL && r.method() === 'POST') posts.push({ body: r.postDataJSON(), type: r.headers()['content-type'] ?? '' });
+      if (isChatPost(r)) posts.push({ body: r.postDataJSON(), type: r.headers()['content-type'] ?? '' });
     });
     await page.goto('/about/');
     await button(page).click();
@@ -198,7 +205,7 @@ test.describe('ask panel', () => {
     const posts: unknown[] = [];
     await mockChat(page, { answer: 'Mocked answer text.', citations: [] });
     page.on('request', (r) => {
-      if (r.url() === CHAT_URL && r.method() === 'POST') posts.push(r.postDataJSON());
+      if (isChatPost(r)) posts.push(r.postDataJSON());
     });
     await page.goto('/about/');
     await button(page).click();

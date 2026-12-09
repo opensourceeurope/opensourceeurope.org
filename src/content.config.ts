@@ -134,6 +134,10 @@ const settings = defineCollection({
             status_searching: z.string().includes('{query}'),
             status_writing: z.string().min(1),
             status_ready: z.string().min(1),
+            // While the documentation search starts. {seconds} is replaced with the seconds left before the chat asks again.
+            status_starting: z.string().includes('{seconds}'),
+            // Under the countdown: why the wait happens, followed by the local_link.
+            starting_note: z.string().min(1),
             stop_label: z.string().min(1),
             stopped_note: z.string().min(1),
             followups_label: z.string().min(1),
@@ -141,6 +145,8 @@ const settings = defineCollection({
             error_busy: z.string().min(1),
             error_unavailable: z.string().min(1),
             error_timeout: z.string().min(1),
+            // The documentation search did not start after the automatic retries.
+            error_starting: z.string().min(1),
             no_js: z.string().min(1),
             open_label: z.string().min(1),
             close_label: z.string().min(1),
@@ -165,6 +171,19 @@ const settings = defineCollection({
             address: z.object({ locality: z.string().min(1), country: z.string().length(2) }).strict().optional(),
             // Other profiles of OSE, so search engines and AI tools connect them to the site.
             same_as: z.array(z.url()).optional(),
+          })
+          .strict(),
+        // The texts on the share images that the build draws for each page (src/lib/og.ts).
+        share_image: z
+          .object({
+            // The heading of the generic image, which the home page and pages without their own image use.
+            default_title: z.string().min(1),
+            default_description: z.string().min(1),
+            // The label in the corner of the image of each part of the site.
+            docs_label: z.string().min(1),
+            blog_label: z.string().min(1),
+            services_label: z.string().min(1),
+            legal_label: z.string().min(1),
           })
           .strict(),
         nav: z.array(link.extend({ icon: z.literal('ai').optional() }).strict()),

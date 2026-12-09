@@ -31,6 +31,13 @@
  * All text comes from opts.texts. Nothing is persisted. Whether a question is
  * shared follows the consent banner (readConsent), read on every send.
  *
+ * Search start: the chat function's search stops when nobody uses it. The
+ * first focus or press in the chat asks the function to start it (warmChat).
+ * When an answer still fails with "starting", a message counts down
+ * STARTING_WAIT_S seconds, says why, and the question goes out again, at most
+ * STARTING_RETRIES times. The countdown line is hidden from screen readers:
+ * the status element says it once.
+ *
  * Summary: with analytics consent, the turns asked while it was granted are
  * kept until the visitor leaves. summarize() sends them once to the chat
  * function, which logs a summary without personal data. The panel calls it
@@ -38,12 +45,16 @@
  * Turns asked without consent are never sent, and a withdrawn consent drops
  * the turns that wait.
  */
-import { streamChat, sendSummary, ChatError, type ChatStatus } from './client';
+import { streamChat, sendSummary, warmChat, ChatError, type ChatStatus } from './client';
 import { renderMarkdown } from './markdown';
 import { CONSENT_EVENT, readConsent } from '../consent';
-import type { ChatMessage, ChatTexts, Citation } from './types';
+import type { ChatMessage, ChatReply, ChatTexts, Citation } from './types';
 
 const LONG_WAIT_MS = 1400;
+// A cold search server took about 55 s to start. The first attempt already
+// waited up to 25 s for it, so two waits of 20 s cover the rest.
+export const STARTING_WAIT_S = 20;
+export const STARTING_RETRIES = 2;
 
 function el(tag: string, className?: string, text?: string): HTMLElement {
   const n = document.createElement(tag);
@@ -69,7 +80,7 @@ export function mountChat(
   const sendBtn = need<HTMLButtonElement>(root, '[data-chat-send]');
   const sharingText = root.querySelector<HTMLElement>('[data-chat-sharing-text]');
   // The hidden spam trap. People never see it, so only a bot fills it in.
-  const honeypot = root.querySelector<HTMLInputElement>('[data-chat-honeypot]');
+  const honeypot = root.querySelector<HTMLInputElement>('[data-chat-aux]');
   let statusEl = root.querySelector<HTMLElement>('[data-chat-status]');
   if (!statusEl) {
     statusEl = el('p', 'visually-hidden');
@@ -104,6 +115,17 @@ export function mountChat(
   };
   showSharing();
   listen<Event>(document, CONSENT_EVENT, showSharing);
+
+  // Starts the search on the first sign of use, not on page load. Not on
+  // pointerenter: that also fires when the page scrolls under a resting pointer.
+  let warmed = false;
+  const warm = (): void => {
+    if (warmed) return;
+    warmed = true;
+    warmChat(endpoint);
+  };
+  listen<Event>(root, 'focusin', warm);
+  listen<Event>(root, 'pointerdown', warm);
 
   const summarize = (): void => {
     const turns = unsummarised;
@@ -214,6 +236,7 @@ export function mountChat(
     if (code === 'busy') return texts.error_busy;
     if (code === 'unavailable') return texts.error_unavailable;
     if (code === 'timeout') return texts.error_timeout;
+    if (code === 'starting') return texts.error_starting;
     return texts.error;
   };
 
@@ -259,6 +282,56 @@ export function mountChat(
     };
   };
 
+  const startingText = (seconds: number): string => texts.status_starting.replace('{seconds}', String(seconds));
+
+  // The message shown while the documentation search starts: a countdown line
+  // and a note with the link to the local setup. Created on the first wait.
+  const renderStarting = (): { wrap: HTMLElement; line: HTMLElement } => {
+    const wrap = el('div', 'msg msg--assistant msg--starting');
+    wrap.appendChild(el('span', 'msg__role', texts.assistant_label));
+    const bubble = el('div', 'msg__bubble');
+    const line = el('p', 'msg__countdown');
+    line.setAttribute('aria-hidden', 'true');
+    const note = el('p', 'msg__note', `${texts.starting_note} `);
+    const link = el('a', 'chat__meta-link', texts.local_link.label) as HTMLAnchorElement;
+    link.href = texts.local_link.href;
+    note.appendChild(link);
+    bubble.appendChild(line);
+    bubble.appendChild(note);
+    wrap.appendChild(bubble);
+    follow(() => transcript.appendChild(wrap));
+    return { wrap, line };
+  };
+
+  // Counts down on the line. Rejects with ChatError('aborted') when stopped.
+  const countdown = (line: HTMLElement, signal: AbortSignal): Promise<void> =>
+    new Promise((resolve, reject) => {
+      let left = STARTING_WAIT_S;
+      line.hidden = false;
+      line.textContent = startingText(left);
+      announce(startingText(left));
+      const tick = setInterval(() => {
+        left -= 1;
+        if (left > 0) {
+          line.textContent = startingText(left);
+          return;
+        }
+        finish();
+        resolve();
+      }, 1000);
+      const onAbort = (): void => {
+        finish();
+        reject(new ChatError('aborted'));
+      };
+      const finish = (): void => {
+        clearInterval(tick);
+        signal.removeEventListener('abort', onAbort);
+      };
+      // destroy() aborts the signal, which also stops the countdown.
+      if (signal.aborted) onAbort();
+      else signal.addEventListener('abort', onAbort, { once: true });
+    });
+
   // A function replacement, so "$&" or "$1" in a query stays literal.
   const statusText = (s: ChatStatus): string => {
     if (s.kind === 'writing') return texts.status_writing;
@@ -277,6 +350,8 @@ export function mountChat(
     const question = input.value.trim();
     if (!question) return;
     inFlight = true;
+    // The question itself starts the search: no separate request after it.
+    warmed = true;
 
     root.querySelector('[data-chat-empty]')?.remove();
     clearFollowups();
@@ -301,9 +376,11 @@ export function mountChat(
       partial = '';
     };
 
-    try {
+    // The message with the countdown, while the documentation search starts.
+    let starting: { wrap: HTMLElement; line: HTMLElement } | undefined;
+    const ask = () => {
       sharedTurn = sharing();
-      const reply = await streamChat(endpoint, conversation.slice(), sharedTurn, {
+      return streamChat(endpoint, conversation.slice(), sharedTurn, {
         signal: controller.signal,
         website: honeypot?.value.trim() || undefined,
         onStream: () => loader?.keep(),
@@ -337,6 +414,28 @@ export function mountChat(
           });
         },
       });
+    };
+
+    try {
+      let reply!: ChatReply;
+      for (let attempt = 0; ; attempt++) {
+        try {
+          reply = await ask();
+          break;
+        } catch (err) {
+          if (!(err instanceof ChatError && err.code === 'starting') || attempt >= STARTING_RETRIES) throw err;
+          dropStreamed();
+          loader?.done();
+          loader = undefined;
+          starting ??= renderStarting();
+          await countdown(starting.line, controller.signal);
+          starting.line.hidden = true;
+          announce(texts.loading);
+          loader = showLoader();
+        }
+      }
+      // The note stays above the answer; the countdown is over.
+      starting?.line.remove();
       loader?.done();
       // The streamed text makes way for a new message with the final answer,
       // which the transcript's live region announces once.
@@ -350,6 +449,12 @@ export function mountChat(
       announce(texts.status_ready);
     } catch (err) {
       loader?.done();
+      starting?.line.remove();
+      // A question without any answer leaves the history, so the next
+      // request does not send it again.
+      const unanswered = (): void => {
+        if (conversation.at(-1)?.role === 'user') conversation.pop();
+      };
       if (err instanceof ChatError && err.code === 'aborted') {
         // Stopped by the visitor: keep what arrived, with a short note.
         let wrap = streaming?.wrap;
@@ -358,16 +463,22 @@ export function mountChat(
           streaming.bubble.setAttribute('aria-busy', 'false');
           conversation.push({ role: 'assistant', content: partial });
           if (sharedTurn) unsummarised.push({ role: 'user', content: question }, { role: 'assistant', content: partial });
+        } else if (starting) {
+          // Stopped during the wait: the note goes into the starting message.
+          wrap = starting.wrap;
+          unanswered();
         } else {
           wrap = el('div', 'msg msg--assistant');
           wrap.appendChild(el('span', 'msg__role', texts.assistant_label));
           transcript.appendChild(wrap);
+          unanswered();
         }
         const note = el('p', 'msg__note', texts.stopped_note);
         follow(() => wrap!.appendChild(note));
         announce(texts.stopped_note);
       } else {
         dropStreamed();
+        unanswered();
         announce('');
         if (!(err instanceof ChatError)) console.error(err);
         renderError(err);

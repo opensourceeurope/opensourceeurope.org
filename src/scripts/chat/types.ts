@@ -22,7 +22,8 @@ export interface ChatTexts {
   intro: string;
   placeholder: string;
   input_label: string;
-  honeypot_label: string;
+  /** The spam trap's label. Chat.astro renders it and leaves it out of data-chat-texts. */
+  honeypot_label?: string;
   send_label: string;
   suggestions_label: string;
   suggestions: string[];
@@ -42,6 +43,9 @@ export interface ChatTexts {
   status_searching: string;
   status_writing: string;
   status_ready: string;
+  /** {seconds} is replaced with the seconds left before the chat asks again. */
+  status_starting: string;
+  starting_note: string;
   stop_label: string;
   stopped_note: string;
   followups_label: string;
@@ -49,6 +53,7 @@ export interface ChatTexts {
   error_busy: string;
   error_unavailable: string;
   error_timeout: string;
+  error_starting: string;
   no_js: string;
   open_label: string;
   close_label: string;

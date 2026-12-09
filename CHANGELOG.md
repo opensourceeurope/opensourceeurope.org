@@ -1,5 +1,265 @@
 # Changelog
 
+## [0.17.7](https://github.com/opensourceeurope/opensourceeurope.org/compare/v0.17.6...v0.17.7) (2026-12-04)
+
+
+### Bug Fixes
+
+* **chat:** wait for the search to start instead of answering without the docs ([#560](https://github.com/opensourceeurope/opensourceeurope.org/issues/560)) ([8794c70](https://github.com/opensourceeurope/opensourceeurope.org/commit/8794c70cf10a0477d60f70373479fb60d4498ee2))
+
+## [0.17.6](https://github.com/opensourceeurope/opensourceeurope.org/compare/v0.17.5...v0.17.6) (2026-11-26)
+
+
+### Bug Fixes
+
+* stop the spam traps naming themselves and drop test posts ([#558](https://github.com/opensourceeurope/opensourceeurope.org/issues/558)) ([4f7a4f4](https://github.com/opensourceeurope/opensourceeurope.org/commit/4f7a4f431ac67e87c181933aaf4df3199f28d895))
+
+## [0.17.5](https://github.com/opensourceeurope/opensourceeurope.org/compare/v0.17.4...v0.17.5) (2026-11-24)
+
+
+### Bug Fixes
+
+* **knowledge:** weekly OSE knowledge refresh ([#555](https://github.com/opensourceeurope/opensourceeurope.org/issues/555)) ([c826042](https://github.com/opensourceeurope/opensourceeurope.org/commit/c826042abb211896140a867b03d63162b0649b73))
+
+## [0.17.4](https://github.com/opensourceeurope/opensourceeurope.org/compare/v0.17.3...v0.17.4) (2026-11-24)
+
+
+### Bug Fixes
+
+* explain the two-step application, legal names and who fits OSE in the docs ([#488](https://github.com/opensourceeurope/opensourceeurope.org/issues/488)) ([1855c81](https://github.com/opensourceeurope/opensourceeurope.org/commit/1855c816ae29c09fb35f79aa26aaf02fca2adf81))
+
+## [0.17.3](https://github.com/opensourceeurope/opensourceeurope.org/compare/v0.17.2...v0.17.3) (2026-11-24)
+
+
+### Bug Fixes
+
+* **knowledge:** weekly OSE knowledge refresh ([#552](https://github.com/opensourceeurope/opensourceeurope.org/issues/552)) ([1727b30](https://github.com/opensourceeurope/opensourceeurope.org/commit/1727b309b46f3a48d86346cba9e1097d222c0e45))
+
+## [0.17.2](https://github.com/opensourceeurope/opensourceeurope.org/compare/v0.17.1...v0.17.2) (2026-11-24)
+
+
+### Bug Fixes
+
+* **knowledge:** weekly OSE knowledge refresh ([#550](https://github.com/opensourceeurope/opensourceeurope.org/issues/550)) ([1fbb3eb](https://github.com/opensourceeurope/opensourceeurope.org/commit/1fbb3ebe924488f636fa03f115cda0d568d95856))
+
+## [0.17.1](https://github.com/opensourceeurope/opensourceeurope.org/compare/v0.17.0...v0.17.1) (2026-11-19)
+
+
+### Bug Fixes
+
+* link to the www origin in the docs and the knowledge base ([#547](https://github.com/opensourceeurope/opensourceeurope.org/issues/547)) ([30ddd85](https://github.com/opensourceeurope/opensourceeurope.org/commit/30ddd85fce5102b032c1a003aea28c12dd42df15))
+
+## [0.17.0](https://github.com/opensourceeurope/opensourceeurope.org/compare/v0.16.8...v0.17.0) (2026-11-18)
+
+
+### Features
+
+* add a brand assets page with the logo files ([#544](https://github.com/opensourceeurope/opensourceeurope.org/issues/544)) ([5c80dfd](https://github.com/opensourceeurope/opensourceeurope.org/commit/5c80dfd1e0f8c4fcaf676505f7430098a74bd929))
+
+
+### Bug Fixes
+
+* **knowledge:** weekly OSE knowledge refresh ([#498](https://github.com/opensourceeurope/opensourceeurope.org/issues/498)) ([34c8af5](https://github.com/opensourceeurope/opensourceeurope.org/commit/34c8af5d963406a4514a80077856ef64c5621117))
+* **knowledge:** weekly OSE knowledge refresh ([#500](https://github.com/opensourceeurope/opensourceeurope.org/issues/500)) ([182b3b0](https://github.com/opensourceeurope/opensourceeurope.org/commit/182b3b0319c4cdc84f2299d957a609a5b4dec1f5))
+* **knowledge:** weekly OSE knowledge refresh ([#502](https://github.com/opensourceeurope/opensourceeurope.org/issues/502)) ([7b6b4fe](https://github.com/opensourceeurope/opensourceeurope.org/commit/7b6b4fe4039cfd8c1e117d6f7631e4f4c9281580))
+* **knowledge:** weekly OSE knowledge refresh ([#504](https://github.com/opensourceeurope/opensourceeurope.org/issues/504)) ([1a5cdc6](https://github.com/opensourceeurope/opensourceeurope.org/commit/1a5cdc67b215d13b37d813a4b57a15636d3086f6))
+* **knowledge:** weekly OSE knowledge refresh ([#506](https://github.com/opensourceeurope/opensourceeurope.org/issues/506)) ([8c5a297](https://github.com/opensourceeurope/opensourceeurope.org/commit/8c5a2978e17da8cc20908d234aa3d7f31a1ccb6d))
+* **knowledge:** weekly OSE knowledge refresh ([#508](https://github.com/opensourceeurope/opensourceeurope.org/issues/508)) ([35f72be](https://github.com/opensourceeurope/opensourceeurope.org/commit/35f72be4eb099916c613ba8447e4e0f3b47a1c03))
+* **knowledge:** weekly OSE knowledge refresh ([#510](https://github.com/opensourceeurope/opensourceeurope.org/issues/510)) ([a78d03b](https://github.com/opensourceeurope/opensourceeurope.org/commit/a78d03bac5da5b87ebfc0bef43aebf5d1aac984f))
+* **knowledge:** weekly OSE knowledge refresh ([#512](https://github.com/opensourceeurope/opensourceeurope.org/issues/512)) ([7650b56](https://github.com/opensourceeurope/opensourceeurope.org/commit/7650b569cc439c59e20c8107d29682781b1670c8))
+* **knowledge:** weekly OSE knowledge refresh ([#514](https://github.com/opensourceeurope/opensourceeurope.org/issues/514)) ([6bba56b](https://github.com/opensourceeurope/opensourceeurope.org/commit/6bba56b7c86681ba9d7aed363dd0b7e4afb72e94))
+* **knowledge:** weekly OSE knowledge refresh ([#516](https://github.com/opensourceeurope/opensourceeurope.org/issues/516)) ([f894a51](https://github.com/opensourceeurope/opensourceeurope.org/commit/f894a513332f43f9baf96c024403400eab35cdb1))
+* **knowledge:** weekly OSE knowledge refresh ([#518](https://github.com/opensourceeurope/opensourceeurope.org/issues/518)) ([24c70cb](https://github.com/opensourceeurope/opensourceeurope.org/commit/24c70cb5168c367217bb25c6b300dfa280aafe48))
+* **knowledge:** weekly OSE knowledge refresh ([#520](https://github.com/opensourceeurope/opensourceeurope.org/issues/520)) ([0aa38d3](https://github.com/opensourceeurope/opensourceeurope.org/commit/0aa38d31e3decabb949b788d2dd41b0e8cd84460))
+* **knowledge:** weekly OSE knowledge refresh ([#522](https://github.com/opensourceeurope/opensourceeurope.org/issues/522)) ([2bbe7bc](https://github.com/opensourceeurope/opensourceeurope.org/commit/2bbe7bcbfa35e6ef5720ca8cff8a657eb51795e2))
+* **knowledge:** weekly OSE knowledge refresh ([#524](https://github.com/opensourceeurope/opensourceeurope.org/issues/524)) ([33a4dbc](https://github.com/opensourceeurope/opensourceeurope.org/commit/33a4dbcda5b60b9ce1a8ed9fe2be08eb7df1e8bf))
+* **knowledge:** weekly OSE knowledge refresh ([#526](https://github.com/opensourceeurope/opensourceeurope.org/issues/526)) ([c93f226](https://github.com/opensourceeurope/opensourceeurope.org/commit/c93f22632f23645d2fc6ffee867985c60cbb271c))
+* **knowledge:** weekly OSE knowledge refresh ([#528](https://github.com/opensourceeurope/opensourceeurope.org/issues/528)) ([023be36](https://github.com/opensourceeurope/opensourceeurope.org/commit/023be36400ac0efdb24bd8a71c56f049e31640d6))
+* **knowledge:** weekly OSE knowledge refresh ([#530](https://github.com/opensourceeurope/opensourceeurope.org/issues/530)) ([3ba83bc](https://github.com/opensourceeurope/opensourceeurope.org/commit/3ba83bce5c9bb58e2e4cac93de16d6e611a40691))
+* **knowledge:** weekly OSE knowledge refresh ([#532](https://github.com/opensourceeurope/opensourceeurope.org/issues/532)) ([862c4ef](https://github.com/opensourceeurope/opensourceeurope.org/commit/862c4ef55130d54eddaf6051bfd9fc60f0e2075a))
+* **knowledge:** weekly OSE knowledge refresh ([#534](https://github.com/opensourceeurope/opensourceeurope.org/issues/534)) ([004a749](https://github.com/opensourceeurope/opensourceeurope.org/commit/004a749d75c99834df3f951e4a9970464e7c3889))
+* leave the MCP version out of the index and update astro ([#495](https://github.com/opensourceeurope/opensourceeurope.org/issues/495)) ([ffa2f8b](https://github.com/opensourceeurope/opensourceeurope.org/commit/ffa2f8bb09a90ae56b4dc5d1d7edb7af5ab703c2))
+
+## [0.16.8](https://github.com/opensourceeurope/opensourceeurope.org/compare/v0.16.7...v0.16.8) (2026-11-18)
+
+
+### Bug Fixes
+
+* **knowledge:** weekly OSE knowledge refresh ([#496](https://github.com/opensourceeurope/opensourceeurope.org/issues/496)) ([43affcc](https://github.com/opensourceeurope/opensourceeurope.org/commit/43affccd759272f87da8f9f9c30bf07a4f487dc0))
+* **knowledge:** weekly OSE knowledge refresh ([#498](https://github.com/opensourceeurope/opensourceeurope.org/issues/498)) ([34c8af5](https://github.com/opensourceeurope/opensourceeurope.org/commit/34c8af5d963406a4514a80077856ef64c5621117))
+* **knowledge:** weekly OSE knowledge refresh ([#500](https://github.com/opensourceeurope/opensourceeurope.org/issues/500)) ([182b3b0](https://github.com/opensourceeurope/opensourceeurope.org/commit/182b3b0319c4cdc84f2299d957a609a5b4dec1f5))
+* **knowledge:** weekly OSE knowledge refresh ([#502](https://github.com/opensourceeurope/opensourceeurope.org/issues/502)) ([7b6b4fe](https://github.com/opensourceeurope/opensourceeurope.org/commit/7b6b4fe4039cfd8c1e117d6f7631e4f4c9281580))
+* **knowledge:** weekly OSE knowledge refresh ([#504](https://github.com/opensourceeurope/opensourceeurope.org/issues/504)) ([1a5cdc6](https://github.com/opensourceeurope/opensourceeurope.org/commit/1a5cdc67b215d13b37d813a4b57a15636d3086f6))
+* **knowledge:** weekly OSE knowledge refresh ([#506](https://github.com/opensourceeurope/opensourceeurope.org/issues/506)) ([8c5a297](https://github.com/opensourceeurope/opensourceeurope.org/commit/8c5a2978e17da8cc20908d234aa3d7f31a1ccb6d))
+* **knowledge:** weekly OSE knowledge refresh ([#508](https://github.com/opensourceeurope/opensourceeurope.org/issues/508)) ([35f72be](https://github.com/opensourceeurope/opensourceeurope.org/commit/35f72be4eb099916c613ba8447e4e0f3b47a1c03))
+* **knowledge:** weekly OSE knowledge refresh ([#510](https://github.com/opensourceeurope/opensourceeurope.org/issues/510)) ([a78d03b](https://github.com/opensourceeurope/opensourceeurope.org/commit/a78d03bac5da5b87ebfc0bef43aebf5d1aac984f))
+* **knowledge:** weekly OSE knowledge refresh ([#512](https://github.com/opensourceeurope/opensourceeurope.org/issues/512)) ([7650b56](https://github.com/opensourceeurope/opensourceeurope.org/commit/7650b569cc439c59e20c8107d29682781b1670c8))
+* **knowledge:** weekly OSE knowledge refresh ([#514](https://github.com/opensourceeurope/opensourceeurope.org/issues/514)) ([6bba56b](https://github.com/opensourceeurope/opensourceeurope.org/commit/6bba56b7c86681ba9d7aed363dd0b7e4afb72e94))
+* **knowledge:** weekly OSE knowledge refresh ([#516](https://github.com/opensourceeurope/opensourceeurope.org/issues/516)) ([f894a51](https://github.com/opensourceeurope/opensourceeurope.org/commit/f894a513332f43f9baf96c024403400eab35cdb1))
+* **knowledge:** weekly OSE knowledge refresh ([#518](https://github.com/opensourceeurope/opensourceeurope.org/issues/518)) ([24c70cb](https://github.com/opensourceeurope/opensourceeurope.org/commit/24c70cb5168c367217bb25c6b300dfa280aafe48))
+* **knowledge:** weekly OSE knowledge refresh ([#520](https://github.com/opensourceeurope/opensourceeurope.org/issues/520)) ([0aa38d3](https://github.com/opensourceeurope/opensourceeurope.org/commit/0aa38d31e3decabb949b788d2dd41b0e8cd84460))
+* **knowledge:** weekly OSE knowledge refresh ([#522](https://github.com/opensourceeurope/opensourceeurope.org/issues/522)) ([2bbe7bc](https://github.com/opensourceeurope/opensourceeurope.org/commit/2bbe7bcbfa35e6ef5720ca8cff8a657eb51795e2))
+* **knowledge:** weekly OSE knowledge refresh ([#524](https://github.com/opensourceeurope/opensourceeurope.org/issues/524)) ([33a4dbc](https://github.com/opensourceeurope/opensourceeurope.org/commit/33a4dbcda5b60b9ce1a8ed9fe2be08eb7df1e8bf))
+* **knowledge:** weekly OSE knowledge refresh ([#526](https://github.com/opensourceeurope/opensourceeurope.org/issues/526)) ([c93f226](https://github.com/opensourceeurope/opensourceeurope.org/commit/c93f22632f23645d2fc6ffee867985c60cbb271c))
+* **knowledge:** weekly OSE knowledge refresh ([#528](https://github.com/opensourceeurope/opensourceeurope.org/issues/528)) ([023be36](https://github.com/opensourceeurope/opensourceeurope.org/commit/023be36400ac0efdb24bd8a71c56f049e31640d6))
+* **knowledge:** weekly OSE knowledge refresh ([#530](https://github.com/opensourceeurope/opensourceeurope.org/issues/530)) ([3ba83bc](https://github.com/opensourceeurope/opensourceeurope.org/commit/3ba83bce5c9bb58e2e4cac93de16d6e611a40691))
+* **knowledge:** weekly OSE knowledge refresh ([#532](https://github.com/opensourceeurope/opensourceeurope.org/issues/532)) ([862c4ef](https://github.com/opensourceeurope/opensourceeurope.org/commit/862c4ef55130d54eddaf6051bfd9fc60f0e2075a))
+* **knowledge:** weekly OSE knowledge refresh ([#534](https://github.com/opensourceeurope/opensourceeurope.org/issues/534)) ([004a749](https://github.com/opensourceeurope/opensourceeurope.org/commit/004a749d75c99834df3f951e4a9970464e7c3889))
+* leave the MCP version out of the index and update astro ([#495](https://github.com/opensourceeurope/opensourceeurope.org/issues/495)) ([ffa2f8b](https://github.com/opensourceeurope/opensourceeurope.org/commit/ffa2f8bb09a90ae56b4dc5d1d7edb7af5ab703c2))
+
+## [0.16.7](https://github.com/opensourceeurope/opensourceeurope.org/compare/v0.16.6...v0.16.7) (2026-11-18)
+
+
+### Bug Fixes
+
+* **knowledge:** weekly OSE knowledge refresh ([#492](https://github.com/opensourceeurope/opensourceeurope.org/issues/492)) ([a00719a](https://github.com/opensourceeurope/opensourceeurope.org/commit/a00719a3cf24f4140bde7a09829f517e1f7e25ed))
+* **knowledge:** weekly OSE knowledge refresh ([#496](https://github.com/opensourceeurope/opensourceeurope.org/issues/496)) ([43affcc](https://github.com/opensourceeurope/opensourceeurope.org/commit/43affccd759272f87da8f9f9c30bf07a4f487dc0))
+* **knowledge:** weekly OSE knowledge refresh ([#498](https://github.com/opensourceeurope/opensourceeurope.org/issues/498)) ([34c8af5](https://github.com/opensourceeurope/opensourceeurope.org/commit/34c8af5d963406a4514a80077856ef64c5621117))
+* **knowledge:** weekly OSE knowledge refresh ([#500](https://github.com/opensourceeurope/opensourceeurope.org/issues/500)) ([182b3b0](https://github.com/opensourceeurope/opensourceeurope.org/commit/182b3b0319c4cdc84f2299d957a609a5b4dec1f5))
+* **knowledge:** weekly OSE knowledge refresh ([#502](https://github.com/opensourceeurope/opensourceeurope.org/issues/502)) ([7b6b4fe](https://github.com/opensourceeurope/opensourceeurope.org/commit/7b6b4fe4039cfd8c1e117d6f7631e4f4c9281580))
+* **knowledge:** weekly OSE knowledge refresh ([#504](https://github.com/opensourceeurope/opensourceeurope.org/issues/504)) ([1a5cdc6](https://github.com/opensourceeurope/opensourceeurope.org/commit/1a5cdc67b215d13b37d813a4b57a15636d3086f6))
+* **knowledge:** weekly OSE knowledge refresh ([#506](https://github.com/opensourceeurope/opensourceeurope.org/issues/506)) ([8c5a297](https://github.com/opensourceeurope/opensourceeurope.org/commit/8c5a2978e17da8cc20908d234aa3d7f31a1ccb6d))
+* **knowledge:** weekly OSE knowledge refresh ([#508](https://github.com/opensourceeurope/opensourceeurope.org/issues/508)) ([35f72be](https://github.com/opensourceeurope/opensourceeurope.org/commit/35f72be4eb099916c613ba8447e4e0f3b47a1c03))
+* **knowledge:** weekly OSE knowledge refresh ([#510](https://github.com/opensourceeurope/opensourceeurope.org/issues/510)) ([a78d03b](https://github.com/opensourceeurope/opensourceeurope.org/commit/a78d03bac5da5b87ebfc0bef43aebf5d1aac984f))
+* **knowledge:** weekly OSE knowledge refresh ([#512](https://github.com/opensourceeurope/opensourceeurope.org/issues/512)) ([7650b56](https://github.com/opensourceeurope/opensourceeurope.org/commit/7650b569cc439c59e20c8107d29682781b1670c8))
+* **knowledge:** weekly OSE knowledge refresh ([#514](https://github.com/opensourceeurope/opensourceeurope.org/issues/514)) ([6bba56b](https://github.com/opensourceeurope/opensourceeurope.org/commit/6bba56b7c86681ba9d7aed363dd0b7e4afb72e94))
+* **knowledge:** weekly OSE knowledge refresh ([#516](https://github.com/opensourceeurope/opensourceeurope.org/issues/516)) ([f894a51](https://github.com/opensourceeurope/opensourceeurope.org/commit/f894a513332f43f9baf96c024403400eab35cdb1))
+* **knowledge:** weekly OSE knowledge refresh ([#518](https://github.com/opensourceeurope/opensourceeurope.org/issues/518)) ([24c70cb](https://github.com/opensourceeurope/opensourceeurope.org/commit/24c70cb5168c367217bb25c6b300dfa280aafe48))
+* **knowledge:** weekly OSE knowledge refresh ([#520](https://github.com/opensourceeurope/opensourceeurope.org/issues/520)) ([0aa38d3](https://github.com/opensourceeurope/opensourceeurope.org/commit/0aa38d31e3decabb949b788d2dd41b0e8cd84460))
+* **knowledge:** weekly OSE knowledge refresh ([#522](https://github.com/opensourceeurope/opensourceeurope.org/issues/522)) ([2bbe7bc](https://github.com/opensourceeurope/opensourceeurope.org/commit/2bbe7bcbfa35e6ef5720ca8cff8a657eb51795e2))
+* **knowledge:** weekly OSE knowledge refresh ([#524](https://github.com/opensourceeurope/opensourceeurope.org/issues/524)) ([33a4dbc](https://github.com/opensourceeurope/opensourceeurope.org/commit/33a4dbcda5b60b9ce1a8ed9fe2be08eb7df1e8bf))
+* **knowledge:** weekly OSE knowledge refresh ([#526](https://github.com/opensourceeurope/opensourceeurope.org/issues/526)) ([c93f226](https://github.com/opensourceeurope/opensourceeurope.org/commit/c93f22632f23645d2fc6ffee867985c60cbb271c))
+* **knowledge:** weekly OSE knowledge refresh ([#528](https://github.com/opensourceeurope/opensourceeurope.org/issues/528)) ([023be36](https://github.com/opensourceeurope/opensourceeurope.org/commit/023be36400ac0efdb24bd8a71c56f049e31640d6))
+* **knowledge:** weekly OSE knowledge refresh ([#530](https://github.com/opensourceeurope/opensourceeurope.org/issues/530)) ([3ba83bc](https://github.com/opensourceeurope/opensourceeurope.org/commit/3ba83bce5c9bb58e2e4cac93de16d6e611a40691))
+* **knowledge:** weekly OSE knowledge refresh ([#532](https://github.com/opensourceeurope/opensourceeurope.org/issues/532)) ([862c4ef](https://github.com/opensourceeurope/opensourceeurope.org/commit/862c4ef55130d54eddaf6051bfd9fc60f0e2075a))
+* **knowledge:** weekly OSE knowledge refresh ([#534](https://github.com/opensourceeurope/opensourceeurope.org/issues/534)) ([004a749](https://github.com/opensourceeurope/opensourceeurope.org/commit/004a749d75c99834df3f951e4a9970464e7c3889))
+
+## [0.16.6](https://github.com/opensourceeurope/opensourceeurope.org/compare/v0.16.5...v0.16.6) (2026-11-17)
+
+
+### Bug Fixes
+
+* **knowledge:** weekly OSE knowledge refresh ([#490](https://github.com/opensourceeurope/opensourceeurope.org/issues/490)) ([6855e92](https://github.com/opensourceeurope/opensourceeurope.org/commit/6855e9231423ff15830a068cc632116e6ef96385))
+
+## [0.16.5](https://github.com/opensourceeurope/opensourceeurope.org/compare/v0.16.4...v0.16.5) (2026-11-17)
+
+
+### Bug Fixes
+
+* **knowledge:** weekly OSE knowledge refresh ([#487](https://github.com/opensourceeurope/opensourceeurope.org/issues/487)) ([e04a7a9](https://github.com/opensourceeurope/opensourceeurope.org/commit/e04a7a958dd1135ebe4e4f16433ab77aabea7b4d))
+
+## [0.16.4](https://github.com/opensourceeurope/opensourceeurope.org/compare/v0.16.3...v0.16.4) (2026-11-16)
+
+
+### Bug Fixes
+
+* **knowledge:** weekly OSE knowledge refresh ([#485](https://github.com/opensourceeurope/opensourceeurope.org/issues/485)) ([4e1e607](https://github.com/opensourceeurope/opensourceeurope.org/commit/4e1e60784cb2a3c38fdec40ca96b23b3b5948f54))
+
+## [0.16.3](https://github.com/opensourceeurope/opensourceeurope.org/compare/v0.16.2...v0.16.3) (2026-11-16)
+
+
+### Bug Fixes
+
+* **knowledge:** weekly OSE knowledge refresh ([#483](https://github.com/opensourceeurope/opensourceeurope.org/issues/483)) ([76c66a9](https://github.com/opensourceeurope/opensourceeurope.org/commit/76c66a9ff95ab61f53300533c81fdf4a1277a822))
+
+## [0.16.2](https://github.com/opensourceeurope/opensourceeurope.org/compare/v0.16.1...v0.16.2) (2026-11-16)
+
+
+### Bug Fixes
+
+* **knowledge:** weekly OSE knowledge refresh ([#481](https://github.com/opensourceeurope/opensourceeurope.org/issues/481)) ([e968dbc](https://github.com/opensourceeurope/opensourceeurope.org/commit/e968dbca3117dd5610a5d4f64830588e46f7c3c6))
+
+## [0.16.1](https://github.com/opensourceeurope/opensourceeurope.org/compare/v0.16.0...v0.16.1) (2026-11-16)
+
+
+### Bug Fixes
+
+* **knowledge:** weekly OSE knowledge refresh ([#478](https://github.com/opensourceeurope/opensourceeurope.org/issues/478)) ([b65774f](https://github.com/opensourceeurope/opensourceeurope.org/commit/b65774f933bebd39945d2e3a831e12bb9e1da38e))
+
+## [0.16.0](https://github.com/opensourceeurope/opensourceeurope.org/compare/v0.15.17...v0.16.0) (2026-11-16)
+
+
+### Features
+
+* draw a share image for every page ([#477](https://github.com/opensourceeurope/opensourceeurope.org/issues/477)) ([905b1ab](https://github.com/opensourceeurope/opensourceeurope.org/commit/905b1ab1bf6a758309fcfd4971a795ac7965f9c1))
+
+## [0.15.17](https://github.com/opensourceeurope/opensourceeurope.org/compare/v0.15.16...v0.15.17) (2026-11-16)
+
+
+### Bug Fixes
+
+* **knowledge:** weekly OSE knowledge refresh ([#475](https://github.com/opensourceeurope/opensourceeurope.org/issues/475)) ([f25e18f](https://github.com/opensourceeurope/opensourceeurope.org/commit/f25e18fb286a9cc1b3fda9c8fd194194256ac277))
+
+## [0.15.16](https://github.com/opensourceeurope/opensourceeurope.org/compare/v0.15.15...v0.15.16) (2026-11-16)
+
+
+### Bug Fixes
+
+* **knowledge:** weekly OSE knowledge refresh ([#473](https://github.com/opensourceeurope/opensourceeurope.org/issues/473)) ([b1fbd1e](https://github.com/opensourceeurope/opensourceeurope.org/commit/b1fbd1e3d1badfc8e73e4baf3379067df6d74e21))
+
+## [0.15.15](https://github.com/opensourceeurope/opensourceeurope.org/compare/v0.15.14...v0.15.15) (2026-11-16)
+
+
+### Bug Fixes
+
+* **knowledge:** weekly OSE knowledge refresh ([#471](https://github.com/opensourceeurope/opensourceeurope.org/issues/471)) ([b654897](https://github.com/opensourceeurope/opensourceeurope.org/commit/b65489793d5350fe455eb3dacfcbc5c0e87ff898))
+
+## [0.15.14](https://github.com/opensourceeurope/opensourceeurope.org/compare/v0.15.13...v0.15.14) (2026-11-16)
+
+
+### Bug Fixes
+
+* **knowledge:** weekly OSE knowledge refresh ([#469](https://github.com/opensourceeurope/opensourceeurope.org/issues/469)) ([fe04979](https://github.com/opensourceeurope/opensourceeurope.org/commit/fe0497984a784288be2f2125a1b844b0ff623a81))
+
+## [0.15.13](https://github.com/opensourceeurope/opensourceeurope.org/compare/v0.15.12...v0.15.13) (2026-11-16)
+
+
+### Bug Fixes
+
+* **knowledge:** weekly OSE knowledge refresh ([#467](https://github.com/opensourceeurope/opensourceeurope.org/issues/467)) ([0a79e76](https://github.com/opensourceeurope/opensourceeurope.org/commit/0a79e76bfa99ce3b2ee9e66fbb463b37dfe9ad29))
+
+## [0.15.12](https://github.com/opensourceeurope/opensourceeurope.org/compare/v0.15.11...v0.15.12) (2026-11-16)
+
+
+### Bug Fixes
+
+* **knowledge:** weekly OSE knowledge refresh ([#465](https://github.com/opensourceeurope/opensourceeurope.org/issues/465)) ([4fab85e](https://github.com/opensourceeurope/opensourceeurope.org/commit/4fab85ec2a15b46912867036349b34a0b843d3df))
+
+## [0.15.11](https://github.com/opensourceeurope/opensourceeurope.org/compare/v0.15.10...v0.15.11) (2026-11-16)
+
+
+### Bug Fixes
+
+* **knowledge:** weekly OSE knowledge refresh ([#463](https://github.com/opensourceeurope/opensourceeurope.org/issues/463)) ([0ea2438](https://github.com/opensourceeurope/opensourceeurope.org/commit/0ea24388fe609febf8ee0c1411ef1fbc88b4686f))
+
+## [0.15.10](https://github.com/opensourceeurope/opensourceeurope.org/compare/v0.15.9...v0.15.10) (2026-11-16)
+
+
+### Bug Fixes
+
+* **knowledge:** weekly OSE knowledge refresh ([#461](https://github.com/opensourceeurope/opensourceeurope.org/issues/461)) ([22fadc1](https://github.com/opensourceeurope/opensourceeurope.org/commit/22fadc18912240d0e581186bbdf75cd42ec7d82f))
+
+## [0.15.9](https://github.com/opensourceeurope/opensourceeurope.org/compare/v0.15.8...v0.15.9) (2026-11-16)
+
+
+### Bug Fixes
+
+* **knowledge:** weekly OSE knowledge refresh ([#459](https://github.com/opensourceeurope/opensourceeurope.org/issues/459)) ([3d89ca4](https://github.com/opensourceeurope/opensourceeurope.org/commit/3d89ca462fe7ba1d976bb57281a0d81d6c2bb7d3))
+
+## [0.15.8](https://github.com/opensourceeurope/opensourceeurope.org/compare/v0.15.7...v0.15.8) (2026-11-16)
+
+
+### Bug Fixes
+
+* **knowledge:** weekly OSE knowledge refresh ([#457](https://github.com/opensourceeurope/opensourceeurope.org/issues/457)) ([17d7bc9](https://github.com/opensourceeurope/opensourceeurope.org/commit/17d7bc91596a16fe15df6b68e417b57bcbd5da13))
+
+## [0.15.7](https://github.com/opensourceeurope/opensourceeurope.org/compare/v0.15.6...v0.15.7) (2026-11-16)
+
+
+### Bug Fixes
+
+* **knowledge:** weekly OSE knowledge refresh ([#455](https://github.com/opensourceeurope/opensourceeurope.org/issues/455)) ([a702bc7](https://github.com/opensourceeurope/opensourceeurope.org/commit/a702bc7273c0eec30aef7ba71ca9ce6ef2c0933e))
+
 ## [0.15.6](https://github.com/opensourceeurope/opensourceeurope.org/compare/v0.15.5...v0.15.6) (2026-11-16)
 
 

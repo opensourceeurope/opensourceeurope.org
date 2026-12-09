@@ -408,14 +408,15 @@ describe("handleChatStream", () => {
     expect(mock.stream.mock.calls[0][0]).not.toHaveProperty("toolChoice");
   });
 
-  it("still answers when the search is down", async () => {
+  it("sends a starting error, not an answer, when the search is down", async () => {
     mock.complete = vi.fn().mockResolvedValueOnce(toolReply("t1"));
     mock.stream = vi.fn(async () => chunks(["The search is down."]));
     const { openSearch } = fakeSession(async () => {
       throw new ChatFailure("unavailable");
     });
     const frames = await runStream(Q, { openSearch });
-    expect(frames.at(-1)!.data.answer).toBe("The search is down.");
+    expect(frames.at(-1)).toMatchObject({ event: "error", data: { error: "starting" } });
+    expect(mock.stream).not.toHaveBeenCalled();
   });
 });
 

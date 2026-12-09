@@ -18,7 +18,7 @@ vi.mock("@mistralai/mistralai", () => ({
   },
 }));
 
-import { handleChat, isHoneypotFilled, toMistralMessages, stripTrailingSourceList, resetToolChoiceFallbacks, REQUIRED_CALL_MAX_TOKENS } from "../src/handler.js";
+import { handleChat, isHoneypotFilled, isWarmRequest, warmSearch, toMistralMessages, stripTrailingSourceList, resetToolChoiceFallbacks, REQUIRED_CALL_MAX_TOKENS } from "../src/handler.js";
 import { ChatFailure } from "../src/errors.js";
 import { EARLIER_TURNS_NOTE } from "../src/chat-rules.js";
 
@@ -217,16 +217,32 @@ describe("handleChat timeouts, retries and errors", () => {
     expect(captured.complete).toHaveBeenCalledTimes(calls);
   });
 
-  it("answers without the docs when the search server is unreachable, and closes the session", async () => {
+  it("returns starting without an answer when the search server is unreachable, and closes the session", async () => {
+    // Regression: a cold search server made the model answer "the docs do not cover this".
     captured.complete = vi.fn().mockResolvedValueOnce(toolReply("t1")).mockResolvedValueOnce(textReply("The search is down."));
     const { session, openSearch } = fakeSession(async () => {
       throw new ChatFailure("unavailable");
     });
     const out: any = await handleChat({ messages: [{ role: "user", content: "hi" }] }, ENV, { openSearch });
-    expect(out.status).toBe(200);
-    expect(out.json.answer).toBe("The search is down.");
-    expect(captured.complete.mock.calls[1][0].toolChoice).toBe("none");
+    expect(out).toEqual({ status: 503, json: { error: "starting" } });
+    expect(captured.complete).toHaveBeenCalledTimes(1);
     expect(session.close).toHaveBeenCalledTimes(1);
+  });
+
+  it("answers from the earlier results when a later search fails", async () => {
+    let n = 0;
+    captured.complete = vi
+      .fn()
+      .mockResolvedValueOnce(toolReply("t1"))
+      .mockResolvedValueOnce(toolReply("t2"))
+      .mockResolvedValueOnce(textReply("From the first search."));
+    const { openSearch } = fakeSession(async () => {
+      if (n++ === 0) return { text: RESULT, citations: [] };
+      throw new ChatFailure("unavailable");
+    });
+    const out: any = await handleChat({ messages: [{ role: "user", content: "hi" }] }, ENV, { openSearch });
+    expect(out.status).toBe(200);
+    expect(out.json.answer).toBe("From the first search.");
   });
 
   it("uses one search session for every search of a request and closes it", async () => {
@@ -681,16 +697,58 @@ describe("analytics after a search outage", () => {
     vi.restoreAllMocks();
   });
 
+  it("logs no answer line when the first search fails", async () => {
+    const log = vi.spyOn(console, "log").mockImplementation(() => {});
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+    captured.complete = vi.fn().mockResolvedValueOnce(toolReply("t1"));
+    const { openSearch } = fakeSession(async () => {
+      throw new ChatFailure("timeout");
+    });
+    const out: any = await handleChat({ messages: [{ role: "user", content: "q" }], analyticsOptIn: true }, ENV, { openSearch });
+    expect(out.json).toEqual({ error: "starting" });
+    expect(log.mock.calls.some((c) => String(c[0]).startsWith("ANALYTICS "))).toBe(false);
+  });
+
   it("logs unanswered as false, so an outage is not a doc gap", async () => {
     const log = vi.spyOn(console, "log").mockImplementation(() => {});
     vi.spyOn(console, "warn").mockImplementation(() => {});
-    captured.complete = vi.fn().mockResolvedValueOnce(toolReply("t1")).mockResolvedValueOnce(textReply("Not covered.\n[[unanswered]]"));
+    captured.complete = vi
+      .fn()
+      .mockResolvedValueOnce(toolReply("t1"))
+      .mockResolvedValueOnce(toolReply("t2"))
+      .mockResolvedValueOnce(textReply("Not covered.\n[[unanswered]]"));
+    let n = 0;
     const { openSearch } = fakeSession(async () => {
+      if (n++ === 0) return { text: RESULT, citations: [] };
       throw new ChatFailure("timeout");
     });
     const out: any = await handleChat({ messages: [{ role: "user", content: "q" }], analyticsOptIn: true }, ENV, { openSearch });
     expect(out.json.unanswered).toBe(true);
     const line = JSON.parse(String(log.mock.calls.find((c) => String(c[0]).startsWith("ANALYTICS "))![0]).slice(10));
     expect(line.unanswered).toBe(false);
+  });
+});
+
+describe("warm requests", () => {
+  it("recognizes only warm: true", () => {
+    expect(isWarmRequest({ warm: true })).toBe(true);
+    expect(isWarmRequest({ warm: "true" })).toBe(false);
+    expect(isWarmRequest({ messages: [] })).toBe(false);
+    expect(isWarmRequest(null)).toBe(false);
+  });
+
+  it("connects to the search server and closes the connection", async () => {
+    const close = vi.fn(async () => {});
+    const connect = vi.fn(async () => ({ close }));
+    expect(await warmSearch("https://mcp.example/mcp", connect, 1000)).toBe(true);
+    expect(connect).toHaveBeenCalledWith("https://mcp.example/mcp", 1000);
+    expect(close).toHaveBeenCalledTimes(1);
+  });
+
+  it("reports a failed connection without throwing", async () => {
+    const connect = vi.fn(async () => {
+      throw new Error("cold");
+    });
+    expect(await warmSearch("https://mcp.example/mcp", connect, 1000)).toBe(false);
   });
 });

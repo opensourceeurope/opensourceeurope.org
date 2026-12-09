@@ -22,7 +22,9 @@ chat:
   intro: A public assistant that searches the official OSE documentation and answers with sources you can verify. Fiscal hosting, onboarding, policies, processes. Ask in your own words.
   placeholder: Ask about OSE…
   input_label: Your question
-  honeypot_label: Leave this field empty
+  # The label of the hidden spam trap. Only bots see it, so it reads like a
+  # normal field and gives no hint to leave it empty.
+  honeypot_label: Subject
   send_label: Send question
   suggestions_label: Try
   suggestions:
@@ -47,6 +49,10 @@ chat:
   status_searching: 'Searching the docs: {query}…'
   status_writing: Writing the answer…
   status_ready: Answer ready
+  # While the documentation search starts after a quiet period. {seconds} is the countdown.
+  status_starting: The documentation search is starting. The chat asks again in {seconds} s.
+  # Shown under the countdown, followed by the local_link.
+  starting_note: This public chat is a demo, so its search stops when nobody uses it. The first question after a quiet period can take up to a minute. For fast answers, OSE recommends the OSE MCP server or plugin on your own machine, with your own AI agent.
   stop_label: Stop the answer
   stopped_note: Stopped. The answer is incomplete.
   followups_label: Ask next
@@ -54,6 +60,7 @@ chat:
   error_busy: The assistant is busy. Try again in a minute.
   error_unavailable: The assistant is not available right now. Try again later.
   error_timeout: The answer took too long. Try again in a moment.
+  error_starting: The documentation search did not start in time. Try again in a minute.
   no_js: The chat needs JavaScript. Turn it on in your browser to ask a question.
   open_label: Ask AI
   close_label: Close the chat
@@ -69,7 +76,8 @@ seo:
   alternate_name: OSE
   description: Open Source Europe (OSE) is a European nonprofit fiscal host for open source projects. Projects receive donations, pay expenses and grow without creating a legal entity.
   logo: /app/uploads/2026/01/cropped-ose.png
-  default_og_image: /app/uploads/2026/01/cropped-ose.png
+  # Built from share_image below by src/pages/og/[...path].png.ts.
+  default_og_image: /og/default.png
   email: home@opensourceeurope.org
   founding_date: "2017"
   address:
@@ -79,6 +87,14 @@ seo:
     - https://github.com/opensourceeurope
     - https://opencollective.com/europe
     - https://www.linkedin.com/company/open-source-europe
+
+share_image:
+  default_title: We take care of the admin. You take care of the code
+  default_description: A European nonprofit fiscal host for open source projects.
+  docs_label: Docs
+  blog_label: Blog
+  services_label: Services
+  legal_label: Legal
 
 nav:
   - label: Home
@@ -114,6 +130,8 @@ footer:
           href: /blog/
         - label: RSS feed
           href: /rss.xml
+        - label: Brand assets
+          href: /brand/
         - label: Website source code
           href: https://github.com/opensourceeurope/opensourceeurope.org
         - label: Contact

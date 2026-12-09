@@ -1,9 +1,10 @@
 // Error codes the function returns as { error: "<code>" }, with their status.
-export type ErrorCode = "busy" | "unavailable" | "timeout" | "bad_request" | "error";
+export type ErrorCode = "busy" | "unavailable" | "starting" | "timeout" | "bad_request" | "error";
 
 export const ERROR_STATUS: Record<ErrorCode, number> = {
   busy: 429, // upstream rate limit
   unavailable: 503, // upstream down or unreachable
+  starting: 503, // the documentation search did not answer, mostly while it starts after a quiet period
   timeout: 504, // upstream too slow, or the request budget ran out
   bad_request: 400,
   error: 500,

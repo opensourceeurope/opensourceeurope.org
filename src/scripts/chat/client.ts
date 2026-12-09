@@ -7,12 +7,20 @@ export type ChatErrorCode =
   | 'network'
   | 'busy'
   | 'unavailable'
+  | 'starting'
   | 'timeout'
   | 'aborted';
 
 // The function answers an error with { error: "<code>" } and a matching status.
 // A gateway in front of it may answer with only the status, so both are read.
-const CODE_FROM_BODY: Record<string, ChatErrorCode> = { busy: 'busy', unavailable: 'unavailable', timeout: 'timeout' };
+// "starting": the documentation search did not answer, mostly because it starts
+// after a quiet period. The browser waits and asks again.
+const CODE_FROM_BODY: Record<string, ChatErrorCode> = {
+  busy: 'busy',
+  unavailable: 'unavailable',
+  starting: 'starting',
+  timeout: 'timeout',
+};
 
 async function errorCodeOf(res: Response): Promise<ChatErrorCode> {
   let fromBody: string | undefined;
@@ -234,6 +242,26 @@ export async function sendChat(
   }
   if (!res.ok) throw new ChatError(await errorCodeOf(res));
   return readJsonReply(res);
+}
+
+/**
+ * Asks the chat function to start the documentation search, so that it runs
+ * by the time the visitor sends a question. The body goes as text/plain,
+ * which needs no preflight request. Nothing is read back and no error
+ * reaches the visitor.
+ */
+export function warmChat(endpoint: string, fetchFn: typeof fetch = fetch): void {
+  if (!endpoint) return;
+  try {
+    void fetchFn(endpoint, {
+      method: 'POST',
+      headers: { 'content-type': 'text/plain;charset=UTF-8' },
+      body: JSON.stringify({ warm: true }),
+      credentials: 'omit',
+    }).catch(() => undefined);
+  } catch {
+    // Nothing to do: the first question starts the search instead.
+  }
 }
 
 // A keepalive request may carry at most 64 KiB, counted for all keepalive

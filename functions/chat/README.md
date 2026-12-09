@@ -132,8 +132,17 @@ All configuration is via environment variables (see `.env.example`):
   starts no new search and asks the model for the answer from what it found.
 - The first MCP connect may take up to 25 s (a cold container), minus that
   30 s reserve.
-- A failed or slow search does not fail the request. The model gets a "search
-  unavailable" tool result and gives its final answer from the earlier rounds.
+- When a search fails before any search of the request worked, the function
+  calls the model no more and answers `503 {"error":"starting"}`. This happens
+  mostly while the search server starts after a quiet period. An answer without
+  the docs read as "the docs do not cover this". The browser counts down 20 s,
+  says why the wait happens, and sends the question again, at most twice.
+- A later search that fails or is slow does not fail the request. The model gets
+  a "search unavailable" tool result and gives its final answer from the earlier
+  rounds.
+- A body of `{"warm": true}` connects to the search server, closes the
+  connection and answers `204`. The browser sends it once, on the first focus
+  or press in the chat, so the search server starts while the visitor types.
 - Error logs hold the code, the upstream status and the error name, never the
   message or an upstream body.
 - A rate limit (429), an upstream 5xx or a network failure is retried once.
@@ -145,6 +154,7 @@ All configuration is via environment variables (see `.env.example`):
 | 400 | `bad_request` | The body is not JSON, or there is no question. |
 | 429 | `busy` | The model API rate-limited the request. |
 | 503 | `unavailable` | The model API is down or unreachable. |
+| 503 | `starting` | The first documentation search failed, mostly because the search server is starting. |
 | 504 | `timeout` | The model was too slow, or the budget ran out. |
 | 500 | `error` | Anything else. |
 
