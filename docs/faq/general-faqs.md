@@ -25,7 +25,7 @@ To comply with the legal and charitable framework of OSE, you may not:
 * Use funds to influence legislation or politics (lobbying).
 * Support or engage in illegal activity.
 * Use funds for personal profit.
-* Have another fiscal host at the same time. Technical or community affiliations may be accepted after review.
+* Have another fiscal host at the same time, unless OSE has reviewed and accepted the other fiscal host. Technical or community affiliations may also be accepted after review. For more information, see [Affiliation with another organization](/docs/getting-started/how-to-apply/eligibility/#affiliation-with-another-organization).
 * Spend funds on purposes outside your initiative’s mission. If you do, they must be reimbursed.
 
 ***
