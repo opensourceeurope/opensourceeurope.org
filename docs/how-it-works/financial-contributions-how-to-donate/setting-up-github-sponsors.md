@@ -1,17 +1,17 @@
 ---
 title: "Setting up GitHub Sponsors"
-description: "How to connect GitHub Sponsors for Organizations to your Collective."
+description: "How to connect GitHub Sponsors to your Collective."
 ---
 
-This guide shows how to connect GitHub Sponsors for Organizations to your Collective.
+This guide shows how to connect GitHub Sponsors to your Collective. A personal GitHub account and a GitHub organization can both receive sponsorships with Open Source Europe (OSE) as fiscal host.
 
 ## Choose your starting point
 
 Pick the case that matches your project:
 
-* For a new organization profile, follow [First activation](#first-activation-for-a-github-organization). Have the URL of your Collective hosted by Open Source Europe (OSE) ready. Use an organization owner account with two-factor authentication.
+* For a new organization profile, follow [First activation for a GitHub organization](#first-activation-for-a-github-organization). Have the URL of your Collective hosted by OSE ready. Use an organization owner account with two-factor authentication.
+* To receive sponsorships on your personal GitHub account, follow GitHub’s [guide for personal accounts](https://docs.github.com/en/sponsors/receiving-sponsorships-through-github-sponsors/setting-up-github-sponsors-for-your-personal-account).
 * If you are already sponsored through another host, start with [Move GitHub Sponsors from another host](#move-github-sponsors-from-another-host). A move on Open Collective does not move your Sponsors setup automatically.
-* For a personal GitHub account, discuss the arrangement with OSE. The activation steps on this page are for organizations.
 
 The result is a Sponsors profile for your project that uses OSE's fiscal-host route. GitHub reviews the profile first. If the host label or payout setup is unclear, contact OSE before you continue.
 
@@ -26,8 +26,6 @@ Use GitHub Sponsors for your project with OSE as fiscal host and your Collective
 5. Complete the project profile and request GitHub approval. Activation depends on GitHub’s review, and there is no promised date for approval.
 
 OSE’s GitHub organization is [opensourceeurope](https://github.com/opensourceeurope). You configure sponsorship for your own project through the fiscal-host route. Do not set up your own Stripe account for that route. If you see a payout setup step you did not expect, contact OSE.
-
-GitHub also supports personal sponsored accounts. This guide covers the setup for organizations. For a personal account, discuss your case with OSE.
 
 ## Move GitHub Sponsors from another host
 
@@ -45,5 +43,6 @@ GitHub describes the setup in these guides:
 
 * [Using a fiscal host](https://docs.github.com/en/sponsors/receiving-sponsorships-through-github-sponsors/using-a-fiscal-host-to-receive-github-sponsors-payouts)
 * [Setting up Sponsors for an organization](https://docs.github.com/en/sponsors/receiving-sponsorships-through-github-sponsors/setting-up-github-sponsors-for-your-organization)
+* [Setting up Sponsors for your personal account](https://docs.github.com/en/sponsors/receiving-sponsorships-through-github-sponsors/setting-up-github-sponsors-for-your-personal-account)
 
 If you have questions, contact OSE at <home@opensourceeurope.org>.
