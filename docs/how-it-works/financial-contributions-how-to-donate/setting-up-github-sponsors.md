@@ -3,7 +3,7 @@ title: "Setting up GitHub Sponsors"
 description: "How to connect GitHub Sponsors to your Collective."
 ---
 
-This guide shows how to connect GitHub Sponsors to your Collective. A personal GitHub account and a GitHub organization can both receive sponsorships with Open Source Europe (OSE) as fiscal host. A fiscal host holds your Collective’s funds in its bank account.
+This guide shows how to connect GitHub Sponsors to your Collective. A personal GitHub account and a GitHub organization can both receive sponsorships with Open Source Europe (OSE) as fiscal host.
 
 ## Choose your starting point
 
@@ -29,11 +29,7 @@ OSE’s GitHub organization is [opensourceeurope](https://github.com/opensourcee
 
 ## First activation for a personal GitHub account
 
-Use this route when sponsors support your project through your own GitHub account. OSE receives the payouts for your Collective, as it does for an organization.
-
-:::caution
-GitHub saves your payout choice when you sign up. To change it later, contact GitHub Support. Select **Use a fiscal host** in step 4.
-:::
+Use this route when sponsors support your project through your own GitHub account.
 
 1. Check that your project has a Collective hosted by OSE. Your GitHub account needs two-factor authentication. You must also live in a region that GitHub Sponsors supports.
 2. On [GitHub Sponsors](https://github.com/sponsors), choose **Get sponsored**. If you also own a GitHub organization, choose **Get sponsored** for your personal account.
@@ -43,7 +39,7 @@ GitHub saves your payout choice when you sign up. To change it later, contact Gi
 6. Enter your Collective’s Open Collective URL in **Fiscal host project profile URL**, for example `https://opencollective.com/{COLLECTIVE_SLUG}`.
 7. Choose **Submit** after you review the GitHub Sponsors terms. Activation depends on GitHub’s review, and there is no promised date for approval.
 
-After GitHub approves your profile, sponsorships to your account go to your Collective through OSE. Do not set up your own Stripe account or bank account for this route. If you see a payout setup step you did not expect, contact OSE.
+Do not set up your own Stripe account or bank account for this route. If you see a payout setup step you did not expect, contact OSE.
 
 ## Move GitHub Sponsors from another host
 
