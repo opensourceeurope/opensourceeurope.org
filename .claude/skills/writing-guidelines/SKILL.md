@@ -186,3 +186,14 @@ Do not use a note for something the reader must act on. Keep the callout under t
 - Leave out the `$` prompt, and put the output in its own block.
 - Write placeholders in capitals inside curly brackets: `{COLLECTIVE_SLUG}`.
 - Use `example.com`, `example.org` or a `.example` domain in examples, never a real domain that is not yours.
+
+## Pull request descriptions
+
+A reviewer reads the diff, so the description says only what the diff cannot show. Follow these rules:
+
+- Open with one or two sentences on why the pull request exists.
+- List each change in one short line that names the change and its reason. Do not quote the old and new text, because the diff shows both.
+- Leave out the investigation, the detail for each file, and the checks that passed. CI shows the checks.
+- Add a "Still open:" list only for questions a reviewer must answer, each with your recommendation.
+- End with the `Generated-by:` line when an agent helped.
+- Keep the prose to 150 words or fewer. `.github/scripts/check-pr-body.py` fails a description over 350 words, and that number is the hard maximum.
