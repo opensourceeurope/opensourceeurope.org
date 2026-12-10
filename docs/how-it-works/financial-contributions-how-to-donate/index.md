@@ -21,7 +21,7 @@ The following table links each task to its guide:
 | Consider another crowdfunding platform | [Fundraising tools and external platforms](/docs/how-it-works/financial-contributions-how-to-donate/fundraising-tools-and-resources/)           |
 | Request a donation refund              | [Refund requests](/docs/how-it-works/financial-contributions-how-to-donate/refunds/)                                                            |
 
-Before you choose a route, check the [current hosting fees](/docs/faq/general-faqs/#how-much-does-it-cost). Contact Open Source Europe (OSE) before you set up an external collection or promise goods, services, or other benefits in return for funding.
+Before you choose a route, check the [current hosting fees](/docs/faq/general-faqs/#how-much-does-it-cost). Contact Open Source Europe (OSE) before you set up an external collection or promise goods, services, access, or other benefits in return for funding. Sponsor recognition, such as a logo placement, is the exception: see [what a tier can offer](/docs/faq/contributions-faq/#can-my-collective-offer-financial-contributors-something-in-return-for-their-donation).
 
 ## Why donate through Open Source Europe
 
