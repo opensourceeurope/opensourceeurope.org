@@ -67,6 +67,8 @@ If you have questions, [contact OSE](mailto:home@opensourceeurope.org).
 
 ## Other fiscal hosts and affiliations
 
-OSE may host an initiative that also has another fiscal host, after review. For example, F-Droid has two fiscal hosts. OSE, in the European Union, hosts [one F-Droid Collective](https://opencollective.com/f-droid-euro). Open Source Collective, in the United States, hosts [the other F-Droid Collective](https://opencollective.com/f-droid).
+An initiative can work with another fiscal host, on or off Open Collective, with OSE’s approval. For example, F-Droid has two fiscal hosts. OSE, in the European Union, hosts [one F-Droid Collective](https://opencollective.com/f-droid-euro). Open Source Collective, in the United States, hosts [the other F-Droid Collective](https://opencollective.com/f-droid).
+
+If your initiative has another fiscal host, keep the budget and financial reports at each fiscal host separate. Pay each expense from the budget under which you incurred the expense. A budget at one fiscal host cannot pay an expense incurred under the other fiscal host. OSE is responsible only for the funds that OSE receives and manages.
 
 OSE may also accept a technical or community affiliation with another organization after review. Affiliation alone does not mean fiscal hosting.
