@@ -14,7 +14,8 @@ continuously. Shipping is release-gated: deploys happen only when a release is c
 - Knowledge CI (`knowledge-ci.yml`): runs on every push and PR. It checks that the plugin agent is in sync with
   `agent/ose-researcher.md`, and that the committed vector index is in sync with `chunks.json`
   (`scripts/knowledge/ensure-index.sh --check`). It also builds and tests the chat function in
-  `functions/chat/`. It does not run the Python tests in `tests/knowledge/`. Its job is `validate`. The site's own checks run
+  `functions/chat/`. On a pull request that changes `.opencrane/` or
+  `tests/knowledge/`, it also runs the retrieval eval `tests/knowledge/eval_search.py`. It does not run the smoke tests. Its job is `validate`. The site's own checks run
   in `ci.yml`.
 - Chat function deploy (`deploy-chat-function.yml`): builds and pushes the image of
   `functions/chat/` and updates the Scaleway container. It runs on a release and on
