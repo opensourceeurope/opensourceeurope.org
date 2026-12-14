@@ -161,7 +161,7 @@ Where each page lives:
 - About: `src/content/pages/about.yaml`.
 - Services: `src/content/pages/services.yaml`. Each service page, and its row on the services page: `src/content/services/<slug>.yaml`. The file name is the last part of the page's path.
 - How to join: `src/content/pages/how-to-join.yaml`.
-- Legal pages: `src/content/legal/<slug>.md`, one Markdown file per page. The file name is the page's path.
+- Legal pages: `src/content/legal/<slug>.md`, one Markdown file per page. The file name is the page's path. The Ask chat also answers from `term-conditions.md`, so a change to it rebuilds the knowledge index after the merge.
 - The 404 page: `src/content/pages/404.yaml`.
 - Contact, including the form labels and the messages it shows: `src/content/pages/contact.yaml`. The interest options there must match `INTEREST_OPTIONS` in `functions/contact/src/fields.ts`. Change both together, and redeploy the function. A unit test fails when they differ.
 - Brand assets page (`/brand/`): `src/content/pages/brand.yaml`. The logo files it offers for download are in `public/brand/`.
