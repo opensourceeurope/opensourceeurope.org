@@ -10,6 +10,7 @@ on:
     branches: [main]
     paths:
       - docs/**
+      - src/content/legal/term-conditions.md
       - .opencrane/extensions.py
   workflow_dispatch:
     inputs:

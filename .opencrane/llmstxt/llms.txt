@@ -38,3 +38,6 @@
 - [Tax-deductible giving for U.S. donors](https://www.opensourceeurope.org/docs/what-we-offer/tax-deductible-giving-for-us-donors/)
 - [The Open Collective platform](https://www.opensourceeurope.org/docs/what-we-offer/the-open-collective-platform/)
 - [Umbrella organization](https://www.opensourceeurope.org/docs/what-we-offer/umbrella-organisation/)
+
+## terms-of-hosting
+- [Terms of Hosting](https://www.opensourceeurope.org/term-conditions/)
