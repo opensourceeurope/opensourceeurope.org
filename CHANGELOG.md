@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.17.14](https://github.com/opensourceeurope/opensourceeurope.org/compare/v0.17.13...v0.17.14) (2026-12-14)
+
+
+### Bug Fixes
+
+* **knowledge:** index the Terms of Hosting ([#574](https://github.com/opensourceeurope/opensourceeurope.org/issues/574)) ([139c96c](https://github.com/opensourceeurope/opensourceeurope.org/commit/139c96c47f4b78f210937b2b62960404d5509fa0))
+
 ## [0.17.13](https://github.com/opensourceeurope/opensourceeurope.org/compare/v0.17.12...v0.17.13) (2026-12-14)
 
 
