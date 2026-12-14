@@ -19709,9 +19709,9 @@
     "token_count": 14
   },
   {
-    "chunk_id": "0cff97e600aa68c24fc02b6ef0c23ee4337616a92150e1c1482c0ddc173ea3b8",
+    "chunk_id": "858b57659355ac752b0b6e692a8e70586a9776617aab0ea0a84e02ac7f344070",
     "chunk_type": "prose",
-    "content": "## Hosting agreement\n\nHosting with Open Source Europe is governed by the association's Terms of Hosting.\n\nThe [Terms of Hosting for the association](https://docs.google.com/document/d/15Wkvfn5ou-is_eUjautjDv4JZ-tiY2-c/edit) are the reference document for this hosting relationship. [Contact the team](mailto:home@opensourceeurope.org) to obtain the applicable version and any additional agreement relevant to your project.",
+    "content": "## Hosting agreement\n\nHosting with Open Source Europe is governed by the association's Terms of Hosting.\n\nThe Terms of Hosting for the association (link removed: /term-conditions/) are the reference document for this hosting relationship. [Contact the team](mailto:home@opensourceeurope.org) to obtain the applicable version and any additional agreement relevant to your project.",
     "line_start": null,
     "metadata": {
       "breadcrumb_path": "Terms of Service > Hosting agreement",
@@ -19726,7 +19726,7 @@
     },
     "source_file": ".opencrane/llmstxt/llms-full.txt",
     "source_name": "open-source-europe",
-    "token_count": 97
+    "token_count": 72
   },
   {
     "chunk_id": "127b13fc37a1c73b952abb1d6a2a388a04937f27f98c9dbb74d9642102cb7b9c",
@@ -19740,7 +19740,7 @@
       "next_chunk_id": "03f031c8c133c603932291520b20d30dd065044d411ef014c819d76a73102b6d",
       "parent_chunk_id": null,
       "position": 2,
-      "prev_chunk_id": "0cff97e600aa68c24fc02b6ef0c23ee4337616a92150e1c1482c0ddc173ea3b8",
+      "prev_chunk_id": "858b57659355ac752b0b6e692a8e70586a9776617aab0ea0a84e02ac7f344070",
       "section_anchor": "main-responsibilities",
       "source_url": "https://www.opensourceeurope.org/docs/terms-of-service/"
     },
