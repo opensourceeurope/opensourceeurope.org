@@ -10,9 +10,11 @@ The index has two local `llmstxt` sources. The `llms` step reads both straight f
 
 `open-source-europe` holds the docs at `/docs/`, read from `docs/`. `markdown_extensions` in `.opencrane/config.yaml` makes it read the `.mdx` home page too. `trailing_slash` makes page URLs end with `/` like the site's. The preprocessors in `.opencrane/extensions.py` turn Starlight asides, MDX imports and link cards into plain Markdown. `docsMarkdown` in `src/lib/llms.ts` applies the same rules for the site's `/llms-full.txt` and `/docs/<path>.md` files, so a new rule goes into both. Answers cite `https://www.opensourceeurope.org/docs/...`.
 
-`terms-of-hosting` holds the Terms of Hosting, read from `src/content/legal/term-conditions.md`. The page is not under `docs/`, so it has its own source with `docs_url` set to the site root. `ignore_patterns` leaves out the privacy policy in the same folder. Answers cite `https://www.opensourceeurope.org/term-conditions/`.
+`terms-of-hosting` holds the Terms of Hosting, read from `src/content/legal/term-conditions.md`. The page is not under `docs/`, so it has its own source with `docs_url` set to the site root. `ignore_patterns` leaves out the privacy policy in the same folder. When you add a legal page, add it to `ignore_patterns` too, or the chat cites it as the Terms of Hosting. `tests/unit/knowledge-sources.test.ts` fails until you do. Answers cite `https://www.opensourceeurope.org/term-conditions/`.
 
-A change to the docs or to the Terms of Hosting that merges to `main` starts the refresh workflow. The workflow exports the docs again, rebuilds the index and opens a pull request that merges itself. The chat answers from the change with the release that includes that pull request.
+Each citation links to its section as `source_url#section_anchor`. `section_anchor_for` in `.opencrane/extensions.py` builds the anchor with the github-slugger rule that Astro uses for heading IDs, so a heading such as `3. RELATIONSHIP & PROCESS` links to `#3-relationship--process`. The same test fails when an anchor in `chunks.json` matches no heading on its page.
+
+A change to the docs, the legal pages, `.opencrane/config.yaml`, or `extensions.py` that merges to `main` starts the refresh workflow. The workflow exports the docs again, rebuilds the index and opens a pull request that merges itself. The chat answers from the change with the release that includes that pull request.
 
 ## Rebuild the index locally
 
@@ -89,7 +91,7 @@ older) still say `opencrane>=0.30.2`.
 MILVUS_DB_PATH=.opencrane/milvus.db uv run --with 'mcp<1.29' python tests/knowledge/smoke_query.py
 ```
 
-Check that each test question returns a hit from its expected page among the top five results, for example a termination question that must return `/term-conditions/`. The following command runs `tests/knowledge/eval_search.py` over the committed index:
+Check that each test question returns a hit from its expected page among the top five results, for example a termination question that must return `/term-conditions/`. `knowledge-ci.yml` runs the same check on a pull request that changes `.opencrane/` or `tests/knowledge/`. The following command runs `tests/knowledge/eval_search.py` over the committed index:
 
 ```bash
 uv run --with 'mcp<1.29' python tests/knowledge/eval_search.py

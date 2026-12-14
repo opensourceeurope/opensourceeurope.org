@@ -4,7 +4,7 @@ All CI, release and deploy automation is in `.github/workflows/`. Content refres
 continuously. Shipping is release-gated: deploys happen only when a release is cut.
 
 - Knowledge refresh (`refresh.yml`): runs every Saturday 03:00 UTC, and on every push to `main` that changes `docs/`,
-  `src/content/legal/term-conditions.md` or `.opencrane/extensions.py`. OpenCrane reads the OSE docs from `docs/`
+  `src/content/legal/`, `.opencrane/config.yaml`, or `.opencrane/extensions.py`. OpenCrane reads the OSE docs from `docs/`
   and the Terms of Hosting from `src/content/legal/term-conditions.md`, and regenerates `chunks.json`. Only when the chunks changed, it rebuilds the committed vector index
   (`embeddings.json` + `milvus.db`) via `scripts/knowledge/ensure-index.sh`. The workflow then opens a
   pull request with any changes, as a `fix:`, so release-please rolls the refreshed content into the release PR. You

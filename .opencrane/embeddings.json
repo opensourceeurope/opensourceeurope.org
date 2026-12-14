@@ -1,8 +1,8 @@
 {
   "model": "nomic-ai/nomic-embed-text-v1.5",
   "dimensions": 768,
-  "created_at": "2026-12-14T13:06:02.449436+00:00",
-  "chunks_sha256": "d282a6f81b522bd2dff7929337fe37b056fc733cf66bd271e9d417dccdc765d8",
+  "created_at": "2026-12-14T14:33:55.142598+00:00",
+  "chunks_sha256": "bf1925b200beccc61a13c8d0087cfa1df8fe0811f4821a49ecfea8bdfd7eb7d0",
   "document_prompt": "search_document: ",
   "query_prompt": "search_query: ",
   "embeddings": [

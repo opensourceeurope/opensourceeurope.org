@@ -18,11 +18,20 @@ ROOT = Path(__file__).resolve().parents[2]
 SITE = "https://www.opensourceeurope.org"
 TOP_K = 5
 
-# (query, URL prefix that the source URL of at least one top hit must start with)
+# (query, URL prefix that the source URL of a top hit must start with, and
+# optionally a passage that the same hit must contain)
 CASES = [
     ("how do we end the hosting agreement / termination notice", f"{SITE}/term-conditions/"),
     ("what happens to the remaining balance when the hosting agreement is terminated", f"{SITE}/term-conditions/"),
     ("how much notice before in-person fundraising events", f"{SITE}/term-conditions/"),
+    # OpenCrane splits these long sections, and the second part has no section
+    # heading or anchor, so these cases check that search still finds it.
+    ("what must the initiative do to remain in compliance with the protocols",
+     f"{SITE}/term-conditions/", "Requirements Imposed on the Initiative"),
+    ("which expenses are charged in addition to the administrative contribution",
+     f"{SITE}/term-conditions/", "In addition to the administrative contribution"),
+    ("what happens once the successor organization meets the qualifications",
+     f"{SITE}/term-conditions/", "Upon determining that the Successor"),
     ("What is Open Source Europe and what does it do?", f"{SITE}/docs/"),
 ]
 
@@ -45,12 +54,14 @@ async def main() -> int:
     async with stdio_client(params) as (read, write):
         async with ClientSession(read, write) as session:
             await session.initialize()
-            for query, expected in CASES:
+            for query, expected, *passage in CASES:
                 result = await session.call_tool("search_docs", {"query": query, "limit": TOP_K})
                 text = "\n".join(getattr(c, "text", "") for c in result.content)
-                # Read only the "Source:" line of each hit, not links inside chunk text.
-                urls = re.findall(r"^Source: (\S+)", text, flags=re.M)
-                ok = any(u.startswith(expected) for u in urls)
+                # Split the result into hits at each "Source:" line, and read the URL
+                # from that line, not from links inside the chunk text.
+                hits = re.findall(r"^Source: (\S+)\n(.*?)(?=^Source: |\Z)", text, flags=re.M | re.S)
+                urls = [url for url, _ in hits]
+                ok = any(url.startswith(expected) and all(p in body for p in passage) for url, body in hits)
                 failures += not ok
                 print(f"{'PASS' if ok else 'FAIL'}: {query!r} -> expected {expected}")
                 if not ok:
