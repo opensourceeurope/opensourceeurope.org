@@ -11,3 +11,10 @@ sources:
     docs_path: docs
     docs_url: https://www.opensourceeurope.org/docs
     trailing_slash: true
+  terms-of-hosting:
+    local: true
+    docs_path: src/content/legal
+    docs_url: https://www.opensourceeurope.org
+    trailing_slash: true
+    ignore_patterns:
+    - privacy-policy.md

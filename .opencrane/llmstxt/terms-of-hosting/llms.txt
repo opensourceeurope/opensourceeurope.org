@@ -1,0 +1,4 @@
+# Documentation
+
+## terms-of-hosting
+- [Terms of Hosting](https://www.opensourceeurope.org/term-conditions/)

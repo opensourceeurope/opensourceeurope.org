@@ -3,9 +3,9 @@
 All CI, release and deploy automation is in `.github/workflows/`. Content refresh and CI run
 continuously. Shipping is release-gated: deploys happen only when a release is cut.
 
-- Knowledge refresh (`refresh.yml`): runs every Saturday 03:00 UTC, and on every push to `main` that changes `docs/` or
-  `.opencrane/extensions.py`. OpenCrane reads the OSE docs from `docs/`
-  and regenerates `chunks.json`. Only when the chunks changed, it rebuilds the committed vector index
+- Knowledge refresh (`refresh.yml`): runs every Saturday 03:00 UTC, and on every push to `main` that changes `docs/`,
+  `src/content/legal/`, `.opencrane/config.yaml`, or `.opencrane/extensions.py`. OpenCrane reads the OSE docs from `docs/`
+  and the Terms of Hosting from `src/content/legal/term-conditions.md`, and regenerates `chunks.json`. Only when the chunks changed, it rebuilds the committed vector index
   (`embeddings.json` + `milvus.db`) via `scripts/knowledge/ensure-index.sh`. The workflow then opens a
   pull request with any changes, as a `fix:`, so release-please rolls the refreshed content into the release PR. You
   can run it manually any time from the Actions tab. The manual run has a `force_reindex` checkbox. It
@@ -14,7 +14,8 @@ continuously. Shipping is release-gated: deploys happen only when a release is c
 - Knowledge CI (`knowledge-ci.yml`): runs on every push and PR. It checks that the plugin agent is in sync with
   `agent/ose-researcher.md`, and that the committed vector index is in sync with `chunks.json`
   (`scripts/knowledge/ensure-index.sh --check`). It also builds and tests the chat function in
-  `functions/chat/`. It does not run the Python tests in `tests/knowledge/`. Its job is `validate`. The site's own checks run
+  `functions/chat/`. On a pull request that changes `.opencrane/` or
+  `tests/knowledge/`, it also runs the retrieval eval `tests/knowledge/eval_search.py`. It does not run the smoke tests. Its job is `validate`. The site's own checks run
   in `ci.yml`.
 - Chat function deploy (`deploy-chat-function.yml`): builds and pushes the image of
   `functions/chat/` and updates the Scaleway container. It runs on a release and on
