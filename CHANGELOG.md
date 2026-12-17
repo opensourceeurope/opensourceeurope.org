@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.17.15](https://github.com/opensourceeurope/opensourceeurope.org/compare/v0.17.14...v0.17.15) (2026-12-17)
+
+
+### Bug Fixes
+
+* **home:** link the showcased projects to their Open Collective pages ([#579](https://github.com/opensourceeurope/opensourceeurope.org/issues/579)) ([b94db31](https://github.com/opensourceeurope/opensourceeurope.org/commit/b94db31f3349f0bf7ac275c8bd330830ab4a0828))
+
 ## [0.17.14](https://github.com/opensourceeurope/opensourceeurope.org/compare/v0.17.13...v0.17.14) (2026-12-14)
 
 
