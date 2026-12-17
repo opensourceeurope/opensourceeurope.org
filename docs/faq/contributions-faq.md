@@ -52,7 +52,13 @@ OSE primarily supports donations and grants. Before you commit to sales, invoice
 
 ## Can my Collective offer financial contributors something in return for their donation?
 
-Tiers can suggest contribution amounts. If you intend to promise goods, services, advertising, access, or another benefit, contact OSE before you commit or receive funds. OSE checks whether it can support the arrangement. Acceptance is not guaranteed. You can still acknowledge donors, as long as the acknowledgment is optional and not promised as part of a tier.
+Yes, a tier can offer sponsor recognition, such as a logo placement on your website or README. End the tier description with this exact text:
+
+```text wrap
+Sponsorship is a donation. No goods or services are expected in return. Any requests for refunds for those purposes will be rejected.
+```
+
+Tiers can also suggest contribution amounts. If you intend to promise goods, services, access, or another benefit, contact OSE before you commit or receive funds. OSE checks whether it can support the arrangement. Acceptance is not guaranteed. For example, OSE cannot process payments for premium features.
 
 ## Can my Collective offer memberships or accept membership fees?
 
