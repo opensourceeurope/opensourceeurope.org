@@ -140,7 +140,7 @@ sections:
     body: Hundreds of projects already trust OSE to manage their finances transparently. We support everything from small, single-maintainer libraries to large collaborative ecosystems — always without bureaucracy.
     cta:
       label: explore all on open collective
-      href: https://opencollective.com/
+      href: https://opencollective.com/europe
     items:
       - title: FM
         body: "\"For open source projects, finances can be traumatic. Open Source Europe removes that pain, making expenses, fundraising, and transparency as easy as it could possibly be.\" - Dee, Fedi Monster"
@@ -153,7 +153,7 @@ sections:
           alt: GitHub
         cta:
           label: view project
-          href: https://opencollective.com/
+          href: https://opencollective.com/fedimon
           variant: text
       - title: Semantic MediaWiki
         body: "\"For open source projects, finances can be traumatic. Open Source Europe removes that pain, making expenses, fundraising, and transparency as easy as it could possibly be.\" - Dee, Fedi Monster"
@@ -166,7 +166,7 @@ sections:
           alt: NLnet Foundation
         cta:
           label: view project
-          href: https://opencollective.com/
+          href: https://opencollective.com/smw
           variant: text
       - title: Project EdgeTX
         body: ASince 2021, the RC model transmitter firmware project EdgeTX, has chosen OpenCollective to manage its funds. We appreciate the openness of public financial records and the ease of management that Open Collective offers to our open-source project.
@@ -179,7 +179,7 @@ sections:
           alt: Silicon Valley Community Foundation
         cta:
           label: view project
-          href: https://opencollective.com/
+          href: https://opencollective.com/edgetx
           variant: text
 
   - type: shared
