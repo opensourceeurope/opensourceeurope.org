@@ -210,6 +210,6 @@ The design builds on these sources:
 - The draft of a Contribution Request from 9 December 2026, which the accountant approved.
 - `dev-guide/specs/2026-12-15-collective-certificates-design.md` on the branch `derberg/find-adrian-certificate-session`.
 - The [Tolsma judgment](https://lagen.nu/celex/61993CJ0016), paragraph 14.
-- [Directive 2006/112/EC, article 203](https://www.legislation.gov.uk/eudr/2006/112/article/203), read as a search summary because EUR-Lex did not answer.
+- Directive 2006/112/EC, article 203, read as a search summary because EUR-Lex did not answer.
 - The [text of the Belgian Code of Companies and Associations](https://ibr-ire.be/docs/default-source/fr/Documents/actualites/nouveau-CSA/Nouveau-CSA-compilation-textes.pdf), articles 2:20 and 2:22, in the compilation by the Belgian institute of auditors.
 - The [Open Collective OAuth documentation](https://documentation.opencollective.com/development/oauth) and the source of `opencollective/opencollective-api`: `loggedInAccount` in `server/graphql/v2/query/index.ts` and `createPendingOrder` in `server/graphql/v2/mutation/OrderMutations.ts`.
