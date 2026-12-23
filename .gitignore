@@ -5,6 +5,7 @@ dist/
 reference/
 functions/contact/dist/
 functions/contact/*.zip
+functions/contribution-request/*.zip
 test-results/
 playwright-report/
 .lighthouseci/

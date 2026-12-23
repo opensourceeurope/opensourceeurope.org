@@ -4,7 +4,7 @@ Instructions for coding agents working on opensourceeurope.org. Humans can read 
 
 ## Stack
 
-Astro (static output, TypeScript strict), content in `src/content/`, the documentation at `/docs/` built by Starlight from Markdown in `docs/`, a Scaleway Serverless Function for the contact form under `functions/`, hosting on Scaleway Object Storage behind Edge Services (see Infrastructure). The repository also holds the OSE knowledge base: an OpenCrane index in `.opencrane/` served as an MCP server (`ose-knowledge-mcp` on PyPI), a Claude plugin in `plugins/ose-knowledge/`, the agent persona in `agent/`, a chat function in `functions/chat/` (its own `package.json`, Node 22) and the chat UI on the site (`/ask/` and the Ask panel). Target Node 22. Every workflow reads the exact version from `.node-version`, because `node-version: 22` takes whatever the runner has cached, and some runner images cache a version older than Astro accepts. This file, `DEVELOPMENT.md` and `dev-guide/` are the authority for how the site and the knowledge base are built.
+Astro (static output, TypeScript strict), content in `src/content/`, the documentation at `/docs/` built by Starlight from Markdown in `docs/`, Scaleway Serverless Functions for the contact form and the contribution requests under `functions/`, hosting on Scaleway Object Storage behind Edge Services (see Infrastructure). The repository also holds the OSE knowledge base: an OpenCrane index in `.opencrane/` served as an MCP server (`ose-knowledge-mcp` on PyPI), a Claude plugin in `plugins/ose-knowledge/`, the agent persona in `agent/`, a chat function in `functions/chat/` (its own `package.json`, Node 22) and the chat UI on the site (`/ask/` and the Ask panel). Target Node 22. Every workflow reads the exact version from `.node-version`, because `node-version: 22` takes whatever the runner has cached, and some runner images cache a version older than Astro accepts. This file, `DEVELOPMENT.md` and `dev-guide/` are the authority for how the site and the knowledge base are built.
 
 ## Commands
 
@@ -14,9 +14,10 @@ Copy `.env.example` to `.env` before `build` or `check`.
 npm run dev        # dev server
 npm run dev:chat       # MCP server and chat function locally, no site; needs uv and Ollama
 npm run dev:function   # contact form function on port 8081, writes to test-results/outbox.jsonl; ignores SMTP_TOKEN unless DEV_ALLOW_SMTP=1
+npm run dev:contribution-request   # contribution request function on port 8083, with a stand-in for Open Collective and test bank details
 npm run build      # static build into dist/
 npm run preview    # serves dist/ on port 4321
-npm run build:function # bundles the contact form function
+npm run build:function # bundles the contact form and contribution request functions
 npm run check      # astro check
 npm test           # Vitest unit tests
 npm run test:e2e   # Playwright (builds and previews the site)
@@ -35,10 +36,10 @@ bash scripts/test-harness.sh   # agent harness tests
 Troubleshooting:
 
 - After you change a content schema, the build can report stale entries. Delete `node_modules/.astro/data-store.json` and build again.
-- `npx playwright test` starts its own contact function servers on ports 8081 and 8082. Stop any `npm run dev:function` first.
+- `npx playwright test` starts its own function servers on ports 8081, 8082, and 8083. Stop any `npm run dev:function` or `npm run dev:contribution-request` first.
 - In a worktree under `.worktrees/`, the build can fail with `Tsconfig not found astro/tsconfigs/strict`. The primary checkout's own `tsconfig.json` sits above the worktree, with no `node_modules` beside it. The same commit builds in a clone outside the repository folder.
 - Outside CI, `npm run test:e2e` reuses any server that already answers on port 4321, even a preview of another worktree with an older build. Stop that preview first with `npx astro preview stop` in its folder.
-- Two worktrees cannot run `npm run test:e2e` at the same time, because `playwright.config.ts` fixes ports 4321, 8081 and 8082. Find the owner with `lsof -nP -i :4321`. If another session's run holds the ports, wait for it to finish instead of stopping it. If only another session's idle preview holds 4321, run on another port without stopping it: `sed 's/4321/4341/g' playwright.config.ts > playwright.tmp.config.ts && npx playwright test -c playwright.tmp.config.ts; rm playwright.tmp.config.ts`.
+- Two worktrees cannot run `npm run test:e2e` at the same time, because `playwright.config.ts` fixes ports 4321, 8081, 8082, and 8083. Find the owner with `lsof -nP -i :4321`. If another session's run holds the ports, wait for it to finish instead of stopping it. If only another session's idle preview holds 4321, run on another port without stopping it: `sed 's/4321/4341/g' playwright.config.ts > playwright.tmp.config.ts && npx playwright test -c playwright.tmp.config.ts; rm playwright.tmp.config.ts`.
 - `lighthouserc.*.json` also fix port 4321, in `startServerCommand` and every URL. When another session's preview holds it, run Lighthouse from a copy of the config with `4321` replaced by another port, and delete the copy afterwards.
 - `astro preview` allows one preview per folder. A preview you started on another port makes Playwright's own preview fail with `Another astro preview server is already running`. Stop it with `npx astro preview stop`.
 - A pull request that changes `.opencrane/` conflicts with each weekly knowledge refresh that merges before it, and `milvus.db` cannot be merged by hand. Merge `main`, take `main`'s copy of each conflicted file under `.opencrane/` (`git checkout --theirs`), then run the `llms` and `chunk` steps and `scripts/knowledge/ensure-index.sh` again and commit the result.
@@ -57,6 +58,8 @@ The primary checkout is read-only for edits, and nothing is committed to `main`.
 ## Quality gates
 
 Before you hand off a change, these must pass (the commands are under Commands above): type check and build, unit tests, end-to-end tests, the accessibility scan on every route, the licence check, and `bash scripts/test-harness.sh`. When the change touches the pages, `public/` or the head, also run the Lighthouse budgets, which CI enforces at a score of 1.
+
+Every review by a subagent gets the block from `.claude/skills/review-calibration/SKILL.md`. A change to documents that OSE issues, bank details, login, personal data, or legal text also passes `.claude/skills/dual-review/SKILL.md` before the pull request opens.
 
 ## Global constraints
 
@@ -164,6 +167,7 @@ Where each page lives:
 - Legal pages: `src/content/legal/<slug>.md`, one Markdown file per page. The file name is the page's path. The Ask chat also answers from `term-conditions.md`, so a change to it rebuilds the knowledge index after the merge. Add a new legal page to `ignore_patterns` of the `terms-of-hosting` source in `.opencrane/config.yaml`.
 - The 404 page: `src/content/pages/404.yaml`.
 - Contact, including the form labels and the messages it shows: `src/content/pages/contact.yaml`. The interest options there must match `INTEREST_OPTIONS` in `functions/contact/src/fields.ts`. Change both together, and redeploy the function. A unit test fails when they differ.
+- Contribution requests (`/contribution-request/`) and their verification page (`/verify/`): `src/content/pages/contribution-request.yaml` and `verify.yaml`. `fee_percent` must match the fee for bank transfers in `docs/faq/general-faqs.md`. The text of the PDF is in `functions/contribution-request/src/pdf.ts`, because it must not change without the accountant. The design is in `dev-guide/specs/2026-12-23-contribution-request-design.md`.
 - Brand assets page (`/brand/`): `src/content/pages/brand.yaml`. The logo files it offers for download are in `public/brand/`.
 - Ask page (`/ask/`): `src/content/pages/ask.yaml`. The chat texts are under `chat` in `src/content/settings/site.yaml`.
 - Blog posts (`/blog/`): `src/content/blog/<slug>.md`, one file per post. The file name is the last part of the URL. The front matter needs `title`, `description` and `date`. `draft: true` keeps a post out of the build and the feed. The blog texts, such as the discussion link, are under `blog` in `src/content/settings/site.yaml`.

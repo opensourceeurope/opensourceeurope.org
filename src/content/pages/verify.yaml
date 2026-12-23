@@ -1,0 +1,61 @@
+seo:
+  title: Verify a document | Open Source Europe
+  description: Check that Open Source Europe issued a contribution request, and compare its amount and bank details before you pay.
+
+sections:
+  - type: hero
+    variant: title
+    heading:
+      text: Verify a document
+    body: Check that Open Source Europe (OSE) issued the document you received. Compare every detail on this page with your PDF before you pay.
+    background:
+      src: ../../assets/theme/webp/bg-hero-w-home.webp
+      alt: ""
+      decorative: true
+
+  - type: verifyDocument
+    id: verify
+    texts:
+      no_js: This check needs JavaScript. Turn it on in your browser, or send the PDF to home@opensourceeurope.org and ask OSE to check it.
+      number:
+        label: Document number
+        hint: For example OSE-CR-2026-014.
+      code:
+        label: Verification code
+        hint: The code is next to the QR code on the document.
+      submit: Check the document
+      checking: Checking the document.
+      error: The check did not work. Try again before you pay, or write to home@opensourceeurope.org.
+      download: Download the original PDF
+      states:
+        valid:
+          title: OSE issued this document
+          text: Pay only when all of these details match your PDF.
+        canceled:
+          title: This document is canceled
+          text: OSE issued it, but it is no longer valid. Do not pay from it. Ask the person who sent it for a new one.
+        not-hosted:
+          title: Write to OSE before you pay
+          text: OSE issued this document, but cannot confirm at the moment that you should pay from it. Write to home@opensourceeurope.org.
+        unchecked:
+          title: The check is not complete
+          text: OSE issued this document, but could not check the Collective or project right now. Try again in a few minutes, before you pay.
+        old-bank:
+          title: The bank details are out of date
+          text: OSE issued this document, but has changed its bank account since. Do not pay from it. Ask the person who sent it for a new one.
+        unknown:
+          title: OSE cannot confirm this document
+          text: The number and the code do not belong to a document from OSE. Check them for typing mistakes. If they match your PDF, do not pay, and write to home@opensourceeurope.org.
+      rows:
+        number: Document number
+        issued: Issued on
+        issuer: Issued by
+        company: Company
+        account: Contribution to
+        parent: Project of
+        amount: Amount
+        holder: Account holder
+        iban: IBAN
+        bic: BIC
+        bank: Bank
+        reference: Payment reference

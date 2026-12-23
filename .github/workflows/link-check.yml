@@ -40,6 +40,7 @@ jobs:
       - name: Build the site
         env:
           PUBLIC_CONTACT_ENDPOINT: http://localhost:8081
+          PUBLIC_DOCUMENTS_ENDPOINT: http://localhost:8083
           PUBLIC_CHAT_ENDPOINT: http://localhost:8080
         run: npm run build
 

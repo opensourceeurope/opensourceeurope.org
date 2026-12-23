@@ -1,6 +1,6 @@
 ---
 name: open-source-europe
-description: Use for any question about Open Source Europe (OSE), the Belgian non-profit fiscal host for open source projects. Covers joining OSE, donations, expenses, payouts, fees, policies and the OSE documentation. Do not use for Open Collective Europe (OCE) alone, which is a different organization.
+description: Use for any question about Open Source Europe (OSE), the Belgian non-profit fiscal host for open source projects. Covers joining OSE, donations, contribution requests for companies, expenses, payouts, fees, policies and the OSE documentation. Do not use for Open Collective Europe (OCE) alone, which is a different organization.
 ---
 
 # Open Source Europe
@@ -13,6 +13,17 @@ Answer questions about Open Source Europe (OSE) from the OSE documentation, and 
 4. Cite the address of each page you answer from. If the docs do not cover the question, say so.
 
 To apply to OSE, use https://opencollective.com/europe/apply.
+
+## Prepare a contribution request
+
+A company sometimes needs a document before it can pay a donation. An admin of a Collective or project that OSE hosts can issue one as a PDF at https://www.opensourceeurope.org/contribution-request/.
+
+1. Ask the admin for the company's name and address and the amount in euros. Never make up a value.
+2. Ask whether the company gets anything in return. If it does, stop and tell the admin to write to home@opensourceeurope.org.
+3. Build a link with URL-encoded values after the `#`: `https://www.opensourceeurope.org/contribution-request/#collective=SLUG&company=NAME&address=ADDRESS&amount=3300.00`. Add `reference` for the company's own reference and `contribution` for an existing Open Collective contribution number.
+4. Give the link to the admin. They log in, check the values, and issue the document themselves. Do not log in, tick the confirmation, or issue the document for them.
+
+To check a document that someone received, send them to https://www.opensourceeurope.org/verify/.
 
 ## Search the docs from an MCP client
 

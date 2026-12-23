@@ -14,6 +14,7 @@ The following table links each task to its guide:
 | What you want to do                    | Guide                                                                                                                                                           |
 | -------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Donate by bank transfer                | [Bank transfer instructions](/docs/how-it-works/financial-contributions-how-to-donate/wire-transfer-instructions-via-open-collective-platform/) |
+| Give a company a document for a donation | [Contribution requests](/docs/how-it-works/financial-contributions-how-to-donate/contribution-requests/) |
 | Apply for or receive a grant           | [Grant applications](/docs/how-it-works/financial-contributions-how-to-donate/applying-for-grants/)                                             |
 | Receive GitHub sponsorships            | [Connect GitHub Sponsors](/docs/how-it-works/financial-contributions-how-to-donate/setting-up-github-sponsors/)                                 |
 | Arrange tax-deductible U.S. giving     | [U.S. donation routes](/docs/what-we-offer/tax-deductible-giving-for-us-donors/)                                                              |
