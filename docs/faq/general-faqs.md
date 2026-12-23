@@ -21,7 +21,7 @@ When your initiative joins Open Source Europe (OSE), it can:
 
 To comply with the legal and charitable framework of OSE, you may not:
 
-* Issue invoices or sign documents in the name of OSE. Any specific contract that needs OSE’s signature must be discussed and accepted beforehand. Do not use OSE’s legal name or VAT number to have supplier invoices issued for your Collective.
+* Issue invoices or sign documents in the name of OSE. The one document you can issue yourself is a [contribution request](/docs/how-it-works/financial-contributions-how-to-donate/contribution-requests/), on the OSE website. Any specific contract that needs OSE’s signature must be discussed and accepted beforehand. Do not use OSE’s legal name or VAT number to have supplier invoices issued for your Collective.
 * Use funds to influence legislation or politics (lobbying).
 * Support or engage in illegal activity.
 * Use funds for personal profit.

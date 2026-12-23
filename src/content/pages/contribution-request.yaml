@@ -1,0 +1,96 @@
+seo:
+  title: Contribution request | Open Source Europe
+  description: Admins of a Collective or project that Open Source Europe hosts issue an official request for a donation as a PDF. A company can check it online.
+
+sections:
+  - type: hero
+    variant: title
+    heading:
+      text: Request a contribution
+    body: Some companies need a document before they can pay a donation. If you are an admin of a Collective or project hosted by Open Source Europe (OSE), you can issue one here and send it to the company.
+    background:
+      src: ../../assets/theme/webp/bg-hero-w-home.webp
+      alt: ""
+      decorative: true
+
+  - type: contributionRequest
+    id: contribution-request
+    texts:
+      no_js: This form needs JavaScript. Turn it on in your browser, or write to home@opensourceeurope.org.
+      login:
+        intro: Log in with your Open Collective account, so OSE can check that you are an admin. The login gives OSE no right to change anything in your account.
+        button: Log in with Open Collective
+        waiting: Finish the login in the window that opened.
+        done: You are logged in as {name}. The login ends after one hour, or when you leave this page.
+        blocked: Your browser blocked the login window. Allow pop-up windows for this site, then try again.
+        close_window: You can close this window and go back to the form.
+      form:
+        heading: The document
+        account:
+          label: Collective or project*
+          empty: Your account is not an admin of a Collective or project that OSE hosts.
+          choose: Choose a Collective or project.
+          project_of: "{name}, a project of {parent}"
+        company:
+          label: Company name*
+        address:
+          label: Company address*
+          hint: On one line, for example "Street 1, 10115 Berlin, Germany".
+        reference:
+          label: Company reference
+          hint: For example, the number of a purchase order.
+        contribution:
+          label: Contribution number
+          hint: Only if the company already started a bank transfer on Open Collective.
+        amount:
+          label: Amount in EUR*
+          hint: Write it like 3300.00 or 3,300.00.
+        fee_percent: 10
+        fee_note: After the OSE fee of {percent} percent, about EUR {net} reaches the budget.
+        confirm: The company gets nothing in return for this donation.
+        issuer_note: The document and its verification page show your name, your Open Collective profile, and your role.
+        submit: Issue the document
+        login_first: Log in to issue the document.
+      result:
+        heading: Document {number} is ready
+        text: Download the PDF and send it to the company. The company scans the QR code to check it.
+        download: Download the PDF
+        verify: Open the verification page
+      list:
+        heading: Documents of {name}
+        empty: No documents yet.
+        line: "{company}, EUR {amount}, issued on {date}"
+        canceled: Canceled
+        download: Download
+        verify: Verification page
+        cancel: Cancel
+        cancel_confirm: Confirm the cancellation
+        cancel_ask: Press the button again to cancel document {number}. You cannot undo this.
+        cancel_done: Document {number} is canceled. Its verification page now asks the reader not to pay.
+      host:
+        heading: For OSE admins
+        intro: Open any Collective or project by the last part of its Open Collective address. You can see its documents and issue one for it. A block on a Collective also covers its projects.
+        slug: Name in the address
+        open: Show the documents
+        issue: Issue a document for this account
+        block: Block new documents
+        unblock: Allow new documents
+        block_done: "New documents are blocked for {name}."
+        still_blocked: "{name} is still blocked, because its Collective is. Open the Collective to change that."
+        unblock_done: "New documents are allowed for {name} again."
+        blocked: This account cannot issue documents, and its verification pages ask the reader to write to OSE.
+        not_blocked: This account can issue documents.
+      errors:
+        session: Your login ended. Log in again. The form keeps its values.
+        login: The login did not work. Try again.
+        invalid: Check the marked fields.
+        forbidden: You are not an admin of this Collective or project.
+        no-account: Open Collective has no account with this name. Check the last part of its address.
+        not-hosted: OSE does not host this Collective or project at the moment, or it is frozen or archived. Write to home@opensourceeurope.org.
+        blocked: OSE stopped new documents for this Collective. Write to home@opensourceeurope.org.
+        account-name: The name or profile address of this Collective or project holds an account number or a web address. Change it on Open Collective, then try again.
+        issuer-name: The name on your Open Collective profile holds an account number, an address, or the name of OSE. Change it on Open Collective, then log in again.
+        daily-limit: You issued five documents today, which is the limit for one day. Try again tomorrow.
+        open-collective: Open Collective does not answer at the moment. Try again in a few minutes.
+        server: Something went wrong. Look at the list of documents before you try again, or write to home@opensourceeurope.org.
+        prefill-account: You are not an admin of "{slug}", or OSE does not host it. Choose another account.

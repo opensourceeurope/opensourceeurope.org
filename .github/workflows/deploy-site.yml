@@ -49,10 +49,11 @@ jobs:
           SITE_S3_BUCKET: ${{ vars.SITE_S3_BUCKET }}
           SCW_REGION: ${{ vars.SCW_REGION }}
           CONTACT_ENDPOINT: ${{ vars.CONTACT_ENDPOINT }}
+          DOCUMENTS_ENDPOINT: ${{ vars.DOCUMENTS_ENDPOINT }}
           CHAT_FUNCTION_URL: ${{ vars.CHAT_FUNCTION_URL }}
         run: |
           missing=0
-          for name in SCW_ACCESS_KEY SCW_SECRET_KEY SITE_S3_BUCKET SCW_REGION CONTACT_ENDPOINT CHAT_FUNCTION_URL; do
+          for name in SCW_ACCESS_KEY SCW_SECRET_KEY SITE_S3_BUCKET SCW_REGION CONTACT_ENDPOINT DOCUMENTS_ENDPOINT CHAT_FUNCTION_URL; do
             if [ -z "${!name}" ]; then
               echo "::error::$name is not set. See dev-guide/deployment.md."
               missing=1
@@ -78,6 +79,7 @@ jobs:
       - name: Build the site
         env:
           PUBLIC_CONTACT_ENDPOINT: ${{ vars.CONTACT_ENDPOINT }}
+          PUBLIC_DOCUMENTS_ENDPOINT: ${{ vars.DOCUMENTS_ENDPOINT }}
           PUBLIC_CHAT_ENDPOINT: ${{ vars.CHAT_FUNCTION_URL }}
         run: npm run build
 

@@ -34,6 +34,8 @@ export const ROUTES: Route[] = [
   { path: '/services/admin-financial-support/', enabled: true, status: 200 },
   { path: '/how-to-join/', enabled: true, status: 200 },
   { path: '/contact/', enabled: true, status: 200 },
+  { path: '/contribution-request/', enabled: true, status: 200 },
+  { path: '/verify/', enabled: true, status: 200 },
   { path: '/ask/', enabled: true, status: 200 },
   { path: '/brand/', enabled: true, status: 200 },
   { path: '/privacy-policy/', enabled: true, status: 200 },

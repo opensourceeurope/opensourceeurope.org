@@ -10,6 +10,8 @@
         "http://localhost:4321/services/admin-financial-support/",
         "http://localhost:4321/how-to-join/",
         "http://localhost:4321/contact/",
+        "http://localhost:4321/contribution-request/",
+        "http://localhost:4321/verify/",
         "http://localhost:4321/ask/",
         "http://localhost:4321/brand/",
         "http://localhost:4321/privacy-policy/",

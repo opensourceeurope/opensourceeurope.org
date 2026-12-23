@@ -81,6 +81,83 @@ const ContactFormText = z
   })
   .strict();
 
+const text = z.string().min(1);
+const texts = <K extends string>(...keys: K[]) => z.object(Object.fromEntries(keys.map((key) => [key, text])) as Record<K, typeof text>).strict();
+const DocumentField = z.object({ label: text, hint: text.optional() }).strict();
+
+// The form at /contribution-request/. The messages under `errors` are keyed by the
+// `error` value that functions/contribution-request answers with.
+export const ContributionRequestText = z
+  .object({
+    no_js: text,
+    login: texts('intro', 'button', 'waiting', 'done', 'blocked', 'close_window'),
+    form: z
+      .object({
+        heading: text,
+        account: DocumentField.extend({ empty: text, choose: text, project_of: z.string().includes('{name}').includes('{parent}') }).strict(),
+        company: DocumentField,
+        address: DocumentField,
+        reference: DocumentField,
+        contribution: DocumentField,
+        amount: DocumentField,
+        // The fee that OSE keeps from a bank transfer. Keep it equal to docs/faq/general-faqs.md.
+        fee_percent: z.number().min(0).max(100),
+        fee_note: z.string().includes('{net}').includes('{percent}'),
+        confirm: text,
+        issuer_note: text,
+        submit: text,
+        login_first: text,
+      })
+      .strict(),
+    result: z.object({ heading: z.string().includes('{number}'), text, download: text, verify: text }).strict(),
+    list: z
+      .object({
+        heading: z.string().includes('{name}'),
+        empty: text,
+        line: z.string().includes('{company}').includes('{amount}').includes('{date}'),
+        canceled: text,
+        download: text,
+        verify: text,
+        cancel: text,
+        cancel_confirm: text,
+        cancel_ask: z.string().includes('{number}'),
+        cancel_done: z.string().includes('{number}'),
+      })
+      .strict(),
+    host: texts('heading', 'intro', 'slug', 'open', 'issue', 'block', 'unblock', 'block_done', 'unblock_done', 'still_blocked', 'blocked', 'not_blocked'),
+    errors: texts(
+      'session', 'login', 'invalid', 'forbidden', 'no-account', 'not-hosted', 'blocked', 'account-name', 'issuer-name', 'daily-limit', 'open-collective', 'server', 'prefill-account',
+    ),
+  })
+  .strict();
+export type ContributionRequestTexts = z.infer<typeof ContributionRequestText>;
+
+// The form at /verify/. Each state has a title and a text.
+const VerifyState = z.object({ title: text, text }).strict();
+export const VerifyDocumentText = z
+  .object({
+    no_js: text,
+    number: DocumentField,
+    code: DocumentField,
+    submit: text,
+    checking: text,
+    error: text,
+    download: text,
+    states: z
+      .object({
+        valid: VerifyState,
+        canceled: VerifyState,
+        'not-hosted': VerifyState,
+        unchecked: VerifyState,
+        'old-bank': VerifyState,
+        unknown: VerifyState,
+      })
+      .strict(),
+    rows: texts('number', 'issued', 'issuer', 'company', 'account', 'parent', 'amount', 'holder', 'iban', 'bic', 'bank', 'reference'),
+  })
+  .strict();
+export type VerifyDocumentTexts = z.infer<typeof VerifyDocumentText>;
+
 /**
  * Builds the section schema. Astro passes its `image()` helper, which turns
  * a path in YAML into an imported asset and fails the build when the file is
@@ -413,6 +490,8 @@ export function makeSectionSchema<I extends z.ZodType>(image: () => I) {
         downloadLabel: z.string().min(1),
       })
       .strict(),
+    z.object({ ...common, type: z.literal('contributionRequest'), texts: ContributionRequestText }).strict(),
+    z.object({ ...common, type: z.literal('verifyDocument'), texts: VerifyDocumentText }).strict(),
     z.object({ ...common, type: z.literal('shared'), ref: z.string().min(1) }).strict(),
   ]);
 }

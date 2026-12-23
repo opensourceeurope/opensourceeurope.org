@@ -268,7 +268,7 @@ jobs:
       SCW_DEFAULT_ORGANIZATION_ID: ${{ secrets.SCW_DEFAULT_ORGANIZATION_ID }}
       MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
 
-  # The contact form function. Release runs only.
+  # The contact form and contribution request functions. Release runs only.
   deploy-contact-function:
     needs: [release-please]
     if: ${{ needs.release-please.outputs.released == 'true' }}

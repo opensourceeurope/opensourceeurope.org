@@ -39,6 +39,7 @@ sidebar:
     items:
       - page: docs/how-it-works/financial-contributions-how-to-donate
       - page: docs/how-it-works/financial-contributions-how-to-donate/wire-transfer-instructions-via-open-collective-platform
+      - page: docs/how-it-works/financial-contributions-how-to-donate/contribution-requests
       - page: docs/how-it-works/financial-contributions-how-to-donate/applying-for-grants
       - page: docs/how-it-works/financial-contributions-how-to-donate/fundraising-tools-and-resources
       - page: docs/how-it-works/financial-contributions-how-to-donate/setting-up-github-sponsors

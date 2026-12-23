@@ -16,15 +16,20 @@
     "prepare": "git config core.hooksPath .githooks || true",
     "dev:chat": "bash scripts/knowledge/run-local.sh --no-ui",
     "dev:function": "tsx functions/contact/src/dev.ts",
-    "build:function": "node functions/contact/build.mjs",
+    "build:function": "node functions/contact/build.mjs && node functions/contribution-request/build.mjs",
+    "dev:contribution-request": "tsx functions/contribution-request/src/dev.ts",
     "licences": "node scripts/check-licences.mjs",
     "audit": "node scripts/check-audit.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "3.7.4",
     "@astrojs/starlight": "0.42.9",
+    "@pdf-lib/fontkit": "1.1.1",
     "astro": "7.4.12",
+    "aws4fetch": "1.0.20",
     "nodemailer": "10.1.7",
+    "pdf-lib": "1.17.1",
+    "qrcode-generator": "2.0.4",
     "yaml": "2.9.1"
   },
   "devDependencies": {

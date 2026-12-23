@@ -38,7 +38,7 @@ Discord is a community space. Do not use it for bank transfer cases or supportin
 
 ## What if a financial contributor asks for an invoice before they donate?
 
-OSE can confirm receipt of a donation, but a donation confirmation is not a sales invoice or a value-added tax (VAT) invoice. OSE primarily supports donations and grants. Before you commit to sales, invoiced services, or contributions with promised benefits, contact OSE. Discuss with OSE whether it can support the arrangement and under what conditions. Do this before you make commitments or receive payment. Acceptance is not guaranteed.
+If the company needs a document before it can pay a donation, issue a [contribution request](/docs/how-it-works/financial-contributions-how-to-donate/contribution-requests/). OSE can confirm receipt of a donation, but a donation confirmation is not a sales invoice or a value-added tax (VAT) invoice. OSE primarily supports donations and grants. Before you commit to sales, invoiced services, or contributions with promised benefits, contact OSE. Discuss with OSE whether it can support the arrangement and under what conditions. Do this before you make commitments or receive payment. Acceptance is not guaranteed.
 
 ## Can my Collective use outside fundraising platforms?
 
