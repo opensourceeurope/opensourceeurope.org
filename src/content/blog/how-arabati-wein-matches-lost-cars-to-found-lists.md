@@ -26,11 +26,11 @@ Today the registry holds about 280,000 posts and 128,000 vehicles, and it watche
 
 ## What the first recoveries taught me
 
-On 15 November 2026, the owner of a rickshaw wrote that he had collected it. On 21 November, the owner of a Hyundai Accent wrote the same. On 22 December, the owner of a Hyundai Avante confirmed that a car in a new list was his. I learned four things from them.
+On 15 November 2026, the owner of a rickshaw wrote that he had collected it. On 21 November, the owner of a Hyundai Accent wrote the same. On 22 December, the owner of a Hyundai Avante found his car in a new list, and he now has it back. I learned four things from them.
 
 - **The number was already public.** The first two vehicles were in a public list before their owners registered them. In both cases no one had connected the owner and the list.
 - **Registering early works.** The owner of the Avante registered his number on 10 December. A list published on 17 December carried it, and the registry matched the two.
 - **A matching number is not proof.** Lists often print only five or six digits, and different cars share them. One early match was a different make of car. Now I ask the owner for the make first, and I tell the owner to compare the full chassis number on the car with the papers.
 - **Owners expect a scam.** Several owners asked me for photos or asked who I was. The message now says that the registry is free, holds no cars, and asks for no money or documents.
 
-My family's car is still missing. Two other families have theirs back, and a third has found theirs.
+My family's car is still missing. Three other families have theirs back.
