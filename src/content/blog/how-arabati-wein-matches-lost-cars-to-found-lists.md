@@ -1,7 +1,7 @@
 ---
 title: "How Arabati Wein matches lost cars in Sudan to public lists of found ones"
-description: "Arabati Wein is a free registry of vehicles lost in the Sudan war, hosted by Open Source Europe. Its founder explains how it works and what the first two recoveries taught him."
-date: 2026-12-08
+description: "Arabati Wein is a free registry of vehicles lost in the Sudan war, hosted by Open Source Europe. Its founder explains how it works and what the first recoveries taught him."
+date: 2027-01-05
 author: Firas Mohammed
 draft: true
 ---
@@ -22,14 +22,15 @@ Arabati Wein collects the public posts and reads the numbers out of them. It als
 
 You search by chassis number or plate from a phone, and each result links to the original post. If the registry does not have your number, you register it. The registry then checks every new list for that number and sends you a message when the number appears.
 
-Today the registry holds about 207,000 posts and 110,000 vehicles, and it watches 241 numbers for their owners. The code is on [GitHub](https://github.com/FirasFirari/arabati-wein) under the Apache-2.0 license. The registry is at [mycarsd.online](https://mycarsd.online/).
+Today the registry holds about 280,000 posts and 128,000 vehicles, and it watches for 549 registered vehicles. The code is on [GitHub](https://github.com/FirasFirari/arabati-wein) under the Apache-2.0 license. The registry is at [mycarsd.online](https://mycarsd.online/).
 
-## What the first two recoveries taught me
+## What the first recoveries taught me
 
-On 15 November 2026, the owner of a rickshaw wrote that he had collected it. On 21 November, the owner of a Hyundai Accent wrote the same. I learned three things from them.
+On 15 November 2026, the owner of a rickshaw wrote that he had collected it. On 21 November, the owner of a Hyundai Accent wrote the same. On 22 December, the owner of a Hyundai Avante confirmed that a car in a new list was his. I learned four things from them.
 
-- **The number was already public.** Both vehicles were in a public list before their owners registered them. In both cases no one had connected the owner and the list.
+- **The number was already public.** The first two vehicles were in a public list before their owners registered them. In both cases no one had connected the owner and the list.
+- **Registering early works.** The owner of the Avante registered his number on 10 December. A list published on 17 December carried it, and the registry matched the two.
 - **A matching number is not proof.** Lists often print only five or six digits, and different cars share them. One early match was a different make of car. Now I ask the owner for the make first, and I tell the owner to compare the full chassis number on the car with the papers.
 - **Owners expect a scam.** Several owners asked me for photos or asked who I was. The message now says that the registry is free, holds no cars, and asks for no money or documents.
 
-My family's car is still missing. Two other families have theirs back.
+My family's car is still missing. Two other families have theirs back, and a third has found theirs.
