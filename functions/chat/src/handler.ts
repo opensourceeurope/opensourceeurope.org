@@ -5,11 +5,9 @@ import { ChatFailure, classifyError, errorResponse, isTransient, withRetry } fro
 import { prepareHistory } from "./history.js";
 import { extractFollowups, extractUnanswered, keepCitedSources, unlinkForeignUrls } from "./sources.js";
 import { createDeltaFilter, createSseWriter, type SseEventName } from "./stream.js";
-import { PERSONA } from "./persona.generated.js";
 import { EARLIER_TURNS_NOTE, buildSystemPrompt, promptVersion } from "./chat-rules.js";
 
-// The full system prompt: the shared persona plus the chat-only rules.
-export const SYSTEM_PROMPT = buildSystemPrompt(PERSONA);
+export const SYSTEM_PROMPT = buildSystemPrompt();
 // Computed once at startup from every text the model gets besides the
 // conversation; logged with opt-in analytics.
 export const PROMPT_VERSION = promptVersion(SYSTEM_PROMPT + EARLIER_TURNS_NOTE);
@@ -33,8 +31,7 @@ export interface Env { MISTRAL_API_KEY: string; MISTRAL_MODEL?: string; MISTRAL_
 // chips itself: strip a model-written trailing "Sources"/"References" section (and
 // any header-less trailing dump of bare-URL / markdown-link list items) from the
 // answer, so it never duplicates the chip row. CHAT_CITATION_DIRECTIVE (chat-rules.ts) asks the
-// model not to write one, but that is a prompt (the model sometimes obeys the base
-// persona's "cite source + URL" instead) — this makes the de-duplication certain.
+// model not to write one, but a model can ignore a prompt. This function makes sure.
 // Only a TRAILING sources block is removed: a mid-answer heading that merely reads
 // "Sources" is left alone, and a URL inside a sentence is not a list item.
 export function stripTrailingSourceList(answer: string): string {

@@ -78,8 +78,8 @@ gateway/CDN) rather than in this code.
 | `MAX_TOOL_ROUNDS` | no | `4` | Spend control (see above). |
 | `PORT` | no | `8080` | Injected by the platform on Scaleway/containers. |
 
-Build once before deploying: `cd functions/chat && npm run build` (runs `build:persona`,
-then `tsc`, emitting `dist/`).
+Build once before deploying: `cd functions/chat && npm run build` (runs `tsc`,
+which emits `dist/`).
 
 ## Deploy the function
 

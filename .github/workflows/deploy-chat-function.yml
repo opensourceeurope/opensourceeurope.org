@@ -1,6 +1,6 @@
 name: Deploy chat function to Scaleway
 
-# Builds functions/chat/ (persona + tsc in the runner), ships a minimal image, and
+# Builds functions/chat/ (tsc in the runner), ships a minimal image, and
 # rolls it out to a Scaleway serverless container. Reuses the same Scaleway creds as the
 # MCP deploy.
 #
@@ -63,7 +63,7 @@ jobs:
           node-version-file: .node-version
           package-manager-cache: false
 
-      - name: Build the function (persona + tsc), then prune to prod deps
+      - name: Build the function (tsc), then prune to prod deps
         working-directory: functions/chat
         run: |
           node --version

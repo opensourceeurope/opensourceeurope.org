@@ -1,8 +1,6 @@
 # Minimal runtime image for the chat function.
 #
-# The build (bundle persona, then tsc) runs in CI where the full repo is present,
-# because that script reads ../../agent (the repo-root agent/ folder). This image only ships the
-# already-built dist/ + production node_modules — it does NOT compile here. Build context
+# The build (tsc) runs in CI. This image only ships the already-built dist/ + production node_modules — it does NOT compile here. Build context
 # is `functions/chat/` (so the repo-root .dockerignore, which excludes functions/chat/, does not apply).
 FROM node:22-slim
 

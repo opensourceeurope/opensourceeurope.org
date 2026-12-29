@@ -5,11 +5,9 @@ description: Agent that queries the Open Source Europe (OSE) documentation MCP t
 
 <!-- SOURCE-NOTE (stripped from all generated copies):
 This file is the CANONICAL ose-researcher persona — the single source of truth.
-It is consumed in two places:
-  1. plugins/ose-knowledge/agents/ose-researcher.md — generated copy, written by
-     scripts/knowledge/sync-agent.sh (CI fails if it drifts).
-  2. functions/chat/src/persona.generated.ts — the chat function's system prompt,
-     bundled by functions/chat/scripts/bundle-persona.mjs at build time.
+scripts/knowledge/sync-agent.sh writes the generated copy in
+plugins/ose-knowledge/agents/ose-researcher.md (CI fails if it drifts).
+The website chat has its own prompt in functions/chat/src/chat-rules.ts.
 Edit THIS file only, then run scripts/knowledge/sync-agent.sh (a Claude Code hook in
 .claude/settings.json also runs it automatically after edits).
 -->

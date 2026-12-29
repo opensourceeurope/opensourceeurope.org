@@ -24,12 +24,12 @@ chunks. Output tokens are only what the model writes back.
 
 The agent makes two model calls per question:
 
-1. Decide: send the persona, the tool schema and the question. The model returns a `search_docs`
+1. Decide: send the system prompt, the tool schema and the question. The model returns a `search_docs`
    tool call.
 2. Answer: send all of the above again, plus the tool call and the retrieved doc
    chunk. The model returns the final answer.
 
-The persona and tool schema are sent again on every call, and the ~600-token doc chunk
+The system prompt and tool schema are sent again on every call, and the ~600-token doc chunk
 is sent again on the answer call. So input tokens are far more than output tokens. Output is only
 the small tool call plus the answer text.
 
@@ -40,10 +40,9 @@ measured by running a real question through the local MCP server with the built 
 
 | Piece | Tokens | How |
 |---|---|---|
-| Persona (bundled from [`agent/ose-researcher.md`](../../agent/ose-researcher.md)) | 415 | measured |
-| Chat citation directive ([`handler.ts`](../../functions/chat/src/handler.ts)) | 166 | measured |
+| System prompt ([`chat-rules.ts`](../../functions/chat/src/chat-rules.ts)) | ~890 | measured |
 | Tool schema ([`mcp.ts`](../../functions/chat/src/mcp.ts)) | 87 | measured |
-| Fixed overhead per call | ~670 | sum of the above |
+| Fixed overhead per call | ~980 | sum of the above |
 | `search_docs` result (per search) | ~560–660 | measured against the live MCP |
 | User question (≈ a paragraph) | ~50 | estimate |
 | Final answer written by the model | ~300 | estimate |
@@ -52,9 +51,9 @@ measured by running a real question through the local MCP server with the built 
 
 | Call | Input | Output |
 |---|---|---|
-| 1 (decide) | ~670 + 50 = 720 | tool call ≈ 30 |
-| 2 (answer) | ~670 + 50 + 30 + 600 = ~1,350 | answer ≈ 300 |
-| Total | ~2,100 | ~330 |
+| 1 (decide) | ~980 + 50 = 1,030 | tool call ≈ 30 |
+| 2 (answer) | ~980 + 50 + 30 + 600 = ~1,660 | answer ≈ 300 |
+| Total | ~2,700 | ~330 |
 
 ### Per user session (modelled as 3 questions)
 
@@ -62,10 +61,10 @@ Later turns re-send earlier Q&A as history, so input grows per turn:
 
 | | Input | Output |
 |---|---|---|
-| Turn 1 | ~2,100 | ~330 |
-| Turn 2 (+ 1 prior turn of history) | ~2,800 | ~330 |
-| Turn 3 (+ 2 prior turns) | ~3,500 | ~330 |
-| Session total | ~8,400 | ~1,000 |
+| Turn 1 | ~2,700 | ~330 |
+| Turn 2 (+ 1 prior turn of history) | ~3,400 | ~330 |
+| Turn 3 (+ 2 prior turns) | ~4,100 | ~330 |
+| Session total | ~10,200 | ~1,000 |
 
 ## How many sessions per 1M tokens
 
@@ -74,11 +73,11 @@ Plain division of 1,000,000 by the per-session totals:
 | Milestone | Sessions to reach it |
 |---|---|
 | 1M output tokens | ~1,000 sessions |
-| 1M input tokens | ~120 sessions |
-| 1M combined (Scaleway's free-tier unit) | ~107 sessions |
+| 1M input tokens | ~98 sessions |
+| 1M combined (Scaleway's free-tier unit) | ~89 sessions |
 
-Output fills up slowly (~1,000 sessions per 1M). Input fills up ~8× faster
-(~120 sessions per 1M) because all the context is sent again. So plan the budget for input, not
+Output fills up slowly (~1,000 sessions per 1M). Input fills up ~10× faster
+(~98 sessions per 1M) because all the context is sent again. So plan the budget for input, not
 output.
 
 ## Translated to money (Scaleway, `mistral-small-3.2-24b`)
@@ -87,16 +86,16 @@ At €0.15 / 1M input and €0.35 / 1M output tokens:
 
 | | Per session | Per 1,000 sessions |
 |---|---|---|
-| Input (~8,400 × €0.15/1M) | ~€0.00126 | ~€1.26 |
+| Input (~10,200 × €0.15/1M) | ~€0.00153 | ~€1.53 |
 | Output (~1,000 × €0.35/1M) | ~€0.00035 | ~€0.35 |
-| Total | ~€0.0016 | ~€1.60 |
+| Total | ~€0.0019 | ~€1.88 |
 
-Scaleway's first 1M tokens are free. They cover roughly the first ~100 sessions.
-Even at 10,000 sessions/month, the bill is ~€16.
+Scaleway's first 1M tokens are free. They cover roughly the first ~90 sessions.
+Even at 10,000 sessions/month, the bill is ~€19.
 
 ## Assumptions and caveats
 
-- The ~300-token answer and ~50-token question are estimates. The persona, directive,
+- The ~300-token answer and ~50-token question are estimates. The system prompt,
   tool schema, and doc-chunk sizes are measured.
 - One search round per question is assumed. A question that triggers a second
   `search_docs` round re-sends the whole history again, adding roughly +1,400 input
@@ -121,5 +120,5 @@ MILVUS_DB_PATH=.opencrane/milvus.db uvx -c .opencrane/constraints.txt "opencrane
 # and tokenize the returned text with any tokenizer (e.g. tiktoken cl100k_base).
 ```
 
-Over time, watch the input tokens. If the persona grows, or the MCP server starts to return more
+Over time, watch the input tokens. If the system prompt grows, or the MCP server starts to return more
 or larger chunks per search, per-session input rises in proportion.
