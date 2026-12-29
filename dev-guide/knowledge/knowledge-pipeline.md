@@ -19,9 +19,10 @@ A change to the docs, the legal pages, `.opencrane/config.yaml`, or `extensions.
 ## Rebuild the index locally
 
 OpenCrane is version-locked in [`.opencrane/opencrane-version`](../../.opencrane/opencrane-version)
-(currently `0.36.0`). CI and `scripts/knowledge/ensure-index.sh` call exactly that version via `uvx`,
+(currently `0.45.0`). CI and `scripts/knowledge/ensure-index.sh` call exactly that version via `uvx`,
 never the latest PyPI release, so the index is reproducible. To move to a new OpenCrane version, edit
-that one file and regenerate the index (`./scripts/knowledge/ensure-index.sh`) in the same PR. Pin your
+that one file, run the `llms` and `chunk` steps, and regenerate the index (`./scripts/knowledge/ensure-index.sh`)
+in the same PR. When the new version cannot read the old index, delete `.opencrane/milvus.db` first. Pin your
 local commands to the same version so they match CI:
 
 The pipeline steps (`fetch`, `chunk`, `build`) need OpenCrane's optional `[pipeline]`
@@ -48,7 +49,8 @@ GITHUB_TOKEN=x uvx -c .opencrane/constraints.txt "opencrane[pipeline]@$(cat .ope
 `chunks.json` + `llmstxt/` are committed build inputs, and
 `embeddings.json` + `milvus.db` are committed build artifacts. The release packs the
 committed `milvus.db` straight from the repo instead of re-embedding on every release. These two files
-are regenerated only when the chunks change, not at Docker build time. Instead of running
+are regenerated only when the chunks change, not at Docker build time. `milvus.db` is a directory, so
+delete it with `rm -rf`. Instead of running
 `embed`/`index` by hand, use the wrapper. It re-embeds only if `chunks.json` changed, and
 does nothing otherwise:
 
@@ -74,7 +76,7 @@ release copies each line into the published package's dependencies with
 `scripts/knowledge/cap-pack-deps.sh`. `knowledge-ci.yml` fails when an OpenCrane install skips
 it. To raise the cap, serve with `uvx --with 'transformers==<new version>'` in place of `-c`, run
 `tests/knowledge/smoke_http.py`, and edit the file once the search returns sources. The pinned
-OpenCrane 0.36.0 caps `transformers<5.17` itself too, so for now the file is a second guard.
+OpenCrane caps `transformers<5.17` itself too, so for now the file is a second guard.
 It can go once a test shows it is redundant, together with the `knowledge-ci.yml` guard,
 the cap step of `cap-pack-deps.sh`, the Dockerfile `-c` and the line in `AGENTS.md`. Packages
 published before this change (0.5.2 and older) carry no cap in their metadata.

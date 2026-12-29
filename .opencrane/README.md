@@ -9,7 +9,7 @@ This directory contains OpenCrane configuration and generated data files.
 | `config.yaml` | Sources, ignore patterns, and optional extensions reference | Yes |
 | `chunks.json` | Generated document chunks (`opencrane chunk`) | Yes |
 | `embeddings.json` | Generated vector embeddings (`opencrane embed`) | Yes |
-| `milvus.db` | Generated Milvus Lite index (`opencrane index`) | Yes |
+| `milvus.db/` | Generated Milvus Lite index, a directory (`opencrane index`) | Yes |
 
 > Committing `chunks.json` is required for Docker image builds via CI/CD.
 > `embeddings.json` and `milvus.db` are committed build artifacts. Rebuild them only

@@ -65,7 +65,7 @@ jobs:
       # run-local.sh --fresh).
       - name: Drop the committed index (force_reindex)
         if: github.event_name == 'workflow_dispatch' && inputs.force_reindex
-        run: rm -f .opencrane/embeddings.json .opencrane/milvus.db
+        run: rm -rf .opencrane/embeddings.json .opencrane/milvus.db
 
       # If the re-chunk changed chunks.json, rebuild embeddings.json + milvus.db so the
       # committed index tracks the refreshed content; a no-op (reuses the committed

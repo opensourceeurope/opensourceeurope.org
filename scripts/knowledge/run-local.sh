@@ -171,9 +171,9 @@ fi
 # get re-embedded; the presence check below then triggers a rebuild.
 if [ "$FRESH" = 1 ]; then
   echo "==> --fresh: removing cached index (.opencrane/milvus.db, .opencrane/embeddings.json)"
-  rm -f .opencrane/milvus.db .opencrane/embeddings.json
+  rm -rf .opencrane/milvus.db .opencrane/embeddings.json
 fi
-if [ ! -f .opencrane/milvus.db ] && [ ! -f .opencrane/embeddings.json ]; then
+if [ ! -d .opencrane/milvus.db ] && [ ! -f .opencrane/embeddings.json ]; then
   echo "==> No local index found; generating embeddings (one-time, takes a while)..."
   $OC embed
 fi
