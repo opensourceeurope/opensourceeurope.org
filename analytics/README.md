@@ -68,8 +68,8 @@ strips). A question whose first search fails gets no answer and no `answer`
 line: the browser asks again once the search runs. A question answered after a
 later search failed is logged with `unanswered: false`, so outages don't show
 up as doc gaps. `prompt` is a version label for the chat's instructions: the first 8
-hex characters of the SHA-256 of the full system prompt (the persona plus the
-chat rules). It changes whenever the prompt changes, so answer quality can be
+hex characters of the SHA-256 of the full system prompt and the earlier-turns
+note. It changes whenever the prompt changes, so answer quality can be
 compared before and after a prompt edit. Some fields, such as `unanswered` and
 `prompt`, were added to the log line later. Lines exported from logs written
 before a field was added have `null` for that field in the JSONL and an empty

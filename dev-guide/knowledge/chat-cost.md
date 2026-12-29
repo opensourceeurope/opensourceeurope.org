@@ -98,8 +98,8 @@ Even at 10,000 sessions/month, the bill is ~€19.
 - The ~300-token answer and ~50-token question are estimates. The system prompt,
   tool schema, and doc-chunk sizes are measured.
 - One search round per question is assumed. A question that triggers a second
-  `search_docs` round re-sends the whole history again, adding roughly +1,400 input
-  tokens to that question. This does not change the "~€1.60 per 1,000 sessions,
+  `search_docs` round re-sends the whole history again, adding roughly +1,700 input
+  tokens to that question. This does not change the "~€1.88 per 1,000 sessions,
   rounding-error" conclusion.
 - `MAX_TOOL_ROUNDS` (default `4`) is the hard limit on rounds per question. It is the main
   per-request spend control (see [`deploy-chat.md`](deploy-chat.md)).

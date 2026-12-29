@@ -166,16 +166,16 @@ else
     || { echo "ERROR: model '$MISTRAL_MODEL' not pulled — run 'ollama pull $MISTRAL_MODEL' (or wait for the pull to finish)." >&2; exit 1; }
 fi
 
-# --- index inputs (the committed index is used; it is regenerated only if both files are missing) -----
+# --- index inputs (the committed index is used; it is rebuilt only if milvus.db is missing) -----
 # --fresh drops the cached index so changed build inputs (chunks.json/llmstxt/)
 # get re-embedded; the presence check below then triggers a rebuild.
 if [ "$FRESH" = 1 ]; then
   echo "==> --fresh: removing cached index (.opencrane/milvus.db, .opencrane/embeddings.json)"
   rm -rf .opencrane/milvus.db .opencrane/embeddings.json
 fi
-if [ ! -d .opencrane/milvus.db ] && [ ! -f .opencrane/embeddings.json ]; then
-  echo "==> No local index found; generating embeddings (one-time, takes a while)..."
-  $OC embed
+if [ ! -d .opencrane/milvus.db ]; then
+  echo "==> No local index found; building it (one-time, takes a while)..."
+  ./scripts/knowledge/ensure-index.sh
 fi
 
 wait_http() { # url name timeout_s — any HTTP response counts as up
