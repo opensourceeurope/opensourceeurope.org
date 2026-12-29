@@ -7,6 +7,7 @@ This directory contains OpenCrane configuration and generated data files.
 | File | Description | Commit? |
 |---|---|---|
 | `config.yaml` | Sources, ignore patterns, and optional extensions reference | Yes |
+| `skills/` | Skills that `config.yaml` lists. The MCP server and the published package serve them | Yes |
 | `chunks.json` | Generated document chunks (`opencrane chunk`) | Yes |
 | `embeddings.json` | Generated vector embeddings (`opencrane embed`) | Yes |
 | `milvus.db/` | Generated Milvus Lite index, a directory (`opencrane index`) | Yes |

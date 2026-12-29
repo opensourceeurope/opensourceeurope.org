@@ -125,6 +125,8 @@ deploy workflow.
 ## Published package
 
 The knowledge base is also published to PyPI as a standalone MCP package (built with
-`opencrane pack`, refreshed weekly), so it can run locally via `uvx ose-knowledge-mcp`. See the
+`opencrane pack`, refreshed weekly), so it can run locally via `uvx ose-knowledge-mcp`. The package
+includes the skills that `skills` in `.opencrane/config.yaml` lists, from `.opencrane/skills/`.
+`eval_search.py` fails when the server does not serve the `ask-ose` skill. See the
 docs page [Ask OSE from your AI tools](https://www.opensourceeurope.org/docs/guides/ask-ose-from-your-ai-tools/) for the client config, and
 [`automation.md`](automation.md) for how the package is published on each release.

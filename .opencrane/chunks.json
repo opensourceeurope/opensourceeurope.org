@@ -46,7 +46,7 @@
       "doc_order": 8,
       "is_complete": true,
       "language": "text",
-      "parent_chunk_id": "3c4e0784a32d27725c3121c1b70c488f7aedc5b115a4af826f93b6ffc1e5dbb0",
+      "parent_chunk_id": "655f72a541ac59cc20fb98e6fead702bf4ab174a2b71710bb7576016b90b5512",
       "source_url": "https://www.opensourceeurope.org/docs/guides/ask-ose-from-your-ai-tools/"
     },
     "source_file": ".opencrane/llmstxt/llms-full.txt",
@@ -16997,7 +16997,7 @@
       "breadcrumb_path": "Ask OSE from your AI tools",
       "doc_order": 4,
       "heading_path": "Ask OSE from your AI tools > Use it as an MCP server",
-      "next_chunk_id": "c1e9c7de893a2c465115e3e45278b66206bb634269f9ce122e11c5d5b30f0394",
+      "next_chunk_id": "7a3352db30d3bcbbc117b5e6142ae85122331af4536b5f1169377082bee3f419",
       "parent_chunk_id": "11a4970a5f32aaeb86c205670c780eebd3df5942fab02a01a0241bf08f7dd64d",
       "position": 3,
       "prev_chunk_id": "0f4462779e20d441d43c341e847c6a41e3543ef7aea3aee99f2509983d05e61d",
@@ -17008,15 +17008,15 @@
     "token_count": 14
   },
   {
-    "chunk_id": "c1e9c7de893a2c465115e3e45278b66206bb634269f9ce122e11c5d5b30f0394",
+    "chunk_id": "7a3352db30d3bcbbc117b5e6142ae85122331af4536b5f1169377082bee3f419",
     "chunk_type": "prose",
-    "content": "The version is fixed, so you always get a known build. Each OSE release updates the version on this page.",
+    "content": "The server includes an `ask-ose` skill, which tells your assistant how to search the docs and cite its sources. Clients that support skills from MCP servers, such as Claude Code and Visual Studio Code, load the skill from the server. In Claude Code, you can also call it as `/ose-knowledge:ask-ose`. In other clients, the search works without the skill.\n\nThe version is fixed, so you always get a known build. Each OSE release updates the version on this page.",
     "line_start": null,
     "metadata": {
       "breadcrumb_path": "Ask OSE from your AI tools",
       "doc_order": 6,
       "heading_path": "Ask OSE from your AI tools > Use it as an MCP server",
-      "next_chunk_id": "3c4e0784a32d27725c3121c1b70c488f7aedc5b115a4af826f93b6ffc1e5dbb0",
+      "next_chunk_id": "655f72a541ac59cc20fb98e6fead702bf4ab174a2b71710bb7576016b90b5512",
       "parent_chunk_id": "11a4970a5f32aaeb86c205670c780eebd3df5942fab02a01a0241bf08f7dd64d",
       "position": 4,
       "prev_chunk_id": "811075318484b8a87678007edde4827627d5162b51c94b59233cef1bbbc81ff2",
@@ -17024,12 +17024,12 @@
     },
     "source_file": ".opencrane/llmstxt/llms-full.txt",
     "source_name": "open-source-europe",
-    "token_count": 24
+    "token_count": 103
   },
   {
-    "chunk_id": "3c4e0784a32d27725c3121c1b70c488f7aedc5b115a4af826f93b6ffc1e5dbb0",
+    "chunk_id": "655f72a541ac59cc20fb98e6fead702bf4ab174a2b71710bb7576016b90b5512",
     "chunk_type": "prose",
-    "content": "## Use it as a Claude Code plugin\n\nThe plugin adds the MCP server, an `ose-researcher` agent, and an `ask-about-ose` skill. The skill sends your OSE questions to the agent. You can also call the skill as `/ose-knowledge:ask-about-ose`.\n\nIn Claude Code, run the following commands to install the plugin:",
+    "content": "## Use it as a Claude Code plugin\n\nThe plugin adds the MCP server, an `ose-researcher` agent, and an `ask-about-ose` skill. The skill sends your OSE questions to the agent. You can also call the skill as `/ose-knowledge:ask-about-ose`. Claude Code can also list the `ask-ose` skill of the MCP server. Both skills answer from the same docs.\n\nIn Claude Code, run the following commands to install the plugin:",
     "line_start": null,
     "metadata": {
       "breadcrumb_path": "Ask OSE from your AI tools > Use it as a Claude Code plugin",
@@ -17038,13 +17038,13 @@
       "next_chunk_id": "e94efe33b3da11aab5c830ffc1f7bb6aa5c302822354b5422e301f1b8357ef3b",
       "parent_chunk_id": "11a4970a5f32aaeb86c205670c780eebd3df5942fab02a01a0241bf08f7dd64d",
       "position": 5,
-      "prev_chunk_id": "c1e9c7de893a2c465115e3e45278b66206bb634269f9ce122e11c5d5b30f0394",
+      "prev_chunk_id": "7a3352db30d3bcbbc117b5e6142ae85122331af4536b5f1169377082bee3f419",
       "section_anchor": "use-it-as-a-claude-code-plugin",
       "source_url": "https://www.opensourceeurope.org/docs/guides/ask-ose-from-your-ai-tools/"
     },
     "source_file": ".opencrane/llmstxt/llms-full.txt",
     "source_name": "open-source-europe",
-    "token_count": 76
+    "token_count": 101
   },
   {
     "chunk_id": "e94efe33b3da11aab5c830ffc1f7bb6aa5c302822354b5422e301f1b8357ef3b",
@@ -17058,7 +17058,7 @@
       "next_chunk_id": "5a0f31c6ce6b62cfc74e784fd3f92e5a16bf20d1ee131cf60c91dceccc8fb9fa",
       "parent_chunk_id": "11a4970a5f32aaeb86c205670c780eebd3df5942fab02a01a0241bf08f7dd64d",
       "position": 6,
-      "prev_chunk_id": "3c4e0784a32d27725c3121c1b70c488f7aedc5b115a4af826f93b6ffc1e5dbb0",
+      "prev_chunk_id": "655f72a541ac59cc20fb98e6fead702bf4ab174a2b71710bb7576016b90b5512",
       "section_anchor": "use-it-as-a-codex-plugin",
       "source_url": "https://www.opensourceeurope.org/docs/guides/ask-ose-from-your-ai-tools/"
     },

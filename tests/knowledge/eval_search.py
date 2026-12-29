@@ -1,6 +1,7 @@
 """Retrieval eval: each query must return a hit from its expected page.
 
-Runs `search_docs` of the pinned opencrane over the committed index in .opencrane/:
+Runs `search_docs` of the pinned opencrane over the committed index in .opencrane/, and
+reads the `ask-ose` skill that the server and the published package serve:
 
     uv run --with 'mcp<1.29' python tests/knowledge/eval_search.py
 """
@@ -17,6 +18,7 @@ from mcp.client.stdio import stdio_client
 ROOT = Path(__file__).resolve().parents[2]
 SITE = "https://www.opensourceeurope.org"
 TOP_K = 5
+SKILL_URI = "skill://ask-ose/SKILL.md"
 
 # (query, URL prefix that the source URL of a top hit must start with, and
 # optionally a passage that the same hit must contain)
@@ -54,6 +56,10 @@ async def main() -> int:
     async with stdio_client(params) as (read, write):
         async with ClientSession(read, write) as session:
             await session.initialize()
+            skill = (await session.read_resource(SKILL_URI)).contents[0].text
+            ok = "search_docs" in skill
+            failures += not ok
+            print(f"{'PASS' if ok else 'FAIL'}: {SKILL_URI} is served")
             for query, expected, *passage in CASES:
                 result = await session.call_tool("search_docs", {"query": query, "limit": TOP_K})
                 text = "\n".join(getattr(c, "text", "") for c in result.content)
@@ -66,7 +72,8 @@ async def main() -> int:
                 print(f"{'PASS' if ok else 'FAIL'}: {query!r} -> expected {expected}")
                 if not ok:
                     print("  got:", sorted(set(urls)) or text[:500])
-    print(f"{len(CASES) - failures}/{len(CASES)} passed")
+    total = len(CASES) + 1
+    print(f"{total - failures}/{total} passed")
     return 1 if failures else 0
 
 

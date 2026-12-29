@@ -29,11 +29,13 @@ For another client, add the following JSON to the client's configuration:
 }
 ```
 
+The server includes an `ask-ose` skill, which tells your assistant how to search the docs and cite its sources. Clients that support skills from MCP servers, such as Claude Code and Visual Studio Code, load the skill from the server. In Claude Code, you can also call it as `/ose-knowledge:ask-ose`. In other clients, the search works without the skill.
+
 The version is fixed, so you always get a known build. Each OSE release updates the version on this page.
 
 ## Use it as a Claude Code plugin
 
-The plugin adds the MCP server, an `ose-researcher` agent, and an `ask-about-ose` skill. The skill sends your OSE questions to the agent. You can also call the skill as `/ose-knowledge:ask-about-ose`.
+The plugin adds the MCP server, an `ose-researcher` agent, and an `ask-about-ose` skill. The skill sends your OSE questions to the agent. You can also call the skill as `/ose-knowledge:ask-about-ose`. Claude Code can also list the `ask-ose` skill of the MCP server. Both skills answer from the same docs.
 
 In Claude Code, run the following commands to install the plugin:
 
