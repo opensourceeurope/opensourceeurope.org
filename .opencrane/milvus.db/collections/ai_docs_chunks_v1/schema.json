@@ -160,7 +160,7 @@
     }
   ],
   "properties": {
-    "opencrane_embedding": "{\"opencrane_embedding\": {\"model\": \"nomic-ai/nomic-embed-text-v1.5\", \"document_prompt\": \"search_document: \", \"query_prompt\": \"search_query: \", \"dim\": 768}}"
+    "opencrane_embedding": "{\"opencrane_embedding\": {\"model\": \"nomic-ai/nomic-embed-text-v1.5\", \"document_prompt\": \"search_document: \", \"query_prompt\": \"search_query: \", \"dim\": 768, \"text_format\": 4}}"
   },
   "schema_format_version": 2,
   "version": 1

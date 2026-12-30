@@ -19,11 +19,12 @@ A change to the docs, the legal pages, `.opencrane/config.yaml`, or `extensions.
 ## Rebuild the index locally
 
 OpenCrane is version-locked in [`.opencrane/opencrane-version`](../../.opencrane/opencrane-version)
-(currently `0.45.0`). CI and `scripts/knowledge/ensure-index.sh` call exactly that version via `uvx`,
+(currently `0.46.0`). CI and `scripts/knowledge/ensure-index.sh` call exactly that version via `uvx`,
 never the latest PyPI release, so the index is reproducible. To move to a new OpenCrane version, edit
-that one file, run the `llms` and `chunk` steps, and regenerate the index (`./scripts/knowledge/ensure-index.sh`)
-in the same PR. When the new version cannot read the old index, delete `.opencrane/milvus.db` first. Pin your
-local commands to the same version so they match CI:
+that one file, run the `llms` and `chunk` steps, delete `.opencrane/embeddings.json`, and regenerate the index
+(`./scripts/knowledge/ensure-index.sh`) in the same PR. The script compares only the chunks. Without the deletion,
+it keeps the old embeddings even when the new version embeds a different text. Pin your local commands to the same
+version so they match CI:
 
 The pipeline steps (`fetch`, `chunk`, `build`) need OpenCrane's optional `[pipeline]`
 extra. That extra holds docling, PyGithub and tiktoken. They are kept out of the serve-only base so
