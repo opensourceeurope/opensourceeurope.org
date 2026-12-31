@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.18.1](https://github.com/opensourceeurope/opensourceeurope.org/compare/v0.18.0...v0.18.1) (2026-12-31)
+
+
+### Bug Fixes
+
+* **chat:** update ws to 8.23.4 ([#584](https://github.com/opensourceeurope/opensourceeurope.org/issues/584)) ([b7714d6](https://github.com/opensourceeurope/opensourceeurope.org/commit/b7714d66a33e1ec645da1c695208da54c0d79737))
+
 ## [0.18.0](https://github.com/opensourceeurope/opensourceeurope.org/compare/v0.17.15...v0.18.0) (2026-12-31)
 
 
