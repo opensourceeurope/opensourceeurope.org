@@ -35,7 +35,13 @@ Contact OSE to organize a change from another fiscal host. When you move your Co
 
 See the [current OSE fee reference](/docs/faq/general-faqs/#how-much-does-it-cost). GitHub’s own fees are separate. For more information, see GitHub’s [current fee guidance](https://docs.github.com/en/sponsors/sponsoring-open-source-contributors/about-sponsorships-fees-and-taxes).
 
-If you plan to promise goods, services, or other benefits to sponsors, contact OSE before you commit or receive payment. GitHub’s tier features do not automatically make an arrangement acceptable to OSE.
+A sponsorship tier can offer recognition, such as a logo placement on your website or README. End the tier description with this exact text:
+
+```text wrap
+Sponsorship is a donation. No goods or services are expected in return. Any requests for refunds for those purposes will be rejected.
+```
+
+If you plan to promise goods, services, access, or other benefits to sponsors, contact OSE before you commit or receive payment. GitHub’s tier features do not automatically make an arrangement acceptable to OSE.
 
 ## Official instructions
 
