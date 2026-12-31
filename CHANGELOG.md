@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.18.0](https://github.com/opensourceeurope/opensourceeurope.org/compare/v0.17.15...v0.18.0) (2026-12-31)
+
+
+### Features
+
+* **knowledge:** update opencrane to 0.46.1 and ship an OSE skill ([#582](https://github.com/opensourceeurope/opensourceeurope.org/issues/582)) ([acc256d](https://github.com/opensourceeurope/opensourceeurope.org/commit/acc256ddacb890a51f48f02a797689c7ba8bd40c))
+
 ## [0.17.15](https://github.com/opensourceeurope/opensourceeurope.org/compare/v0.17.14...v0.17.15) (2026-12-17)
 
 
