@@ -22,10 +22,12 @@ export default defineConfig({
       url: SITE,
       reuseExistingServer: !process.env.CI,
       timeout: 180_000,
-      env: { PUBLIC_CONTACT_ENDPOINT: 'http://localhost:8081', PUBLIC_CHAT_ENDPOINT: 'http://localhost:8090/chat' },
+      env: { PUBLIC_CONTACT_ENDPOINT: 'http://localhost:8081', PUBLIC_DOCUMENTS_ENDPOINT: 'http://localhost:8083', PUBLIC_CHAT_ENDPOINT: 'http://localhost:8090/chat' },
     },
     contactFunction(8081, '0', 'test-results/outbox.jsonl'),
     contactFunction(8082, '3000', 'test-results/outbox-slow.jsonl'),
+    // The document function, with its stand-in for Open Collective and a temporary folder as the bucket.
+    { command: 'npm run dev:contribution-request', port: 8083, reuseExistingServer: false, timeout: 60_000, env: { PORT: '8083', ALLOWED_ORIGINS: SITE, SITE_URL: SITE } },
   ],
   use: { baseURL: SITE },
   projects: [

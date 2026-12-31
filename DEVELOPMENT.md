@@ -4,7 +4,7 @@ This guide is for the maintainers of the Open Source Europe website and the OSE 
 
 ## Set up the project
 
-The site is a static Astro site, hosted on Scaleway. You need Node 22.23.4 or later, the version Astro requires. CI uses the exact version in `.node-version`. Run `npm install`, then copy `.env.example` to `.env`. `PUBLIC_CONTACT_ENDPOINT` and `PUBLIC_CHAT_ENDPOINT` are required and have no default. Git ignores `.env`.
+The site is a static Astro site, hosted on Scaleway. You need Node 22.23.4 or later, the version Astro requires. CI uses the exact version in `.node-version`. Run `npm install`, then copy `.env.example` to `.env`. `PUBLIC_CONTACT_ENDPOINT`, `PUBLIC_DOCUMENTS_ENDPOINT`, and `PUBLIC_CHAT_ENDPOINT` are required and have no default. Git ignores `.env`.
 
 ## Commands
 
@@ -15,12 +15,13 @@ The following table lists the commands and what each one does:
 | `npm install` | Installs dependencies and points git at `.githooks`. |
 | `npm run dev` | Starts the dev server. |
 | `npm run dev:function` | Runs the contact form function on port 8081. It writes messages to `test-results/outbox.jsonl` instead of sending them. |
+| `npm run dev:contribution-request` | Runs the contribution request function on port 8083, with a stand-in for Open Collective, test bank details, and a temporary folder as the bucket. |
 | `npm run build` | Builds the static site into `dist/`. |
 | `npm run preview` | Serves `dist/`. |
 | `npm run check` | Type check with `astro check`. |
 | `npm test` | Unit tests with Vitest. |
 | `npm run dev:chat` | Starts the MCP server and the chat function locally, without the site. Needs `uv` and Ollama. |
-| `npm run test:e2e` | End-to-end and accessibility tests with Playwright. Run `npx playwright install chromium` once. The tests build the site and set `PUBLIC_CONTACT_ENDPOINT` themselves. |
+| `npm run test:e2e` | End-to-end and accessibility tests with Playwright. Run `npx playwright install chromium` once. The tests build the site and set the `PUBLIC_` endpoints themselves. |
 | `npm run licences` | Checks the licence of every installed package, in the site and in `functions/chat`, against the allowlist in `scripts/check-licences.mjs`. Exceptions go in `licence-exceptions.json`, each with a reason. |
 | `npm run audit` | Runs `npm audit` on the production dependencies of the site and `functions/chat`, and fails on a high or critical advisory. An advisory with no patched release can go in `audit-exceptions.json`, with a reason and an `until` date. After that date it fails again. |
 | `npx lhci autorun --config=lighthouserc.mobile.json` | Lighthouse budgets on every route (use `lighthouserc.desktop.json` for desktop). Run `npm run build` first. |
@@ -85,7 +86,7 @@ The following table lists each guide in `dev-guide/`:
 The following problems can come up in local builds and tests:
 
 - After you change a content schema, the build can report stale entries. Delete `node_modules/.astro/data-store.json` and build again.
-- `npm run test:e2e` starts its own contact function servers on ports 8081 and 8082. Stop any `npm run dev:function` first, or the tests fail to start.
+- `npm run test:e2e` starts its own function servers on ports 8081, 8082, and 8083. Stop any `npm run dev:function` or `npm run dev:contribution-request` first, or the tests fail to start.
 - In a worktree under `.worktrees/`, the build can fail with `Tsconfig not found astro/tsconfigs/strict`. The primary checkout's own `tsconfig.json` sits above the worktree, with no `node_modules` beside it. The same commit builds in a clone outside the repository folder.
 - Outside CI, `npm run test:e2e` reuses any server that already answers on port 4321, even a preview of another worktree with an older build. Stop that preview first with `npx astro preview stop` in its folder.
 

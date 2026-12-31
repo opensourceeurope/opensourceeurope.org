@@ -1,10 +1,10 @@
 # Deployment
 
-The site is static files in a Scaleway Object Storage bucket, served through Scaleway Edge Services. The contact form posts to a Scaleway Serverless Function that sends the message by email through Proton Mail SMTP. The chat on `/ask/` and in the Ask panel calls the chat function, a Scaleway Serverless Container. The repository also ships the `ose-knowledge-mcp` package on PyPI and a hosted MCP container. One release deploys all of them. These workflows do the work:
+The site is static files in a Scaleway Object Storage bucket, served through Scaleway Edge Services. The contact form posts to a Scaleway Serverless Function that sends the message by email through Proton Mail SMTP. A second function issues and verifies contribution requests, and keeps them in a private bucket. The chat on `/ask/` and in the Ask panel calls the chat function, a Scaleway Serverless Container. The repository also ships the `ose-knowledge-mcp` package on PyPI and a hosted MCP container. One release deploys all of them. These workflows do the work:
 
 - `.github/workflows/release.yml` runs release-please. On a release it publishes the package to PyPI (`publish`), deploys the MCP container (`deploy`), and calls the three workflows below.
 - `.github/workflows/deploy-site.yml` builds the site and syncs `dist/` to the bucket.
-- `.github/workflows/deploy-function.yml` builds `functions/contact/contact.zip` and deploys it.
+- `.github/workflows/deploy-function.yml` builds `functions/contact/contact.zip` and `functions/contribution-request/contribution-request.zip` and deploys both.
 - `.github/workflows/deploy-chat-function.yml` builds `functions/chat/` as an image and rolls out the chat function container.
 - `.github/workflows/deploy-analytics-job.yml` deploys the chat analytics export job. It still runs on its own, on a push to `main` that changes `analytics/**`, and on demand.
 
@@ -24,6 +24,8 @@ Set these under Settings, Secrets and variables, Actions. The deploy workflows s
 | `SITE_S3_BUCKET` | variable | `deploy-site.yml` | Bucket name. `opensourceeurope-site` (see "Bucket") |
 | `CONTACT_ENDPOINT` | variable | `deploy-site.yml` | Public URL of the function. The site build reads it as `PUBLIC_CONTACT_ENDPOINT`. The other builds use a local value |
 | `SCW_FUNCTION_ID` | variable | `deploy-function.yml` | UUID of the function. It is shown in the console and by `scw function function list` |
+| `SCW_DOCUMENTS_FUNCTION_ID` | variable | `deploy-function.yml` | UUID of the contribution request function |
+| `DOCUMENTS_ENDPOINT` | variable | `deploy-site.yml` | Public URL of the contribution request function. The site build reads it as `PUBLIC_DOCUMENTS_ENDPOINT`. The site deploy stops when it is empty |
 | `CHAT_FUNCTION_URL` | variable | `deploy-site.yml` | Public URL of the chat function. The site build reads it as `PUBLIC_CHAT_ENDPOINT` for `/ask/` and the panel. The site deploy stops when it is empty |
 
 The chat function and the MCP container have their own variables and secrets: `SCW_DEFAULT_PROJECT_ID`, `SCW_DEFAULT_ORGANIZATION_ID`, `MISTRAL_API_KEY`, `SCW_REGISTRY_NAMESPACE`, `SCW_CONTAINER_ID`, `SCW_FUNCTION_CONTAINER_ID`, `OSE_MCP_URL`, `CHAT_S3_BUCKET`, `CHAT_EXTRA_ORIGINS`, `MISTRAL_MODEL`, `MISTRAL_BASE_URL` and the optional `CHAT_SEARCH_FIRST`. [`dev-guide/knowledge/deploy-chat.md`](knowledge/deploy-chat.md) and [`dev-guide/knowledge/deploy-scaleway.md`](knowledge/deploy-scaleway.md) describe them. `release.yml` also needs the `RELEASE_TOKEN` secret.
@@ -69,8 +71,10 @@ These are all the `secrets.*` and `vars.*` the workflows in `.github/workflows/`
 | `SCW_CONTAINER_ID` | variable | `release.yml` (the MCP container) |
 | `SCW_FUNCTION_CONTAINER_ID` | variable | `deploy-chat-function.yml` |
 | `SCW_FUNCTION_ID` | variable | `deploy-function.yml` |
+| `SCW_DOCUMENTS_FUNCTION_ID` | variable | `deploy-function.yml` |
 | `SITE_S3_BUCKET` | variable | `deploy-site.yml` |
 | `CONTACT_ENDPOINT` | variable | `deploy-site.yml` |
+| `DOCUMENTS_ENDPOINT` | variable | `deploy-site.yml` |
 | `CHAT_FUNCTION_URL` | variable | `deploy-site.yml` |
 | `CHAT_S3_BUCKET` | variable | `deploy-chat-function.yml` |
 | `CHAT_EXTRA_ORIGINS` | variable | `deploy-chat-function.yml` |
@@ -136,7 +140,7 @@ A release deploys everything. Merging the release pull request makes release-ple
 | `publish` | release-please | Publishes the package to PyPI |
 | `deploy` | `publish` | Deploys the MCP container |
 | `deploy-function` | release-please | Deploys the chat function |
-| `deploy-contact-function` | release-please | Deploys the contact form function |
+| `deploy-contact-function` | release-please | Deploys the contact form and contribution request functions |
 | `deploy-site` | `publish` | Builds and deploys the site |
 
 The site deploy waits for the PyPI publish, because `/ask/` shows the pinned package version and must not show one that PyPI lacks. A site deploy does not purge Edge Services, so purge the pipeline cache after it (see "Edge Services").
@@ -246,6 +250,33 @@ Scaleway blocks outbound port 25 from functions, but it should allow port 587. "
 
 If port 587 turns out to be blocked, Scaleway Transactional Email is the fallback. It needs a TEM subscription, its SPF `include` and DKIM record next to Proton's, and a code change back to the TEM API.
 
+### Contribution request function
+
+`functions/contribution-request/` issues and verifies contribution requests. The design is in [`dev-guide/specs/2026-12-23-contribution-request-design.md`](specs/2026-12-23-contribution-request-design.md). Name the function and the bucket, with their monthly prices, to the OSE maintainers and wait for their yes before you create either one. Finish these steps before the change that adds the function is merged: a release merges itself, and the site deploy stops while `DOCUMENTS_ENDPOINT` is empty.
+
+1. Create a private bucket in the European Union for the documents. Do not turn on the bucket website. Turn on versioning, so that a mistake cannot destroy a document. Add a lifecycle rule for the prefix `limits/` that expires objects after 27 days and removes their old versions after one more day. The privacy policy promises that these entries are gone after 30 days.
+2. Create an IAM application whose API key can read, write, and delete objects in that bucket only. It must not be the deploy key.
+3. On Open Collective, an admin of `europe` creates an OAuth application with the callback URL `https://www.opensourceeurope.org/contribution-request/`. The URL must match exactly.
+4. Create a function with runtime `node22`, handler `handler.handle`, 512 MB of memory, max-scale `2`, and privacy public. Copy its ID into `SCW_DOCUMENTS_FUNCTION_ID` and its URL into `DOCUMENTS_ENDPOINT`.
+5. Set these environment variables on the function, in the console. The function answers 502 and logs the name of the variable when one is missing or not valid:
+
+   | Name | Value |
+   |---|---|
+   | `ALLOWED_ORIGINS` | `https://www.opensourceeurope.org` |
+   | `SITE_URL` | `https://www.opensourceeurope.org`. It goes into the QR code and the OAuth callback |
+   | `RPM_COURT` | `Bruxelles (tribunal de l'entreprise francophone)`, the wording that the accountant approved |
+   | `BANK_HOLDER`, `BANK_IBAN`, `BANK_BIC`, `BANK_NAME` | The bank details on every document, confirmed by an OSE maintainer |
+   | `SESSION_SECRET` | Secret. The output of `openssl rand -hex 32`. A new value ends every login |
+   | `OC_CLIENT_ID` | The client ID of the OAuth application |
+   | `OC_CLIENT_SECRET` | Secret. The client secret of the OAuth application |
+   | `OC_API_TOKEN` | Secret. A personal token without scopes. The function starts without it, but Open Collective then allows only 10 requests per minute, and donors see "The check is not complete" at busy times |
+   | `STORAGE_BUCKET`, `STORAGE_REGION` | The bucket and its region |
+   | `STORAGE_ACCESS_KEY`, `STORAGE_SECRET_KEY` | Secret. The API key from step 2 |
+
+When OSE changes its bank account, change the four `BANK_` variables together. The verification page then asks readers of older documents to request a new one.
+
+After the first deploy, log in on the live page, issue a document, scan its QR code with a phone, and cancel it. The login was tested only against a stand-in for Open Collective, so this is its first real test. Also log in with an admin whose Open Collective profile is private: Open Collective may hide such an admin from the function, which would then refuse them.
+
 ## How the function deploy treats environment variables
 
 The workflow runs `scw function deploy`. It looks up the namespace ID and name from the function, then uploads the zip and updates the function with `runtime=node22` and a redeploy. It sends no environment variables, secret environment variables or handler.
@@ -256,7 +287,7 @@ This differs from the MCP container deploy in `release.yml`, which sets the cont
 
 ## What the site deploy does
 
-1. Builds with `PUBLIC_CONTACT_ENDPOINT` set from `CONTACT_ENDPOINT` and `PUBLIC_CHAT_ENDPOINT` set from `CHAT_FUNCTION_URL`.
+1. Builds with `PUBLIC_CONTACT_ENDPOINT` set from `CONTACT_ENDPOINT`, `PUBLIC_DOCUMENTS_ENDPOINT` from `DOCUMENTS_ENDPOINT`, and `PUBLIC_CHAT_ENDPOINT` set from `CHAT_FUNCTION_URL`.
 2. Syncs `dist/_astro/` to `_astro/` with `public, max-age=31536000, immutable`. This pass has no `--delete`, so a page that is still cached elsewhere finds its assets.
 3. Syncs the rest of `dist/` with `public, max-age=300` and `--delete`, leaving out `_astro/` and the files of the next step.
 4. Syncs the files for AI tools with an explicit `Content-Type`: `llms.txt` and `llms-full.txt` as `text/plain; charset=utf-8`, the Markdown copies of the docs and the agent skill under `.well-known/agent-skills/` as `text/markdown; charset=utf-8`, and `.well-known/api-catalog`, which has no extension, as `application/linkset+json`.
@@ -314,6 +345,7 @@ The contact form needs no email records. It sends through Proton, which the doma
 
 ## Before launch
 
+- Contribution requests: the accountant confirms how long OSE keeps the records. The privacy policy says that they are kept with the accounting records. A maintainer confirms the bank details.
 - Legal pages: OSE legal should review the privacy policy and the terms. The section "Visiting the website" names the country of the request as a logged field, because the Edge Services log holds it.
 - Page-view counts: Edge Services writes a log entry for each request to Scaleway Cockpit in `fr-par`. No setting turns the logs on. Cockpit deletes them after seven days. The analytics job counts page views per page and per day from these logs, and writes only the totals to the private bucket. Run the steps in "Set up the page-view counts" in [`analytics/README.md`](../analytics/README.md). After the first run, check that the `pageviews-` files reach the bucket and that they count the hosts the site is served from.
 - Chat model: check that `MISTRAL_BASE_URL` is `https://api.scaleway.ai`. With it unset, questions go to Mistral's own API, and the privacy policy says they stay on Scaleway in the EU. The "AI model" card on the `/ask/` page (`src/content/pages/ask.yaml`) names the model, so change it in the same pull request as `MISTRAL_MODEL`.

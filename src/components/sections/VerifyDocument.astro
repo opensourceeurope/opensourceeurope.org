@@ -1,0 +1,51 @@
+---
+import { PUBLIC_DOCUMENTS_ENDPOINT } from 'astro:env/client';
+import '../../styles/documents.css';
+import type { SectionOf } from '../../lib/sections';
+
+interface Props {
+  section: SectionOf<'verifyDocument'>;
+}
+const { section } = Astro.props;
+const { texts } = section;
+---
+
+<section id={section.id} class="doc grid-26">
+  <div class="doc__inner">
+    <p class="doc__no-js">{texts.no_js}</p>
+    <div class="doc__app" data-verify data-endpoint={PUBLIC_DOCUMENTS_ENDPOINT} data-texts={JSON.stringify(texts)}>
+      <form class="doc__form" data-form>
+        {
+          (['number', 'code'] as const).map((name) => (
+            <div class="doc__field">
+              <label for={`verify-${name}`}>{texts[name].label}</label>
+              <input
+                id={`verify-${name}`}
+                name={name}
+                type="text"
+                maxlength="40"
+                required
+                autocomplete="off"
+                autocapitalize="characters"
+                spellcheck="false"
+                aria-describedby={`verify-${name}-hint`}
+              />
+              <p id={`verify-${name}-hint`} class="doc__hint">{texts[name].hint}</p>
+            </div>
+          ))
+        }
+        <div class="doc__wide">
+          <button type="submit" class="doc__button doc__button--main">{texts.submit}</button>
+        </div>
+      </form>
+      <p role="status" data-status></p>
+      <div class="doc__panel" data-result tabindex="-1" hidden></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initVerify } from '../../scripts/documents/verify';
+
+  for (const root of document.querySelectorAll<HTMLElement>('[data-verify]')) initVerify(root);
+</script>

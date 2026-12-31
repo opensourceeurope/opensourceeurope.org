@@ -6,6 +6,7 @@ import BrandAssets from './sections/BrandAssets.astro';
 import Cards from './sections/Cards.astro';
 import ChatSection from './sections/ChatSection.astro';
 import ContactForm from './sections/ContactForm.astro';
+import ContributionRequest from './sections/ContributionRequest.astro';
 import Cta from './sections/CtaBanner.astro';
 import Faq from './sections/Faq.astro';
 import Features from './sections/Features.astro';
@@ -21,6 +22,7 @@ import Snippets from './sections/Snippets.astro';
 import Steps from './sections/Steps.astro';
 import Team from './sections/Team.astro';
 import Values from './sections/Values.astro';
+import VerifyDocument from './sections/VerifyDocument.astro';
 
 interface Props {
   sections: Section[];
@@ -47,6 +49,8 @@ const components: Record<Exclude<SectionType, 'shared'>, (props: any) => any> = 
   chat: ChatSection,
   snippets: Snippets,
   brandAssets: BrandAssets,
+  contributionRequest: ContributionRequest,
+  verifyDocument: VerifyDocument,
 };
 
 const shared = new Map<string, Section>((await getCollection('shared')).map((entry) => [entry.id, entry.data as Section]));

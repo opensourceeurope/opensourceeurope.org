@@ -1,0 +1,105 @@
+---
+import { PUBLIC_DOCUMENTS_ENDPOINT } from 'astro:env/client';
+import '../../styles/documents.css';
+import type { SectionOf } from '../../lib/sections';
+import { MAX } from '../../../functions/contribution-request/src/limits';
+
+interface Props {
+  section: SectionOf<'contributionRequest'>;
+}
+const { section } = Astro.props;
+const { texts } = section;
+const { form } = texts;
+
+const fields = [
+  { name: 'company', text: form.company, required: true, max: MAX.company },
+  { name: 'address', text: form.address, required: true, max: MAX.address },
+  { name: 'reference', text: form.reference, required: false, max: MAX.reference },
+  { name: 'contribution', text: form.contribution, required: false, max: MAX.contribution, inputmode: 'numeric' },
+] as const;
+---
+
+<section id={section.id} class="doc grid-26">
+  <div class="doc__inner">
+    <p class="doc__no-js">{texts.no_js}</p>
+    <div class="doc__app" data-contribution-request data-endpoint={PUBLIC_DOCUMENTS_ENDPOINT} data-texts={JSON.stringify(texts)}>
+      <div class="doc__block" data-login>
+        <p data-login-intro>{texts.login.intro}</p>
+        <button type="button" class="doc__button doc__button--main" data-login-button>{texts.login.button}</button>
+        <p role="status" data-login-status></p>
+      </div>
+
+      <div class="doc__block">
+        <h2>{form.heading}</h2>
+        <form class="doc__form" novalidate data-form>
+          <div class="doc__field doc__wide">
+            <label for="cr-account">{form.account.label}</label>
+            <select id="cr-account" name="account" required disabled aria-describedby="cr-account-error"></select>
+            <p id="cr-account-error" class="doc__error"></p>
+          </div>
+          {
+            fields.map((field) => (
+              <div class="doc__field">
+                <label for={`cr-${field.name}`}>{field.text.label}</label>
+                <input
+                  id={`cr-${field.name}`}
+                  name={field.name}
+                  type="text"
+                  maxlength={field.max}
+                  required={field.required}
+                  autocomplete="off"
+                  inputmode={'inputmode' in field ? field.inputmode : undefined}
+                  aria-describedby={`cr-${field.name}-hint cr-${field.name}-error`}
+                />
+                <p id={`cr-${field.name}-hint`} class="doc__hint">{field.text.hint}</p>
+                <p id={`cr-${field.name}-error`} class="doc__error" />
+              </div>
+            ))
+          }
+          <div class="doc__field doc__wide">
+            <label for="cr-amount">{form.amount.label}</label>
+            <input id="cr-amount" name="amount" type="text" inputmode="decimal" maxlength="13" required autocomplete="off" aria-describedby="cr-amount-hint cr-amount-error" />
+            <p id="cr-amount-hint" class="doc__hint">{form.amount.hint}</p>
+            <p class="doc__hint" role="status" data-fee></p>
+            <p id="cr-amount-error" class="doc__error"></p>
+          </div>
+          <div class="doc__field doc__wide doc__check">
+            <label><input type="checkbox" name="nothingInReturn" required aria-describedby="cr-nothingInReturn-error" /><span>{form.confirm}</span></label>
+            <p id="cr-nothingInReturn-error" class="doc__error"></p>
+          </div>
+          <p class="doc__wide doc__hint">{form.issuer_note}</p>
+          <div class="doc__wide doc__actions">
+            <button type="submit" class="doc__button doc__button--main" disabled aria-describedby="cr-login-first">{form.submit}</button>
+            <p id="cr-login-first" class="doc__hint" data-login-first>{form.login_first}</p>
+          </div>
+        </form>
+        <p role="alert" class="doc__error" data-status></p>
+      </div>
+
+      <div class="doc__panel" data-tone="good" data-result tabindex="-1" hidden></div>
+      <div class="doc__block" data-documents hidden></div>
+
+      <div class="doc__block" data-host hidden>
+        <h2>{texts.host.heading}</h2>
+        <p>{texts.host.intro}</p>
+        <form class="doc__form" data-host-form>
+          <div class="doc__field">
+            <label for="cr-host-slug">{texts.host.slug}</label>
+            <input id="cr-host-slug" name="slug" type="text" required autocomplete="off" aria-describedby="cr-host-slug-error" />
+            <p id="cr-host-slug-error" role="alert" class="doc__error" data-host-status></p>
+          </div>
+          <div class="doc__wide">
+            <button type="submit" class="doc__button">{texts.host.open}</button>
+          </div>
+        </form>
+        <div class="doc__block" data-host-documents hidden></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initContributionRequest } from '../../scripts/documents/request';
+
+  for (const root of document.querySelectorAll<HTMLElement>('[data-contribution-request]')) initContributionRequest(root);
+</script>

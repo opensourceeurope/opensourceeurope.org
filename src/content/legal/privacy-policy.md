@@ -5,7 +5,7 @@ background: { src: ../../assets/theme/webp/bg-hero-w-home.webp, alt: "", decorat
 seo:
   title: Privacy Policy | Open Source Europe
   description: How the Open Source Europe website handles your personal data. It sets no cookies, runs no tracking scripts, and loads nothing from other websites.
-updated: 2026-11-10
+updated: 2026-12-23
 sections:
   - type: shared
     ref: cta-host
@@ -13,9 +13,9 @@ sections:
 
 ## Summary
 
-This website sets no cookies, runs no tracking scripts, and loads nothing from other websites. It handles three kinds of personal data. The first is what you type into the contact form. The second is what you type into the Ask chat, if you use it. The third is the technical data that every web server receives when your browser asks for a page.
+This website sets no cookies, runs no tracking scripts, and loads nothing from other websites. It handles four kinds of personal data. The first is what you type into the contact form. The second is what you type into the Ask chat, if you use it. The third is what the pages for contribution requests handle, if you issue or check one. The fourth is the technical data that every web server receives when your browser asks for a page.
 
-Last updated: 10 November 2026.
+Last updated: 23 December 2026.
 
 ## Who is responsible for your data
 
@@ -48,6 +48,26 @@ For a question about hosting, the legal basis is the steps you ask OSE to take b
 
 OSE deletes your message 12 months after its last exchange with you. To have it deleted sooner, write to [home@opensourceeurope.org](mailto:home@opensourceeurope.org) at any time. If your message leads to a hosting agreement, the correspondence becomes part of the records of that agreement. Belgian accounting and tax law sets how long OSE keeps those records.
 
+## Contribution requests
+
+An admin of a Collective can issue a document that asks a company for a donation, on the [contribution request page](/contribution-request/). The [verification page](/verify/) shows whether OSE issued a document.
+
+When you log in to issue a document, a new window opens opencollective.com, and Open Collective handles the login under its own privacy policy. A Scaleway Serverless Function then receives your name, the address of your Open Collective profile, and your account number, and asks Open Collective which accounts you are an admin of. The login gives OSE no right to change your account. It ends after one hour, or when you leave the page.
+
+When you issue a document, the function stores these details with a copy of the PDF in a private Scaleway bucket in the European Union:
+
+- your name, your Open Collective profile and account number, and whether you act as an admin of the Collective or of OSE
+- the name, address, and reference of the company, which can be personal data when the company is one person
+- the Collective, the amount, the date, and the Open Collective contribution number if you enter one
+
+The document and the verification page show your name, your profile, and your role, so that the company knows who issued the document. Anyone who has the document, or its number and code, can see them. The admins of the same Collective and of OSE can see its documents too. If you cancel a document, the function also stores which account canceled it and when. When an OSE admin stops a Collective from issuing documents, the function stores the address of that admin's profile and the time.
+
+Because there is a daily limit, the function also stores one entry with your account number and the date for each document you issue. OSE deletes these entries after 30 days.
+
+When you check a document, your browser sends its number and code to the same function. The function does not store them, and asks Open Collective only about the Collective. Your IP address and a description of your browser reach the function with every request, and the function does not store them.
+
+The legal basis is OSE's legitimate interest in giving donors a document they can check, and in preventing fraud in its name, under Article 6(1)(f) GDPR. OSE keeps the documents and the details above, except the daily entries, with its accounting records. This includes the details of a document that failed halfway. Belgian accounting and tax law sets how long OSE keeps those records.
+
 ## Ask chat
 
 The [Ask page](/ask/) and the "Ask AI" panel on every other page let you put a question to a chat assistant. Your browser contacts the chat function only when you send a question, and, if you accepted analytics, once more when you close the Ask AI panel or leave the page. When you send a question, your browser sends the conversation so far, and a yes or no for your analytics choice in the privacy settings banner, to the chat function, a serverless container on Scaleway. The function asks an AI model from Mistral AI, which runs on Scaleway's generative AI service in the European Union, to write the answer. To find the answer, the function also sends search phrases, which the model derives from your question, to the OSE documentation search server (the MCP server), which also runs on Scaleway in the European Union. Your IP address and a description of your browser reach the function with the request.
@@ -69,15 +89,15 @@ This website sets no cookies and runs no tracking scripts. It stores one thing i
 
 ## Fonts, images, and scripts
 
-The website serves its fonts, images, and scripts from its own domain. Your browser contacts no other website when you open a page. The chat sends your question to the OSE chat function, as the "Ask chat" section describes, and only after you send it. The summary request goes to the same function.
+The website serves its fonts, images, and scripts from its own domain. Your browser contacts no other website when you open a page. The chat sends your question to the OSE chat function, as the "Ask chat" section describes, and only after you send it. The summary request goes to the same function. The verification page sends the number and code of a document to the OSE function when you open the address in its QR code or press the button.
 
 ## Links to other websites
 
-Some links open other websites. Examples are the hosting application and the OSE pages on Open Collective, and the office address on Google Maps. Those websites collect data under their own privacy policies. Read them before you send them personal data.
+Some links open other websites. Examples are the hosting application, the login for contribution requests, the OSE pages on Open Collective, and the office address on Google Maps. Those websites collect data under their own privacy policies. Read them before you send them personal data.
 
 ## Who processes your data for OSE
 
-- Scaleway SAS, France: website hosting, the contact form function, the chat function, the documentation search server, and the AI model that answers chat questions and writes the chat summaries. Scaleway processes this data in the European Union.
+- Scaleway SAS, France: website hosting, the contact form function, the function and the storage for contribution requests, the chat function, the documentation search server, and the AI model that answers chat questions and writes the chat summaries. Scaleway processes this data in the European Union.
 - Proton AG, Switzerland: delivers the contact form messages by email and hosts the OSE mailbox, which stores the messages that reach OSE. The European Commission recognizes Switzerland as a country with adequate data protection, so EU law allows this transfer.
 
 OSE does not sell your personal data, and does not make automated decisions about you.

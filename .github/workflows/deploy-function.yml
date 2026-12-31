@@ -1,4 +1,4 @@
-# Builds the contact function and deploys the zip to Scaleway Serverless Functions.
+# Builds the contact form and contribution request functions and deploys each zip to Scaleway Serverless Functions.
 # Setup, variables and secrets are listed in dev-guide/deployment.md.
 name: deploy function
 
@@ -30,6 +30,15 @@ jobs:
     environment: production
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    strategy:
+      # One function that fails to deploy must not stop the other.
+      fail-fast: false
+      matrix:
+        include:
+          - function: contact
+            id_variable: SCW_FUNCTION_ID
+          - function: contribution-request
+            id_variable: SCW_DOCUMENTS_FUNCTION_ID
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -47,15 +56,20 @@ jobs:
           SCW_DEFAULT_PROJECT_ID: ${{ secrets.SCW_DEFAULT_PROJECT_ID }}
           SCW_DEFAULT_ORGANIZATION_ID: ${{ secrets.SCW_DEFAULT_ORGANIZATION_ID }}
           SCW_REGION: ${{ vars.SCW_REGION }}
-          SCW_FUNCTION_ID: ${{ vars.SCW_FUNCTION_ID }}
+          ID_VARIABLE: ${{ matrix.id_variable }}
+          FUNCTION_ID: ${{ vars[matrix.id_variable] }}
         run: |
           missing=0
-          for name in SCW_ACCESS_KEY SCW_SECRET_KEY SCW_DEFAULT_PROJECT_ID SCW_DEFAULT_ORGANIZATION_ID SCW_REGION SCW_FUNCTION_ID; do
+          for name in SCW_ACCESS_KEY SCW_SECRET_KEY SCW_DEFAULT_PROJECT_ID SCW_DEFAULT_ORGANIZATION_ID SCW_REGION; do
             if [ -z "${!name}" ]; then
               echo "::error::$name is not set. See dev-guide/deployment.md."
               missing=1
             fi
           done
+          if [ -z "$FUNCTION_ID" ]; then
+            echo "::error::$ID_VARIABLE is not set. See dev-guide/deployment.md."
+            missing=1
+          fi
           exit "$missing"
 
       - run: npm ci
@@ -80,12 +94,13 @@ jobs:
           SCW_DEFAULT_PROJECT_ID: ${{ secrets.SCW_DEFAULT_PROJECT_ID }}
           SCW_DEFAULT_ORGANIZATION_ID: ${{ secrets.SCW_DEFAULT_ORGANIZATION_ID }}
           SCW_DEFAULT_REGION: ${{ vars.SCW_REGION }}
-          SCW_FUNCTION_ID: ${{ vars.SCW_FUNCTION_ID }}
+          FUNCTION_ID: ${{ vars[matrix.id_variable] }}
+          ZIP: functions/${{ matrix.function }}/${{ matrix.function }}.zip
         run: |
           set -euo pipefail
           # "scw function deploy" wants the namespace and the function name.
           # Read both from the function, so one variable is enough.
-          fn=$(scw function function get "$SCW_FUNCTION_ID" -o json)
+          fn=$(scw function function get "$FUNCTION_ID" -o json)
           namespace_id=$(jq -r '.namespace_id' <<<"$fn")
           name=$(jq -r '.name' <<<"$fn")
           # No environment-variables or secret-environment-variables here.
@@ -95,4 +110,4 @@ jobs:
             namespace-id="$namespace_id" \
             name="$name" \
             runtime=node22 \
-            zip-file=functions/contact/contact.zip
+            zip-file="$ZIP"

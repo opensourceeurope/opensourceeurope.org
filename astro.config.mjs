@@ -88,6 +88,7 @@ export default defineConfig({
   env: {
     schema: {
       PUBLIC_CONTACT_ENDPOINT: envField.string({ context: 'client', access: 'public', url: true }),
+      PUBLIC_DOCUMENTS_ENDPOINT: envField.string({ context: 'client', access: 'public', url: true }),
       PUBLIC_CHAT_ENDPOINT: envField.string({ context: 'client', access: 'public', url: true }),
     },
   },
