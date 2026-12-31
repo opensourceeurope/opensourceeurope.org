@@ -44,6 +44,14 @@ describe("openMcpSession", () => {
     expect(connect).toHaveBeenCalledTimes(2);
   });
 
+  it("reports a search that returns an error result as unavailable", async () => {
+    const f = fakeConnect(async () => ({ ...reply("Error: the search failed"), isError: true }));
+    const s = openMcpSession("http://mcp", { connect: f.connect, retryDelayMs: 0 });
+    await expect(s.search("q")).rejects.toMatchObject({ code: "unavailable" });
+    expect(f.connect).toHaveBeenCalledTimes(2);
+    await s.close();
+  });
+
   it("passes the search timeout to the tool call", async () => {
     const f = fakeConnect(async () => reply(""));
     const s = openMcpSession("http://mcp", { connect: f.connect, timeoutMs: 10_000 });

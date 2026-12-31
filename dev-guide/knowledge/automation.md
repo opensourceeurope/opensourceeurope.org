@@ -51,7 +51,7 @@ Publish and deploy run in the *same* `release.yml` run. Merging the release PR t
 - Deploy: builds and pushes the image and updates the Scaleway Serverless Container (see
   [`deploy-scaleway.md`](deploy-scaleway.md)). You can also run it on its own via `workflow_dispatch`
   to redeploy an already-published version.
-- Chat function: redeployed on every release to pick up persona and code changes.
+- Chat function: redeployed on every release to pick up prompt and code changes.
 - Contact function and site: deployed on every release. The site deploy waits for the PyPI
   publish, because `/ask/` shows the pinned package version. `workflow_dispatch` on
   `deploy-function.yml` and `deploy-site.yml` redeploys one part.

@@ -100,11 +100,14 @@ function dedupeByUrl(citations: Citation[]): Citation[] {
   return citations.filter((c) => (c.url && !seen.has(c.url) ? (seen.add(c.url), true) : false));
 }
 
-function queryOf(tc: ToolCall): string {
+// The query the model chose, or the fallback when it sent none: the search server
+// answers an empty query with an error, which would end the request.
+function queryOf(tc: ToolCall, fallback: string): string {
   try {
-    return JSON.parse(tc.function.arguments).query ?? "";
+    const query = JSON.parse(tc.function.arguments).query;
+    return typeof query === "string" && query.trim() ? query : fallback;
   } catch {
-    return "";
+    return fallback;
   }
 }
 
@@ -217,7 +220,7 @@ export async function runAgent(opts: {
     const calls = res.tool_calls ?? [];
     messages.push({ role: "assistant", content: res.content ?? "", tool_calls: calls });
     for (const tc of calls) {
-      const query = queryOf(tc);
+      const query = queryOf(tc, lastQuestion(userMessages));
       if (searchFailed) {
         // Every tool call needs a result; don't try again after a failure.
         messages.push({ role: "tool", name: tc.function.name, tool_call_id: tc.id, content: SEARCH_UNAVAILABLE });

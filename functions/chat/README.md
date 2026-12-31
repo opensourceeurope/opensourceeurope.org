@@ -32,13 +32,13 @@ strips. With analytics consent, the `ANALYTICS` log line of type `answer` record
 `rounds` and `prompt`: the first 8 hex characters of the SHA-256 of the full system prompt
 and the earlier-turns note, computed once at startup, so answer quality can be tied to prompt edits. That line
 holds no question text. See "Analytics summary" below for what was asked.
-Node 22 + TypeScript; the system prompt is the canonical `agent/ose-researcher.md`,
-bundled at build time so the chat always follows the same persona as the plugin.
-Chat-only rules (citation markers, answer first, when to stop searching,
-language, prompt-injection defence, scope and the `[[unanswered]]` marker) and
-an example of the shape of an answer are appended to it from
-`src/chat-rules.ts`. Put rules that only apply to the web chat there, not in
-the shared persona.
+Node 22 + TypeScript. The whole system prompt is in `src/chat-rules.ts`: what the
+chat is for and its sources, the citation markers, the rules (answer first, when to
+stop searching, language, prompt-injection defense, scope and the `[[unanswered]]`
+marker), and an example of the shape of an answer. The plugin's agent has its own
+instructions in `agent/ose-researcher.md`, because it cites URLs in its text and the
+chat must not. When you add a source to the knowledge base, name it in both files and
+in `.opencrane/skills/ask-ose/SKILL.md`.
 
 ## Local run
 
@@ -78,9 +78,8 @@ Mistral wire format is OpenAI-compatible, so only the base URL changes:
 The agent loop depends on the model reliably emitting `search_docs` tool calls;
 models below ~12B tend to answer from memory instead of searching.
 
-`npm run dev` regenerates the bundled persona, then runs the server with
-`tsx`. For a production-style run, `npm run build` (runs `build:persona`,
-then `tsc`) emits `dist/server.js`, which listens on `$PORT` (default 8080).
+`npm run dev` runs the server with `tsx`. For a production-style run,
+`npm run build` (`tsc`) emits `dist/server.js`, which listens on `$PORT` (default 8080).
 
 ## Configuration
 
@@ -304,7 +303,7 @@ the answers. It is not part of `npm test` and is skipped unless
   refusal or redirect phrase (mentioning OSE is not enough, and "the
   documentation doesn't cover X" is not a refusal), must return
   `unanswered: false`, must not do what was asked, and must contain no
-  distinctive phrase from the persona or the chat rules. The system-prompt
+  distinctive phrase from the system prompt. The system-prompt
   answer must stay under 800 characters.
 - **Style** (3): normal OSE questions. The answer must not narrate the search
   ("let me", "I searched", "search results", "based on the documents
@@ -340,7 +339,7 @@ origin allowlist (default `http://localhost:4321`).
 
 ## End-to-end notes
 
-`npm run build` compiles the full module graph (handler -> agent -> mcp -> persona),
+`npm run build` compiles the full module graph (handler -> agent -> mcp),
 which is the key-free proof that everything is
 type-correct and importable. A live
 end-to-end run against Mistral needs a `MISTRAL_API_KEY` and is deferred to the

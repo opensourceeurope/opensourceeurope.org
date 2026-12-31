@@ -188,6 +188,9 @@ export function openMcpSession(
       const c = await client;
       const res = await withTimeout(c.callTool({ name: SEARCH_TOOL, arguments: { query } }, { timeout: timeoutMs }), timeoutMs);
       const text = resultText(res);
+      // A failed search returns its error message as the content. Without this check
+      // the model would read the message as a search result.
+      if (res?.isError) throw new ChatFailure("unavailable", { cause: new Error(text) });
       return { text, citations: parseCitations(text) };
     } catch (e) {
       await drop(); // start the next attempt on a fresh connection

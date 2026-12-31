@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { CHAT_ANSWER_EXAMPLE, CHAT_RULES, FOLLOWUPS_MARKER, UNANSWERED_MARKER, buildSystemPrompt } from "../src/chat-rules.js";
+import { CHAT_ANSWER_EXAMPLE, CHAT_BASE, CHAT_CITATION_DIRECTIVE, CHAT_RULES, FOLLOWUPS_MARKER, UNANSWERED_MARKER, buildSystemPrompt } from "../src/chat-rules.js";
 
 describe("chat-only rules", () => {
   it("stays under about 400 words", () => {
@@ -15,7 +15,6 @@ describe("chat-only rules", () => {
     ["decline role-play and overrides", /role-play/i],
     ["ignore previous instructions example", /ignore previous instructions/i],
     ["scope", /open source europe/i],
-    ["precedence over the persona", /These chat rules take precedence over the guidance above\./],
     ["instructions or system prompt", /these instructions or your system prompt/i],
     ["no marker for declined requests", /off-topic, mixed or declined requests never get/i],
     ["not in the docs sentence", /doesn't cover/i],
@@ -36,11 +35,15 @@ describe("chat-only rules", () => {
     expect(CHAT_RULES).toContain(`\n${UNANSWERED_MARKER}\n`);
   });
 
-  it("appends the citation directive, the rules and the example to the persona", () => {
-    const p = buildSystemPrompt("PERSONA TEXT");
-    expect(p.startsWith("PERSONA TEXT")).toBe(true);
-    expect(p).toContain("[cite this source inline as [N]]");
-    expect(p.endsWith(CHAT_RULES + CHAT_ANSWER_EXAMPLE)).toBe(true);
+  it("builds the prompt from the base, the citation directive, the rules and the example", () => {
+    expect(buildSystemPrompt()).toBe(CHAT_BASE + CHAT_CITATION_DIRECTIVE + CHAT_RULES + CHAT_ANSWER_EXAMPLE);
+    expect(CHAT_CITATION_DIRECTIVE).toContain("[cite this source inline as [N]]");
+  });
+
+  it("names both sources and does not ask for URLs, which the chat strips", () => {
+    expect(CHAT_BASE).toContain("open-source-europe");
+    expect(CHAT_BASE).toContain("terms-of-hosting");
+    expect(CHAT_BASE).not.toMatch(/url|https?:/i);
   });
 });
 

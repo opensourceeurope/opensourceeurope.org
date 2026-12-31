@@ -50,8 +50,10 @@ need_embed=false
 [ -f "$EMBEDDINGS" ] || need_embed=true
 [ "$current_sha" = "$stored_sha" ] || need_embed=true
 
+# milvus.db is a directory since Milvus Lite 3. A single file there is an index from
+# Milvus Lite 2, which the pinned opencrane cannot open.
 need_index=false
-[ -f "$MILVUS" ] || need_index=true
+[ -d "$MILVUS" ] || need_index=true
 $need_embed && need_index=true
 
 if [ "${1:-}" = "--check" ]; then
@@ -63,7 +65,7 @@ if [ "${1:-}" = "--check" ]; then
     exit 1
   fi
   if $need_index; then
-    echo "ERROR: $MILVUS is missing — run ./scripts/knowledge/ensure-index.sh and commit it." >&2
+    echo "ERROR: $MILVUS is missing or is not a directory — run ./scripts/knowledge/ensure-index.sh and commit it." >&2
     exit 1
   fi
   echo "OK: committed index is in sync with chunks.json."
@@ -96,11 +98,10 @@ else
 fi
 
 echo "Building vector index (milvus.db)..."
-# DROP_EXISTING=true forces a fresh rebuild. Without it, `opencrane index` sees the
-# committed milvus.db's already-populated collection and SKIPS the rebuild, leaving a
-# stale index that then gets packed into the release (opencrane pack copies milvus.db
-# verbatim). We only reach here when the index actually needs rebuilding, so always
-# drop and repopulate from the freshly-embedded vectors.
-TMPDIR="$SOCK_TMP" DROP_EXISTING=true $OC index
+# Delete the old index first. `opencrane index` skips a collection that already holds
+# data, which would leave a stale index for the release to pack, and it cannot open a
+# Milvus Lite 2 file.
+rm -rf "$MILVUS"
+TMPDIR="$SOCK_TMP" $OC index
 
 echo "Done: index is consistent with chunks.json."

@@ -18,3 +18,5 @@ sources:
     trailing_slash: true
     ignore_patterns:
     - privacy-policy.md
+skills:
+  ask-ose:

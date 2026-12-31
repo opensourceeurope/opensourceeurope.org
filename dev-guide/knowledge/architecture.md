@@ -31,7 +31,7 @@ sequenceDiagram
     User->>UI: ask a question
     UI->>Fn: POST {messages, analyticsOptIn}<br/>Accept: text/event-stream
     Fn-->>UI: event: status {searching}
-    Fn->>LLM: chat + search_docs tool<br/>(ose-researcher persona)
+    Fn->>LLM: chat + search_docs tool<br/>(system prompt in chat-rules.ts)
     LLM-->>Fn: tool call search_docs("…")
     Fn-->>UI: event: status {searching, query}
     Fn->>MCP: search_docs(query)
@@ -94,7 +94,9 @@ flowchart LR
 ```
 
 The Claude plugin is a shortcut. It sets up the MCP connection for you and ships the
-`ose-researcher` persona. Any MCP client that you point at `uvx ose-knowledge-mcp` (local) or at
+`ose-researcher` persona. The `ose-knowledge-mcp` package also serves the `ask-ose` skill from
+`.opencrane/skills/` to clients that support skills from MCP servers. The hosted endpoint does not
+serve it. Any MCP client that you point at `uvx ose-knowledge-mcp` (local) or at
 the hosted endpoint works the same way.
 
 ## Why it's split this way

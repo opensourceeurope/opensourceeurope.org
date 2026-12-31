@@ -22,6 +22,16 @@ describe("runAgent", () => {
     expect(r.rounds).toBe(2);
   });
 
+  it.each(['{"query":""}', '{"query":"  "}', "{}", "not json"])("searches for the question when the model sends %s", async (args) => {
+    const search = vi.fn(async (_q: string) => ({ text: "r", citations: [] }));
+    const mistralChat = vi
+      .fn()
+      .mockResolvedValueOnce({ content: null, tool_calls: [{ id: "t1", function: { name: "search_docs", arguments: args } }] })
+      .mockResolvedValueOnce({ content: "Answer.", tool_calls: [] });
+    await runAgent({ persona: "P", userMessages: [{ role: "user", content: "what is OSE?" }], mistralChat, search });
+    expect(search).toHaveBeenCalledWith("what is OSE?");
+  });
+
   it("returns directly when no tool call is requested", async () => {
     const search = vi.fn();
     const mistralChat = vi.fn().mockResolvedValueOnce({ content: "Hello!", tool_calls: [] });
